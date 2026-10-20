@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering KPIs in the AI Era: 12 Metrics That Still Matter When AI Writes the Code | Projiq Blog</title>
+<meta name="description" content="Which engineering KPIs still tell the truth when AI tools write more of the code: 12 delivery, quality, outcome and team-health metrics, the ones to stop using, and a 30-day rollout.">
+<link rel="canonical" href="https://projiq.app/blog/engineering-kpis/">
+<meta property="og:title" content="Engineering KPIs in the AI Era: 12 Metrics That Still Matter When AI Writes the Code">
+<meta property="og:description" content="Which engineering KPIs still tell the truth when AI tools write more of the code: 12 delivery, quality, outcome and team-health metrics, the ones to stop using, and a 30-day rollout.">
+<meta property="og:image" content="https://projiq.app/og.png">
+<meta property="og:url" content="https://projiq.app/blog/engineering-kpis/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-10-20">
+<meta property="article:author" content="Projiq Team">
+<meta property="article:section" content="Engineering">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Engineering KPIs in the AI Era: 12 Metrics That Still Matter When AI Writes the Code">
+<meta name="twitter:image" content="https://projiq.app/og.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Engineering KPIs in the AI Era: 12 Metrics That Still Matter When AI Writes the Code", "description": "Which engineering KPIs still tell the truth when AI tools write more of the code: 12 delivery, quality, outcome and team-health metrics, the ones to stop using, and a 30-day rollout.", "author": {"@type": "Organization", "name": "Projiq Team"}, "publisher": {"@type": "Organization", "name": "Projiq", "logo": {"@type": "ImageObject", "url": "https://projiq.app/og.png"}}, "datePublished": "2026-10-20", "dateModified": "2026-10-20", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://projiq.app/blog/engineering-kpis/"}, "image": "https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://projiq.app/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://projiq.app/blog/"}, {"@type": "ListItem", "position": 3, "name": "Engineering KPIs in the AI Era", "item": "https://projiq.app/blog/engineering-kpis/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the most important engineering KPIs?", "acceptedAnswer": {"@type": "Answer", "text": "Start with a small balanced set: change lead time and deployment frequency for flow, change fail rate and failed deployment recovery time for stability, one outcome measure such as sprint goal completion, and one team-health signal such as a short developer survey. Add more only when a specific question needs answering."}}, {"@type": "Question", "name": "Should we measure how much code AI tools write?", "acceptedAnswer": {"@type": "Answer", "text": "Track adoption if you are evaluating a tool, but do not treat generated lines, accepted suggestions or opened pull requests as productivity. Those numbers describe how much work entered the system, not whether reliable changes reached users. Watch review wait time, rework and change fail rate to see what the extra output costs."}}, {"@type": "Question", "name": "Can engineering KPIs be used in performance reviews?", "acceptedAnswer": {"@type": "Answer", "text": "Team-level delivery metrics are a poor basis for judging individuals. They depend on the system, the codebase and the kind of work, and people quickly learn to optimise a number they are rated on. Use them to find bottlenecks and discuss improvements, and assess individuals through goals, impact and feedback instead."}}, {"@type": "Question", "name": "How many KPIs should an engineering team track?", "acceptedAnswer": {"@type": "Answer", "text": "Fewer than you think. Five to eight metrics that someone reviews every week are more useful than a dashboard of thirty that nobody opens. Every KPI should answer a question the team actually asks, and have an owner who looks at it."}}, {"@type": "Question", "name": "Are DORA metrics enough on their own?", "acceptedAnswer": {"@type": "Answer", "text": "DORA metrics describe software delivery throughput and instability well, but they say little about whether you built the right thing or whether the team can sustain its pace. Pair them with an outcome measure and a team-health signal, as the SPACE framework recommends looking at several dimensions together."}}, {"@type": "Question", "name": "How often should we review engineering KPIs?", "acceptedAnswer": {"@type": "Answer", "text": "Look at flow and stability trends weekly or every sprint, and at outcome and team-health measures monthly or quarterly. Compare a team with its own history rather than with other teams, and write down what changed so a quiet week is not mistaken for lasting improvement."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#030812;color:#F1F5F9;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.prog{position:fixed;top:60px;left:0;height:3px;background:linear-gradient(90deg,#14B8A6,#06B6D4,#3B82F6);width:0;z-index:300;transition:width .08s linear}
+
+.b-nav{position:sticky;top:0;z-index:200;background:rgba(3,8,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.b-nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center}
+.b-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#F1F5F9;flex-shrink:0}
+.b-logo-mark{flex-shrink:0;display:block}.b-dot-app{color:#06B6D4}
+.b-nav-links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.b-nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.55);transition:color .2s}
+.b-nav-links a:hover,.b-nav-links a.active{color:#F1F5F9}
+.b-nav-cta{background:linear-gradient(90deg,#3B82F6,#8B5CF6);color:#fff;padding:8px 20px;border-radius:9px;font-size:13px;font-weight:700;flex-shrink:0;transition:opacity .2s}
+.b-nav-cta:hover{opacity:.86}
+
+.b-crumb{max-width:1200px;margin:0 auto;padding:28px 24px 0;display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.35);flex-wrap:wrap}
+.b-crumb a{color:rgba(255,255,255,.38);transition:color .2s}
+.b-crumb a:hover{color:#14B8A6}
+.b-crumb-sep{color:rgba(255,255,255,.18)}
+
+.art-wrap{max-width:1200px;margin:0 auto;padding:32px 24px 0}
+.art-header{margin-bottom:44px}
+.art-cat{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(20,184,166,.11);border:1px solid rgba(20,184,166,.28);color:#2DD4BF;margin-bottom:18px}
+.art-header h1{font-size:clamp(30px,4.5vw,50px);font-weight:900;line-height:1.15;letter-spacing:-1px;margin-bottom:22px}
+.art-meta{display:flex;align-items:center;gap:22px;color:rgba(255,255,255,.35);font-size:13px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+
+.art-layout{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:start}
+
+.art-body{min-width:0;overflow-wrap:break-word;word-break:break-word;font-size:17px;line-height:1.80;color:rgba(255,255,255,.78);padding-bottom:60px}
+.art-body p{margin-bottom:22px}
+.art-body h2{font-size:26px;font-weight:800;color:#F1F5F9;margin:48px 0 16px;letter-spacing:-.3px;line-height:1.3}
+.art-body h3{font-size:19px;font-weight:700;color:#F1F5F9;margin:28px 0 12px;letter-spacing:-.1px}
+.art-body ul,.art-body ol{margin:0 0 22px 22px}
+.art-body li{margin-bottom:9px;color:rgba(255,255,255,.72)}
+.art-body ul li::marker{color:#14B8A6}
+.art-body ol li::marker{color:#2DD4BF;font-weight:700}
+.art-body strong{color:#F1F5F9;font-weight:700}
+.art-body a{color:#2DD4BF;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(45,212,191,.4);transition:text-decoration-color .2s}
+.art-body a:hover{text-decoration-color:#2DD4BF}
+blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,184,166,.06);border-radius:0 10px 10px 0;margin:28px 0;font-style:italic;color:rgba(255,255,255,.72);font-size:16px}
+.tip-box{background:rgba(20,184,166,.07);border:1px solid rgba(20,184,166,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.tip-box b{color:#2DD4BF;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.warn-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.warn-box b{color:#FBBF24;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.hot-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.22);border-radius:12px;padding:20px 22px;margin:28px 0}
+.hot-box b{color:#F87171;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.info-box{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.info-box b{color:#60A5FA;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+
+/* Agent type cards */
+.agent-card{background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:30px;margin:36px 0;position:relative;overflow:hidden}
+.agent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.agent-card.coding::before{background:linear-gradient(90deg,#14B8A6,#06B6D4)}
+.agent-card.testing::before{background:linear-gradient(90deg,#8B5CF6,#A78BFA)}
+.agent-card.devops::before{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.agent-card.review::before{background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+.agent-card.docs::before{background:linear-gradient(90deg,#10B981,#34D399)}
+
+.agent-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.agent-emoji{font-size:28px;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-info h3{font-size:20px;font-weight:800;color:#F1F5F9;margin:0 0 4px;letter-spacing:-.2px}
+.agent-info .agent-tagline{font-size:13px;color:rgba(255,255,255,.42)}
+.agent-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.3px;margin-left:auto;white-space:nowrap}
+.badge-mature{background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28);color:#2DD4BF}
+.badge-emerging{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#FBBF24}
+.badge-early{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.45)}
+
+.agent-body p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.72;margin-bottom:16px}
+.examples-list{background:rgba(255,255,255,.03);border-radius:10px;padding:16px 18px;margin:14px 0}
+.examples-list h5{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.30);margin-bottom:10px}
+.examples-list ul{margin:0 0 0 16px}
+.examples-list li{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:6px}
+.examples-list li::marker{color:#14B8A6}
+.tools-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tool-chip{background:rgba(20,184,166,.10);border:1px solid rgba(20,184,166,.22);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;color:#2DD4BF}
+
+/* Comparison table */
+.cmp-table-wrap{overflow-x:auto;margin:28px 0;border-radius:12px;border:1px solid rgba(255,255,255,.07)}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.cmp-table th{background:rgba(20,184,166,.10);color:#2DD4BF;padding:12px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.cmp-table th:first-child{color:rgba(255,255,255,.45);min-width:160px}
+.cmp-table td{padding:11px 14px;border-top:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.65);vertical-align:middle;line-height:1.45;font-size:13px}
+.cmp-table td:first-child{color:rgba(255,255,255,.42);font-weight:600;font-size:12px;white-space:nowrap}
+.cmp-table tr:hover td{background:rgba(255,255,255,.02)}
+.check{color:#34D399}
+.cross{color:#F87171}
+.partial{color:#FBBF24}
+
+/* Verdict grid */
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.verdict-card{background:rgba(10,22,40,.7);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px}
+.verdict-card .v-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+.verdict-card .v-title{font-size:15px;font-weight:700;color:#F1F5F9;margin-bottom:6px}
+.verdict-card .v-desc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.6}
+
+/* Steps */
+.step-list{counter-reset:steps;list-style:none;margin:0 0 22px;padding:0}
+.step-list li{counter-increment:steps;display:flex;gap:16px;margin-bottom:20px;align-items:flex-start}
+.step-list li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;border-radius:50%;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.30);color:#2DD4BF;font-size:13px;font-weight:800;margin-top:1px}
+.step-content strong{display:block;color:#F1F5F9;font-size:16px;font-weight:700;margin-bottom:5px}
+.step-content span{font-size:14px;color:rgba(255,255,255,.55);line-height:1.65}
+
+.art-cta{background:linear-gradient(135deg,rgba(20,184,166,.13),rgba(59,130,246,.08));border:1px solid rgba(20,184,166,.22);border-radius:16px;padding:36px;text-align:center;margin:44px 0}
+.art-cta h3{font-size:22px;font-weight:800;margin-bottom:10px}
+.art-cta p{color:rgba(255,255,255,.52);font-size:15px;margin-bottom:22px;line-height:1.6}
+.art-cta a{display:inline-block;background:linear-gradient(90deg,#14B8A6,#3B82F6);color:#fff;padding:12px 28px;border-radius:9px;font-size:14px;font-weight:700;transition:opacity .2s}
+.art-cta a:hover{opacity:.86;text-decoration:none}
+
+.art-sidebar{position:sticky;top:80px}
+.sb-card{background:rgba(10,22,40,.8);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px;margin-bottom:18px}
+.sb-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:16px}
+.toc-list{list-style:none;padding:0}
+.toc-list li{margin-bottom:9px}
+.toc-list a{font-size:13px;color:rgba(255,255,255,.45);display:block;padding-left:10px;border-left:1px solid rgba(255,255,255,.08);line-height:1.5;transition:color .18s,border-color .18s}
+.toc-list a:hover,.toc-list a.active{color:#2DD4BF;border-left-color:#14B8A6;text-decoration:none}
+.rel-post{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start}
+.rel-icon{width:38px;height:38px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rel-post a{font-size:13px;font-weight:600;color:rgba(255,255,255,.65);line-height:1.4;transition:color .2s;display:block;margin-bottom:3px}
+.rel-post a:hover{color:#2DD4BF;text-decoration:none}
+.rel-cat{font-size:11px;color:rgba(255,255,255,.28)}
+
+.b-footer{background:#020810;border-top:1px solid rgba(255,255,255,.07);padding:56px 24px 32px}
+.b-footer-inner{max-width:1200px;margin:0 auto}
+.b-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.b-footer-brand p{color:rgba(255,255,255,.38);font-size:13px;line-height:1.7;margin-top:14px;max-width:230px}
+.b-footer-col h5{color:#F1F5F9;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.b-footer-col a{display:block;color:rgba(255,255,255,.38);font-size:13px;margin-bottom:9px;transition:color .2s}
+.b-footer-col a:hover{color:#2DD4BF}
+.b-footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
+
+@media(max-width:900px){.art-layout{grid-template-columns:1fr}.art-sidebar{display:none}.verdict-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.b-nav-links{display:none}.b-nav-cta{margin-left:auto}.art-header h1{font-size:28px}.art-body{font-size:16px}.b-footer-grid{grid-template-columns:1fr;gap:24px}.agent-card{padding:20px}}
+
+.faq-block{margin:44px 0}
+.faq-block h2{font-size:26px;font-weight:800;color:#F1F5F9;margin-bottom:22px;letter-spacing:-.3px}
+.faq-entry{border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:10px;overflow:hidden;background:rgba(10,22,40,.6)}
+.faq-entry summary{padding:17px 22px;font-size:15px;font-weight:700;color:#F1F5F9;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.4}
+.faq-entry summary::-webkit-details-marker{display:none}
+.faq-entry summary::after{content:'+';color:#2DD4BF;font-size:18px;font-weight:400;flex-shrink:0;transition:transform .2s}
+.faq-entry[open] summary::after{transform:rotate(45deg)}
+.faq-entry[open]{border-color:rgba(20,184,166,.22)}
+.faq-ans{padding:0 22px 18px;font-size:14px;color:rgba(255,255,255,.62);line-height:1.75}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<nav class="b-nav">
+  <div class="b-nav-inner">
+    <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+    <div class="b-nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/blog/" class="active">Blog</a>
+    </div>
+    <a href="https://app.projiq.app/register-org" class="b-nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<div class="b-crumb">
+  <a href="/">Home</a><span class="b-crumb-sep">›</span>
+  <a href="/blog/">Blog</a><span class="b-crumb-sep">›</span>
+  <span>Engineering KPIs in the AI Era</span>
+</div>
+
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Engineering</span><h1>Engineering KPIs in the AI Era: 12 Metrics That Still Matter When AI Writes the Code</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2026-10-20">October 20, 2026</time></span><span>11 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<p>Your dashboard says the team opened more pull requests this quarter than ever before. Commits are up, and so is the share of code suggested by AI tools. Yet the release that customers were promised slipped again, two incidents came from rushed changes, and the senior engineers say they spend most of their week reviewing. Something is growing. It is not obviously delivery.</p>
+<p>That gap is why <strong>engineering KPIs</strong> deserve a fresh look in 2026. When producing code gets cheaper, metrics that count output stop telling you much. The useful questions move downstream: how quickly does a change become a reliable improvement for users, what does it cost the team to get it there, and is the pace sustainable?</p>
+<p>This guide gives engineering managers, tech leads and founders a balanced set of 12 metrics, explains which popular numbers to retire, and offers a 30-day plan to put them to work. The examples and thresholds are illustrative starting points for your own experiments, not industry benchmarks.</p>
+
+<h2 id="why-now">Why engineering KPIs need a rethink now</h2>
+<p>AI coding tools have moved from completing a line to drafting whole changes. That shifts where time goes. Implementation can shrink while understanding, review, testing and safe release take the same effort, or more. A KPI set built around how much gets written will report a boom even when the delivery pipeline is congested.</p>
+<p>DORA's <a href="https://dora.dev/research/2025/dora-report/" target="_blank" rel="noopener">State of AI-assisted Software Development 2025</a> describes AI's primary role as "an amplifier, magnifying an organization's existing strengths and weaknesses." In practice, a team with clear ownership, fast feedback and healthy review habits can turn AI help into faster delivery. A team with long queues and unclear priorities can use the same tools to produce longer queues.</p>
+<p>So the job of your KPIs is to show the whole system: work flowing in, work flowing out, what breaks along the way, and how the people doing it are coping. If you only measure the first part, AI makes your numbers look better while your customers notice nothing.</p>
+
+<h2 id="principles">Three rules before you pick a metric</h2>
+<p><strong>Measure the system, not the people.</strong> Delivery metrics describe how a team, a service and a process behave together. DORA's own guidance warns that "the goal is to improve your team's performance over time, not to compete against other teams or organizations." Once a number is used to rank individuals, people optimise the number, and it stops describing reality.</p>
+<p><strong>Pair every speed metric with a quality metric.</strong> Faster deployments are good news only if they do not come with more rollbacks. Shorter cycle time is good news only if escaped defects stay flat. Reviewing speed and stability side by side is what keeps a KPI program honest.</p>
+<p><strong>Read trends, not snapshots.</strong> A single week can be distorted by a holiday, an incident or one large migration. Look at medians and the slow end of the distribution over several weeks, and compare a team with its own history. The <a href="https://www.microsoft.com/en-us/research/publication/the-space-of-developer-productivity-theres-more-to-it-than-you-think/" target="_blank" rel="noopener">SPACE framework</a> makes the same point from the research side: developer productivity "cannot be measured by a single metric or dimension."</p>
+
+<h2 id="delivery">Delivery flow: how fast work reaches users</h2>
+<h3>1. Change lead time</h3>
+<p>The time from a change being committed to it running in production. It is one of DORA's throughput metrics and the clearest single view of how long your pipeline makes finished code wait. If lead time grows while coding gets faster, the delay is in review, testing or release, not in writing code.</p>
+<h3>2. Deployment frequency</h3>
+<p>How often you deploy to production. Frequent, small deployments usually mean smaller risks per release and faster feedback. Track it per service or application, as DORA recommends, rather than as one company-wide number that hides very different systems.</p>
+<h3>3. Cycle time, split into waiting and working</h3>
+<p>The time from an issue moving to <strong>In Progress</strong> until it is <strong>Done</strong>. On its own it is a blunt number. Split it by status and it becomes a diagnostic: time actively being built, time waiting for review, time waiting for QA, time blocked. In AI-assisted teams the active part often shrinks and the waiting parts become the story.</p>
+<h3>4. Review wait time</h3>
+<p>How long a ready pull request waits for its first substantive review. This is the metric most likely to move when AI increases the volume of changes, because review capacity does not grow at the same rate. Our guide to <a href="/blog/code-review-best-practices/">code review in the AI era</a> covers how to manage the queue once you can see it.</p>
+
+<h2 id="quality">Quality and stability: what breaks on the way</h2>
+<h3>5. Change fail rate</h3>
+<p>The share of deployments that need immediate intervention, such as a rollback or hotfix. This is DORA's main instability signal and the natural partner to deployment frequency. If both rise together, you are shipping faster and breaking more; slow down before celebrating.</p>
+<h3>6. Deployment rework rate</h3>
+<p>The share of deployments that are unplanned and caused by a production incident. DORA added it alongside change fail rate as a second instability metric. It is especially telling for AI-assisted teams: a rise suggests that changes are passing review but still not doing what the product needed.</p>
+<h3>7. Failed deployment recovery time</h3>
+<p>How long it takes to recover when a deployment fails and needs immediate intervention. Fast recovery reflects good observability, small changes and practised rollback. It matters more as release volume grows, because more releases means more chances for something to go wrong.</p>
+<h3>8. Escaped defects</h3>
+<p>Bugs found by customers or in production rather than before release, ideally grouped by severity. It is not a DORA metric, but it captures quality problems that never trigger a rollback, such as a wrong calculation or a confusing permission. Watch the trend, and read the bugs themselves: the pattern is often more useful than the count.</p>
+
+<div class="warn-box"><b>Watch the pairings</b>Deployment frequency up and change fail rate up: you are shipping risk. Cycle time down and escaped defects up: review or testing is being squeezed. Review wait time up and lead time up: the bottleneck is attention, not code.</div>
+
+<h2 id="outcomes">Outcomes: are you building the right things</h2>
+<h3>9. Planned versus unplanned work</h3>
+<p>The share of engineering time spent on planned roadmap work versus interrupts, urgent fixes and support escalations. A steadily rising unplanned share means quality or <a href="/blog/technical-debt-management/">technical debt</a> is eating capacity, even when every delivery metric looks healthy. Tag issues by type and review the split each sprint.</p>
+<h3>10. Sprint goal or outcome completion</h3>
+<p>Did the team achieve the outcome it committed to, as opposed to closing a number of tickets? Record whether each sprint goal or quarterly objective was met, partly met or missed, and why. This keeps the conversation on value delivered. It is also a better measure than <a href="/blog/sprint-velocity/">sprint velocity</a> for comparing a team with itself over time, because story points are not comparable across teams.</p>
+
+<h2 id="health">Team health: can you keep this pace</h2>
+<h3>11. Work in progress and aging work</h3>
+<p>How many items each person or team has in progress at once, and how long the oldest items have been open. High work in progress is a reliable predictor of long cycle times and constant <a href="/blog/reduce-context-switching/">context switching</a>. AI makes it easy to start more things in parallel; this metric shows whether anything is finishing.</p>
+<h3>12. Developer experience score</h3>
+<p>A short, regular survey asking engineers about focus time, build and test speed, review delays, clarity of priorities and satisfaction. Keep it to a handful of questions, run it at a steady cadence, and act visibly on what it says. It captures what system metrics miss, including the SPACE dimensions of satisfaction and well-being, collaboration, and efficiency and flow.</p>
+
+<h2 id="avoid">Metrics to stop using as KPIs</h2>
+<p>Some numbers are easy to collect and actively misleading when treated as performance targets, especially now:</p>
+<ul>
+<li><strong>Lines of code and commit counts.</strong> AI makes these grow almost for free. More code often means more to review and maintain.</li>
+<li><strong>Pull requests opened per person.</strong> Rewards splitting work into fragments and says nothing about whether changes were useful or safe.</li>
+<li><strong>AI suggestion acceptance rate as productivity.</strong> Useful when evaluating a tool, misleading as a measure of output. An accepted suggestion can still be wrong.</li>
+<li><strong>Velocity compared across teams.</strong> Story points are a planning aid calibrated by each team; comparing them invites inflation.</li>
+<li><strong>Individual leaderboards of any delivery metric.</strong> They damage collaboration, which is exactly what keeps review and incident response working.</li>
+</ul>
+<p>You can still look at some of these numbers for diagnosis. Just do not set targets on them or present them as evidence of performance.</p>
+
+<h2 id="dashboard">Build a one-page KPI review</h2>
+<p>A KPI is only useful if someone looks at it and asks a question. Keep the review to one page, owned by the engineering manager or tech lead, and spend fifteen minutes on it each week or sprint. A layout like this works for most teams:</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>KPI</th><th>Question it answers</th><th>Where the data lives</th><th>Look closer when</th></tr></thead>
+<tbody>
+<tr><td>Change lead time</td><td>How long does finished code wait?</td><td>Version control and deploy logs</td><td>It rises for several weeks</td></tr>
+<tr><td>Deployment frequency</td><td>How often do users get changes?</td><td>CI/CD pipeline</td><td>It drops without a planned reason</td></tr>
+<tr><td>Cycle time by status</td><td>Where does work wait?</td><td>Issue tracker</td><td>Waiting outgrows working time</td></tr>
+<tr><td>Review wait time</td><td>Is review keeping up?</td><td>Code host</td><td>The oldest open review keeps aging</td></tr>
+<tr><td>Change fail rate</td><td>Are releases safe?</td><td>Incident and deploy records</td><td>It rises with deployment frequency</td></tr>
+<tr><td>Recovery time</td><td>How fast do we fix failures?</td><td>Incident records</td><td>One incident dominates the period</td></tr>
+<tr><td>Planned vs unplanned</td><td>Is capacity going to the roadmap?</td><td>Issue tracker (by type)</td><td>Unplanned share grows each sprint</td></tr>
+<tr><td>Goal completion</td><td>Did we deliver the outcome?</td><td>Sprint and objective reviews</td><td>Goals are missed for the same reason</td></tr>
+<tr><td>Developer experience</td><td>Can the team sustain this?</td><td>Short recurring survey</td><td>Focus or clarity scores fall</td></tr>
+</tbody></table></div>
+<p>Notice that the table asks a question for every number. If nobody can say what decision a KPI informs, drop it. For a deeper look at the four classic delivery measures, see <a href="/blog/dora-metrics/">DORA metrics explained</a>, and for the human side of throughput, our guide to <a href="/blog/engineering-team-productivity/">engineering team productivity</a>.</p>
+
+<h2 id="rollout">A 30-day rollout your team can try</h2>
+<ol class="step-list">
+<li><div class="step-content"><strong>Week 1: pick and baseline</strong><span>Choose five to eight metrics from the twelve, with at least one from each group. Pull the last two or three months of data you already have, and write down known distortions such as holidays, migrations or incidents.</span></div></li>
+<li><div class="step-content"><strong>Week 2: share the purpose</strong><span>Explain to the team which questions the KPIs answer, that they describe the system rather than individuals, and that nobody will be ranked on them. Run the first short developer-experience survey.</span></div></li>
+<li><div class="step-content"><strong>Week 3: review and choose one experiment</strong><span>Hold the first fifteen-minute review. Pick the single biggest constraint, such as review wait time, and agree one change to try, for example a named backup reviewer or a limit on parallel work.</span></div></li>
+<li><div class="step-content"><strong>Week 4: compare and keep what helped</strong><span>Check the targeted metric and its quality partner against the baseline. Four weeks gives signals, not proof, so record context and keep measuring. Retire any KPI nobody used.</span></div></li>
+</ol>
+<div class="tip-box"><b>Keep it lightweight</b>Most of these numbers already exist in your code host, CI pipeline and issue tracker. Start by reading them consistently before buying or building a new analytics tool.</div>
+
+<h2 id="projiq">Track the work behind the metrics in Projiq</h2>
+<p>Several of these KPIs depend on clean data from your issue tracker. In Projiq, custom workflow statuses let you separate active work from waiting states such as review and QA, so cycle time by status reflects reality. Issue types and labels make the planned-versus-unplanned split easy to report, and sprint goals and reports keep outcome completion visible next to the work itself.</p>
+<p>Deployment and incident data stays in your CI/CD and monitoring tools; Projiq tracks the planning and delivery work around it. Start with the statuses your team actually uses, and adjust the workflow when the board stops matching how work really moves.</p>
+<div class="art-cta"><h3>Measure delivery, not just activity</h3><p>Plan sprints, track work by status and keep goals next to the issues that deliver them in Projiq.</p><a href="https://app.projiq.app/register-org">Start your free trial</a></div><section class="faq-block"><h2 id="faq">Frequently asked questions</h2><details class="faq-entry"><summary>What are the most important engineering KPIs?</summary><div class="faq-ans">Start with a small balanced set: change lead time and deployment frequency for flow, change fail rate and failed deployment recovery time for stability, one outcome measure such as sprint goal completion, and one team-health signal such as a short developer survey. Add more only when a specific question needs answering.</div></details><details class="faq-entry"><summary>Should we measure how much code AI tools write?</summary><div class="faq-ans">Track adoption if you are evaluating a tool, but do not treat generated lines, accepted suggestions or opened pull requests as productivity. Those numbers describe how much work entered the system, not whether reliable changes reached users. Watch review wait time, rework and change fail rate to see what the extra output costs.</div></details><details class="faq-entry"><summary>Can engineering KPIs be used in performance reviews?</summary><div class="faq-ans">Team-level delivery metrics are a poor basis for judging individuals. They depend on the system, the codebase and the kind of work, and people quickly learn to optimise a number they are rated on. Use them to find bottlenecks and discuss improvements, and assess individuals through goals, impact and feedback instead.</div></details><details class="faq-entry"><summary>How many KPIs should an engineering team track?</summary><div class="faq-ans">Fewer than you think. Five to eight metrics that someone reviews every week are more useful than a dashboard of thirty that nobody opens. Every KPI should answer a question the team actually asks, and have an owner who looks at it.</div></details><details class="faq-entry"><summary>Are DORA metrics enough on their own?</summary><div class="faq-ans">DORA metrics describe software delivery throughput and instability well, but they say little about whether you built the right thing or whether the team can sustain its pace. Pair them with an outcome measure and a team-health signal, as the SPACE framework recommends looking at several dimensions together.</div></details><details class="faq-entry"><summary>How often should we review engineering KPIs?</summary><div class="faq-ans">Look at flow and stability trends weekly or every sprint, and at outcome and team-health measures monthly or quarterly. Compare a team with its own history rather than with other teams, and write down what changed so a quiet week is not mistaken for lasting improvement.</div></details></section><h2 id="sources">Sources and further reading</h2><p>The KPI selection, pairings and rollout plan above are Projiq's editorial guidance. The linked research describes delivery metrics and productivity measurement; it does not validate the specific 30-day plan.</p><ul><li><a href="https://dora.dev/guides/dora-metrics/">DORA: Software delivery performance metrics</a></li><li><a href="https://dora.dev/research/2025/dora-report/">DORA: State of AI-assisted Software Development 2025</a></li><li><a href="https://www.microsoft.com/en-us/research/publication/the-space-of-developer-productivity-theres-more-to-it-than-you-think/">Forsgren et al.: The SPACE of Developer Productivity (ACM Queue, 2021)</a></li></ul></article><aside class="art-sidebar"><div class="sb-card"><h4>On this page</h4><ul class="toc-list"><li><a href="#why-now">Why engineering KPIs need a rethink now</a></li><li><a href="#principles">Three rules before you pick a metric</a></li><li><a href="#delivery">Delivery flow</a></li><li><a href="#quality">Quality and stability</a></li><li><a href="#outcomes">Outcomes</a></li><li><a href="#health">Team health</a></li><li><a href="#avoid">Metrics to stop using</a></li><li><a href="#dashboard">Build a one-page KPI review</a></li><li><a href="#rollout">A 30-day rollout</a></li><li><a href="#projiq">Track the work in Projiq</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></div><div class="sb-card"><h4>Related articles</h4><ul class="toc-list"><li><a href="/blog/dora-metrics/">DORA metrics explained</a></li><li><a href="/blog/code-review-best-practices/">Code review in the AI era</a></li><li><a href="/blog/engineering-team-productivity/">Engineering team productivity</a></li></ul></div></aside></div></main>
+
+<footer class="b-footer">
+  <div class="b-footer-inner">
+    <div class="b-footer-grid">
+      <div class="b-footer-brand">
+        <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+        <p>Project management built for engineering organizations. Sprints, boards, timelines, and real-time collaboration — one plan for your whole org.</p>
+      </div>
+      <div class="b-footer-col">
+        <h5>Product</h5>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#security">Security</a>
+        <a href="https://app.projiq.app/login">Sign In</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Blog</h5>
+        <a href="/blog/">All Articles</a>
+        <a href="/blog/ai-agents-engineering/">AI Agents 2026</a>
+        <a href="/blog/best-ai-coding-tools/">AI Coding Tools</a>
+        <a href="/blog/reduce-context-switching/">Context Switching</a>
+        <a href="/blog/dora-metrics/">DORA Metrics</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Alternatives</h5>
+        <a href="/jira-alternative/">Jira Alternative</a>
+        <a href="/linear-alternative/">Linear Alternative</a>
+        <a href="/asana-alternative/">Asana Alternative</a>
+        <a href="https://app.projiq.app/register-org">Free Trial</a>
+      </div>
+    </div>
+    <div class="b-footer-bottom">
+      <span class="b-footer-copy">© 2026 Projiq. All rights reserved.</span>
+      <a href="https://www.linkedin.com/company/porjiq-app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.38);font-size:12px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#2DD4BF'" onmouseout="this.style.color='rgba(255,255,255,.38)'"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      <span class="b-footer-copy">Built for engineering organizations.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var prog=document.getElementById('prog');
+  window.addEventListener('scroll',function(){
+    var d=document.documentElement;
+    var pct=(d.scrollTop||document.body.scrollTop)/(d.scrollHeight-d.clientHeight||1)*100;
+    prog.style.width=Math.min(pct,100)+'%';
+  },{passive:true});
+  var links=document.querySelectorAll('.art-sidebar .sb-card:first-child .toc-list a');
+  var heads=Array.from(links).map(function(l){
+    var id=l.getAttribute('href').replace('#','');
+    return document.getElementById(id);
+  }).filter(Boolean);
+  window.addEventListener('scroll',function(){
+    var top=window.scrollY+100;
+    var cur=heads[0];
+    heads.forEach(function(h){if(h&&h.offsetTop<=top)cur=h;});
+    links.forEach(function(l){l.classList.toggle('active',cur&&l.getAttribute('href')==='#'+cur.id);});
+  },{passive:true});
+})();
+</script>
+<style>.back-top{position:fixed;bottom:32px;right:32px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#14B8A6,#3B82F6);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,box-shadow .2s;z-index:500;box-shadow:0 4px 18px rgba(20,184,166,.40)}.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}.back-top:hover{box-shadow:0 6px 28px rgba(20,184,166,.60)}.back-top svg{display:block}@media(max-width:600px){.back-top{bottom:20px;right:20px;width:42px;height:42px}}</style>
+<button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4 9l5-5 5 5"/></svg></button>
+<script>var _bt=document.getElementById('back-top');window.addEventListener('scroll',function(){_bt.classList.toggle('visible',window.scrollY>320)},{passive:true});</script>
+</body>
+</html>
