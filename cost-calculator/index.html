@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Per-Seat Pricing Calculator: Jira, Linear &amp; Asana vs Flat Pricing | Projiq</title>
+<meta name="description" content="Calculate what your project management tool really costs as your team grows. Compare per-seat pricing from Jira, Linear and Asana with Projiq's flat organization pricing.">
+<link rel="canonical" href="https://projiq.app/cost-calculator/">
+<meta property="og:title" content="Per-Seat Pricing Calculator: What Will Your Project Tool Cost as You Grow?">
+<meta property="og:description" content="Compare per-seat pricing from Jira, Linear and Asana with flat organization pricing. Enter your team size and see the difference.">
+<meta property="og:image" content="https://projiq.app/og.png">
+<meta property="og:url" content="https://projiq.app/cost-calculator/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Per-Seat Pricing Calculator | Projiq">
+<meta name="twitter:image" content="https://projiq.app/og.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/favicon-192.png">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RHZ0CDYYFV"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RHZ0CDYYFV');</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Projiq Per-Seat Pricing Calculator","url":"https://projiq.app/cost-calculator/","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"Compare per-seat project management pricing with flat organization pricing for your team size.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Projiq","url":"https://projiq.app/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projiq.app/"},{"@type":"ListItem","position":2,"name":"Cost Calculator","item":"https://projiq.app/cost-calculator/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between per-seat and flat pricing?","acceptedAnswer":{"@type":"Answer","text":"Per-seat pricing charges a fee for every user each month, so the bill grows with every person you add. Flat organization pricing charges one price for the whole organization up to a member limit, so adding people does not change the bill until you move to the next plan."}},{"@type":"Question","name":"When is per-seat pricing cheaper than Projiq?","acceptedAnswer":{"@type":"Answer","text":"For small teams, per-seat tools are often cheaper, and some offer free plans for a handful of users. The calculator shows the team sizes where Projiq's flat price costs less than the per-seat tool you selected. They depend on the per-user price you enter."}},{"@type":"Question","name":"Where do the competitor prices come from?","acceptedAnswer":{"@type":"Answer","text":"The presets are approximate published list prices per user per month with annual billing, checked in December 2026. Vendors change prices, charge more for monthly billing and offer volume discounts, so enter the price on your own invoice for an exact comparison."}},{"@type":"Question","name":"What does Projiq cost?","acceptedAnswer":{"@type":"Answer","text":"Projiq is priced per organization per month: Starter is $149 for up to 10 members, Professional is $299 for up to 50 members and includes sprint planning, burndown and roadmaps, and Enterprise starts at $599 for unlimited members. Every plan has a 14-day free trial."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#030812;color:#F1F5F9;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.b-nav{position:sticky;top:0;z-index:200;background:rgba(3,8,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.b-nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center}
+.b-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#F1F5F9;flex-shrink:0}
+.b-logo-mark{flex-shrink:0;display:block}.b-dot-app{color:#06B6D4}
+.b-nav-links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.b-nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.55);transition:color .2s}
+.b-nav-links a:hover,.b-nav-links a.active{color:#F1F5F9}
+.b-nav-cta{background:linear-gradient(90deg,#3B82F6,#8B5CF6);color:#fff;padding:8px 20px;border-radius:9px;font-size:13px;font-weight:700;flex-shrink:0;transition:opacity .2s}
+.b-nav-cta:hover{opacity:.86}
+
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.hero{text-align:center;padding:64px 0 40px;position:relative}
+.hero::before{content:'';position:absolute;inset:-40px 0 auto;height:420px;background:radial-gradient(ellipse at 50% 0%,rgba(79,70,229,.22),transparent 65%);pointer-events:none;z-index:-1}
+.eyebrow{display:inline-flex;padding:5px 14px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;background:rgba(20,184,166,.11);border:1px solid rgba(20,184,166,.28);color:#2DD4BF;margin-bottom:20px}
+.hero h1{font-size:clamp(32px,5vw,56px);font-weight:900;line-height:1.1;letter-spacing:-1.2px;margin-bottom:18px}
+.gr{background:linear-gradient(90deg,#818CF8,#06B6D4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:18px;color:rgba(255,255,255,.6);max-width:680px;margin:0 auto}
+
+.calc{display:grid;grid-template-columns:400px 1fr;gap:24px;margin-bottom:28px}
+.card{background:rgba(10,22,40,.78);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:28px}
+.card h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.42);margin-bottom:22px}
+.field{margin-bottom:24px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600;color:rgba(255,255,255,.82);margin-bottom:10px;gap:10px}
+.field label .val{font-size:22px;font-weight:800;color:#F1F5F9}
+.field .hint{font-size:12px;color:rgba(255,255,255,.38);margin-top:7px;line-height:1.5}
+input[type=range]{width:100%;accent-color:#14B8A6;height:6px;cursor:pointer}
+select,input[type=number]{width:100%;background:#071226;border:1px solid rgba(255,255,255,.14);border-radius:10px;color:#F1F5F9;font-size:15px;padding:11px 12px;font-family:inherit}
+select:focus,input:focus{outline:2px solid rgba(20,184,166,.6);outline-offset:1px}
+.price-row{display:flex;align-items:center;gap:10px}
+.price-row span{font-size:14px;color:rgba(255,255,255,.5);white-space:nowrap}
+.toggle{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:14px;color:rgba(255,255,255,.78);line-height:1.5}
+.toggle input{margin-top:3px;width:18px;height:18px;accent-color:#14B8A6;flex-shrink:0}
+
+.verdict{border-radius:16px;padding:24px 26px;margin-bottom:22px}
+.verdict.save{background:linear-gradient(135deg,rgba(20,184,166,.16),rgba(59,130,246,.10));border:1px solid rgba(20,184,166,.32)}
+.verdict.lose{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.28)}
+.verdict .lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:rgba(255,255,255,.55)}
+.verdict .big{font-size:clamp(34px,4.5vw,52px);font-weight:900;letter-spacing:-1.5px;line-height:1.1;margin:6px 0 6px}
+.verdict.save .big{color:#2DD4BF}
+.verdict.lose .big{color:#FBBF24}
+.verdict p{font-size:15px;color:rgba(255,255,255,.7)}
+
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.col{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:18px}
+.col .name{font-size:13px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.col .dot{width:11px;height:11px;border-radius:3px;display:inline-block}
+.col .m{font-size:28px;font-weight:900;letter-spacing:-.5px}
+.col .m small{font-size:14px;font-weight:600;color:rgba(255,255,255,.45)}
+.col .sub{font-size:13px;color:rgba(255,255,255,.5);margin-top:4px;line-height:1.5}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.fact{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:16px}
+.fact .k{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.4)}
+.fact .v{font-size:20px;font-weight:800;margin-top:4px}
+.fact .d{font-size:12px;color:rgba(255,255,255,.45);margin-top:2px;line-height:1.45}
+
+.chart-wrap{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:18px 18px 10px}
+.chart-title{font-size:13px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:8px}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:rgba(255,255,255,.6);margin-bottom:6px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+svg text{font-family:inherit}
+
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;padding:13px 26px;border-radius:10px;font-size:15px;font-weight:700;transition:opacity .2s}
+.btn-p{background:linear-gradient(90deg,#14B8A6,#3B82F6);color:#fff}
+.btn-s{border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.85)}
+.btn:hover{opacity:.86}
+
+.note{font-size:12.5px;color:rgba(255,255,255,.4);line-height:1.65;max-width:900px;margin:0 auto 56px;text-align:center}
+.note a{color:#2DD4BF;text-decoration:underline;text-underline-offset:2px}
+
+.section{padding:24px 0 56px}
+.section h2{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.5px;margin-bottom:22px;text-align:center}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.why .card h3{font-size:17px;font-weight:800;margin-bottom:8px}
+.why .card p{font-size:14px;color:rgba(255,255,255,.6);line-height:1.65}
+.faq{max-width:820px;margin:0 auto}
+.faq details{border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:10px;background:rgba(10,22,40,.6)}
+.faq summary{padding:17px 22px;font-size:15px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';color:#2DD4BF;font-size:18px;font-weight:400;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details[open]{border-color:rgba(20,184,166,.22)}
+.faq .a{padding:0 22px 18px;font-size:14px;color:rgba(255,255,255,.62);line-height:1.75}
+
+.b-footer{background:#020810;border-top:1px solid rgba(255,255,255,.07);padding:56px 24px 32px}
+.b-footer-inner{max-width:1200px;margin:0 auto}
+.b-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.b-footer-brand p{color:rgba(255,255,255,.38);font-size:13px;line-height:1.7;margin-top:14px;max-width:230px}
+.b-footer-col h5{color:#F1F5F9;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.b-footer-col a{display:block;color:rgba(255,255,255,.38);font-size:13px;margin-bottom:9px;transition:color .2s}
+.b-footer-col a:hover{color:#2DD4BF}
+.b-footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
+
+@media(max-width:980px){.calc{grid-template-columns:1fr}.why{grid-template-columns:1fr}}
+@media(max-width:600px){.b-nav-links{display:none}.b-nav-cta{margin-left:auto}.compare,.facts{grid-template-columns:1fr}.card{padding:20px}.b-footer-grid{grid-template-columns:1fr;gap:24px}.hero{padding:44px 0 28px}.hero h1 br{display:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<nav class="b-nav">
+  <div class="b-nav-inner">
+    <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+    <div class="b-nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/cost-calculator/" class="active">Cost Calculator</a>
+      <a href="/blog/">Blog</a>
+    </div>
+    <a href="https://app.projiq.app/register-org?utm_source=calculator&amp;utm_medium=web&amp;utm_campaign=cost_calculator" class="b-nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">Free calculator</span>
+    <h1>What will your project tool<br><span class="gr">cost as your team grows?</span></h1>
+    <p>Per-seat tools charge for every person you hire. Compare that with Projiq's flat organization price for your team size today and next year.</p>
+  </section>
+
+  <section class="calc" aria-label="Cost calculator">
+    <div class="card">
+      <h2>Your team</h2>
+
+      <div class="field">
+        <label for="size">Team size today <span class="val" id="sizeVal">20</span></label>
+        <input type="range" id="size" min="3" max="150" value="20">
+      </div>
+
+      <div class="field">
+        <label for="future">Team size in 12 months <span class="val" id="futureVal">30</span></label>
+        <input type="range" id="future" min="3" max="200" value="30">
+        <div class="hint">Include engineers, product managers, designers and anyone else who needs access.</div>
+      </div>
+
+      <div class="field">
+        <label for="tool">Compare with</label>
+        <select id="tool">
+          <option value="8.48" data-name="Jira Standard">Jira Standard (about $8.48 / user)</option>
+          <option value="15.56" data-name="Jira Premium">Jira Premium (about $15.56 / user)</option>
+          <option value="10" data-name="Linear Basic">Linear Basic (about $10 / user)</option>
+          <option value="16" data-name="Linear Business" selected>Linear Business (about $16 / user)</option>
+          <option value="10.99" data-name="Asana Starter">Asana Starter (about $10.99 / user)</option>
+          <option value="24.99" data-name="Asana Advanced">Asana Advanced (about $24.99 / user)</option>
+          <option value="custom" data-name="Your current tool">Other tool (enter price)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="price">Price per user, per month</label>
+        <div class="price-row"><span>$</span><input type="number" id="price" min="0" step="0.01" value="16"><span>/ user / mo</span></div>
+        <div class="hint">Approximate list price with annual billing. Change it to match your invoice.</div>
+      </div>
+
+      <div class="field" style="margin-bottom:0">
+        <label class="toggle"><input type="checkbox" id="sprints" checked> We need sprint planning, burndown charts and roadmaps</label>
+        <div class="hint">These are on Projiq Professional and above. Without them, teams of up to 10 can use Starter.</div>
+      </div>
+    </div>
+
+    <div class="card" aria-live="polite">
+      <h2>The comparison</h2>
+
+      <div class="verdict save" id="verdict">
+        <div class="lbl" id="vLbl">You could save per year</div>
+        <div class="big" id="vBig">$0</div>
+        <p id="vTxt"></p>
+      </div>
+
+      <div class="compare">
+        <div class="col">
+          <div class="name"><i class="dot" style="background:#F87171"></i><span id="toolName">Linear Business</span></div>
+          <div class="m" id="seatM">$0<small>/mo</small></div>
+          <div class="sub" id="seatSub"></div>
+        </div>
+        <div class="col">
+          <div class="name"><i class="dot" style="background:#2DD4BF"></i>Projiq <span id="planName" style="color:rgba(255,255,255,.5);font-weight:600"></span></div>
+          <div class="m" id="flatM">$0<small>/mo</small></div>
+          <div class="sub" id="flatSub"></div>
+        </div>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><div class="k">Projiq is cheaper at</div><div class="v" id="breakV">-</div><div class="d" id="breakD"></div></div>
+        <div class="fact"><div class="k">Cost per person</div><div class="v" id="ppV">-</div><div class="d" id="ppD"></div></div>
+        <div class="fact"><div class="k">Cost of growing</div><div class="v" id="growV">-</div><div class="d" id="growD"></div></div>
+      </div>
+
+      <div class="chart-wrap">
+        <div class="chart-title">Monthly cost by team size</div>
+        <div class="legend"><span><i style="background:#F87171"></i><b id="legTool" style="font-weight:600">Per-seat</b></span><span><i style="background:#2DD4BF"></i>Projiq</span><span><i style="background:rgba(255,255,255,.5)"></i>Your team today</span></div>
+        <svg id="chart" viewBox="0 0 640 240" width="100%" role="img" aria-label="Line chart comparing monthly cost by team size"></svg>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-p" href="https://app.projiq.app/register-org?plan=professional&amp;utm_source=calculator&amp;utm_medium=web&amp;utm_campaign=cost_calculator">Start 14-day free trial</a>
+        <a class="btn btn-s" href="/#pricing">See all plans</a>
+      </div>
+    </div>
+  </section>
+
+  <p class="note">Competitor prices are approximate published list prices per user per month with annual billing, checked in December 2026. Monthly billing usually costs more, larger teams may get volume discounts, and some tools offer free plans for very small teams. Enter your actual price for an exact comparison. Projiq prices are per organization per month as shown on our <a href="/#pricing">pricing page</a>: Starter $149 (up to 10 members), Professional $299 (up to 50), Enterprise from $599 (unlimited). Taxes not included.</p>
+
+  <section class="section">
+    <h2>Why flat pricing matters for growing teams</h2>
+    <div class="why">
+      <div class="card"><h3>Hiring doesn't raise the bill</h3><p>Add engineers, designers or contractors without a new line on your invoice until you reach your plan's member limit.</p></div>
+      <div class="card"><h3>Invite everyone who should see the work</h3><p>Stakeholders, support and clients can join as Viewers. No more deciding who is "worth" a seat.</p></div>
+      <div class="card"><h3>A budget you can predict</h3><p>One number per month, per organization. Easier to plan, easier to approve, no true-up surprises.</p></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <h2>Frequently asked questions</h2>
+    <div class="faq">
+      <details><summary>What is the difference between per-seat and flat pricing?</summary><div class="a">Per-seat pricing charges a fee for every user each month, so the bill grows with every person you add. Flat organization pricing charges one price for the whole organization up to a member limit, so adding people does not change the bill until you move to the next plan.</div></details>
+      <details><summary>When is per-seat pricing cheaper than Projiq?</summary><div class="a">For small teams, per-seat tools are often cheaper, and some offer free plans for a handful of users. The calculator shows the team sizes where Projiq's flat price costs less than the per-seat tool you selected. They depend on the per-user price you enter.</div></details>
+      <details><summary>Where do the competitor prices come from?</summary><div class="a">The presets are approximate published list prices per user per month with annual billing, checked in December 2026. Vendors change prices, charge more for monthly billing and offer volume discounts, so enter the price on your own invoice for an exact comparison.</div></details>
+      <details><summary>What does Projiq cost?</summary><div class="a">Projiq is priced per organization per month: Starter is $149 for up to 10 members, Professional is $299 for up to 50 members and includes sprint planning, burndown and roadmaps, and Enterprise starts at $599 for unlimited members. Every plan has a 14-day free trial.</div></details>
+    </div>
+  </section>
+</main>
+
+<footer class="b-footer">
+  <div class="b-footer-inner">
+    <div class="b-footer-grid">
+      <div class="b-footer-brand">
+        <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+        <p>Project management built for engineering organizations. Sprints, boards, timelines, and real-time collaboration — one plan for your whole org.</p>
+      </div>
+      <div class="b-footer-col">
+        <h5>Product</h5>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/cost-calculator/">Cost Calculator</a>
+        <a href="https://app.projiq.app/login">Sign In</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Blog</h5>
+        <a href="/blog/">All Articles</a>
+        <a href="/blog/jira-vs-linear/">Jira vs Linear</a>
+        <a href="/blog/project-management-for-startups/">PM for Startups</a>
+        <a href="/blog/reduce-meeting-time/">Cut Meeting Time</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Alternatives</h5>
+        <a href="/jira-alternative/">Jira Alternative</a>
+        <a href="/linear-alternative/">Linear Alternative</a>
+        <a href="/asana-alternative/">Asana Alternative</a>
+        <a href="https://app.projiq.app/register-org">Free Trial</a>
+      </div>
+    </div>
+    <div class="b-footer-bottom">
+      <span class="b-footer-copy">© 2026 Projiq. All rights reserved.</span>
+      <span class="b-footer-copy">Built for engineering organizations.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var size=$('size'),future=$('future'),tool=$('tool'),price=$('price'),sprints=$('sprints');
+
+  // Projiq plans (per organization per month) — keep in sync with /#pricing
+  function plan(n,needSprints){
+    if(n<=10&&!needSprints) return {name:'Starter',cost:149,limit:10};
+    if(n<=50) return {name:'Professional',cost:299,limit:50};
+    return {name:'Enterprise',cost:599,limit:Infinity,from:true};
+  }
+  var usd=function(v){return '$'+Math.round(v).toLocaleString('en-US');};
+  var usd2=function(v){return '$'+v.toFixed(2);};
+
+  // Team-size ranges where Projiq costs less than the per-seat tool. There can be more than
+  // one, e.g. cheaper on Professional at 36-50, per-seat cheaper again at 51-70, then cheaper.
+  var MAXN=1000;
+  function cheaperRanges(p,needSprints){
+    var out=[],start=null;
+    for(var n=1;n<=MAXN;n++){
+      var c=n*p>plan(n,needSprints).cost;
+      if(c&&start===null) start=n;
+      if(!c&&start!==null){ out.push([start,n-1]); start=null; }
+    }
+    if(start!==null) out.push([start,Infinity]);
+    return out;
+  }
+  function fmtRanges(r){
+    return r.map(function(x){return x[1]===Infinity?x[0]+'+':(x[0]===x[1]?''+x[0]:x[0]+'–'+x[1]);}).join(' and ');
+  }
+  function inRanges(r,n){ return r.some(function(x){return n>=x[0]&&n<=x[1];}); }
+  function nextCheaper(r,n){ for(var i=0;i<r.length;i++){ if(r[i][0]>n) return r[i][0]; } return null; }
+
+  function drawChart(p,needSprints,n){
+    var W=640,H=240,L=52,R=12,T=12,B=30,maxN=Math.max(100,Math.ceil(n/25)*25);
+    var maxY=Math.max(maxN*p,700);
+    var x=function(v){return L+(v/maxN)*(W-L-R);},y=function(v){return T+(1-v/maxY)*(H-T-B);};
+    var s='';
+    var step=maxY>4000?2000:maxY>2000?1000:500;
+    for(var g=0;g<=maxY;g+=step){
+      s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y(g)+'" y2="'+y(g)+'" stroke="rgba(255,255,255,.07)"/>';
+      s+='<text x="'+(L-8)+'" y="'+(y(g)+4)+'" fill="rgba(255,255,255,.4)" font-size="11" text-anchor="end">$'+g.toLocaleString('en-US')+'</text>';
+    }
+    for(var t=0;t<=maxN;t+=maxN/4){
+      s+='<text x="'+x(t)+'" y="'+(H-10)+'" fill="rgba(255,255,255,.4)" font-size="11" text-anchor="middle">'+t+(t===maxN?' people':'')+'</text>';
+    }
+    s+='<line x1="'+x(0)+'" y1="'+y(0)+'" x2="'+x(maxN)+'" y2="'+y(maxN*p)+'" stroke="#F87171" stroke-width="3" stroke-linecap="round"/>';
+    var d='',prev=null;
+    for(var i=1;i<=maxN;i++){
+      var c=plan(i,needSprints).cost;
+      if(prev===null) d+='M'+x(1)+' '+y(c);
+      else if(c!==prev) d+=' L'+x(i-0.5)+' '+y(prev)+' L'+x(i-0.5)+' '+y(c);
+      prev=c;
+    }
+    d+=' L'+x(maxN)+' '+y(prev);
+    s+='<path d="'+d+'" fill="none" stroke="#2DD4BF" stroke-width="3" stroke-linejoin="round"/>';
+    s+='<line x1="'+x(n)+'" x2="'+x(n)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="rgba(255,255,255,.45)" stroke-dasharray="4 4"/>';
+    s+='<circle cx="'+x(n)+'" cy="'+y(n*p)+'" r="5" fill="#F87171"/><circle cx="'+x(n)+'" cy="'+y(plan(n,needSprints).cost)+'" r="5" fill="#2DD4BF"/>';
+    $('chart').innerHTML=s;
+  }
+
+  function update(){
+    var n=+size.value,f=+future.value,p=Math.max(0,parseFloat(price.value)||0),needS=sprints.checked;
+    var tName=tool.options[tool.selectedIndex].getAttribute('data-name');
+    $('sizeVal').textContent=n; $('futureVal').textContent=f;
+    $('toolName').textContent=tName; $('legTool').textContent=tName;
+
+    var seat=n*p,pl=plan(n,needS),flat=pl.cost,diffYr=(seat-flat)*12;
+    $('seatM').innerHTML=usd(seat)+'<small>/mo</small>';
+    $('seatSub').textContent=n+' users × '+usd2(p)+' = '+usd(seat*12)+' per year';
+    $('planName').textContent=pl.name;
+    $('flatM').innerHTML=(pl.from?'from ':'')+usd(flat)+'<small>/mo</small>';
+    $('flatSub').textContent=(pl.limit===Infinity?'Unlimited members':'Up to '+pl.limit+' members')+' = '+(pl.from?'from ':'')+usd(flat*12)+' per year';
+
+    var v=$('verdict');
+    if(diffYr>0){
+      v.className='verdict save'; $('vLbl').textContent='You could save per year';
+      $('vBig').textContent=usd(diffYr);
+      $('vTxt').textContent='At '+n+' people, Projiq '+pl.name+' costs '+Math.round(diffYr/(seat*12)*100)+'% less than '+tName+'.';
+    } else {
+      v.className='verdict lose'; $('vLbl').textContent='At this size, per-seat is cheaper by';
+      $('vBig').textContent=usd(-diffYr)+'/yr';
+      var rr=cheaperRanges(p,needS),nx=nextCheaper(rr,n);
+      $('vTxt').textContent='For '+n+' people, '+tName+' costs less. '+(nx?'Projiq becomes cheaper at '+nx+' people'+(inRanges(rr,f)?', and your 12-month team size of '+f+' falls in a range where Projiq costs less.':'.'):'Try a different tool or price.');
+    }
+
+    var r=cheaperRanges(p,needS);
+    $('breakV').textContent=r.length?fmtRanges(r):'n/a';
+    $('breakD').textContent=r.length?'Team sizes (people) where Projiq costs less than '+tName+'.':'Enter a price above $0.';
+    $('ppV').textContent=usd2(flat/n);
+    $('ppD').textContent='Projiq per person per month, vs '+usd2(p)+' per seat.';
+
+    var seatF=f*p,flatF=plan(f,needS).cost,dSeat=(seatF-seat)*12,dFlat=(flatF-flat)*12;
+    if(f>n){
+      $('growV').textContent='+'+usd(dSeat)+'/yr';
+      $('growD').textContent='Extra '+tName+' cost for '+(f-n)+' new hires. Projiq: '+(dFlat>0?'+'+usd(dFlat)+'/yr (plan change).':'$0 extra.');
+    } else {
+      $('growV').textContent='No growth';
+      $('growD').textContent='Set a bigger team in 12 months to see what hiring adds.';
+    }
+    drawChart(p,needS,n);
+  }
+
+  tool.addEventListener('change',function(){
+    if(tool.value!=='custom') price.value=tool.value; else { price.focus(); price.select(); }
+    update();
+  });
+  price.addEventListener('input',function(){
+    var match=false;
+    for(var i=0;i<tool.options.length;i++){ if(tool.options[i].value===price.value){match=true;} }
+    if(!match&&tool.value!=='custom'&&price.value!==tool.value) tool.value='custom';
+    update();
+  });
+  [size,future,sprints].forEach(function(el){el.addEventListener('input',update);});
+  size.addEventListener('input',function(){ if(+future.value<+size.value){future.value=size.value;} update(); });
+
+  // Shareable presets: /cost-calculator/?size=25&future=40&price=8.48&sprints=0
+  var q=new URLSearchParams(location.search);
+  var clamp=function(v,el){return Math.min(+el.max,Math.max(+el.min,v));};
+  if(q.get('size')) size.value=clamp(parseInt(q.get('size'),10)||20,size);
+  if(q.get('future')) future.value=clamp(parseInt(q.get('future'),10)||30,future);
+  if(+future.value<+size.value) future.value=size.value;
+  if(q.get('price')){
+    price.value=Math.max(0,parseFloat(q.get('price'))||0);
+    tool.value='custom';
+    for(var i=0;i<tool.options.length;i++){ if(parseFloat(tool.options[i].value)===parseFloat(price.value)){tool.selectedIndex=i;} }
+  }
+  if(q.get('sprints')==='0') sprints.checked=false;
+
+  var sent=false;
+  document.addEventListener('input',function(){ if(!sent&&window.gtag){gtag('event','calculator_used');sent=true;} });
+  update();
+})();
+</script>
+</body>
+</html>
