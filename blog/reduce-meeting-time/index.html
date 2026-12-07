@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering Teams: How to Cut Meeting Time in Half Without Losing Alignment | Projiq Blog</title>
+<meta name="description" content="A practical guide to reducing meeting time for engineering teams: audit what your meetings cost, move status updates to async, shorten planning, protect focus time, and keep everyone aligned.">
+<link rel="canonical" href="https://projiq.app/blog/reduce-meeting-time/">
+<meta property="og:title" content="Engineering Teams: How to Cut Meeting Time in Half Without Losing Alignment">
+<meta property="og:description" content="A practical guide to reducing meeting time for engineering teams: audit what your meetings cost, move status updates to async, shorten planning, protect focus time, and keep everyone aligned.">
+<meta property="og:image" content="https://projiq.app/og.png">
+<meta property="og:url" content="https://projiq.app/blog/reduce-meeting-time/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-07">
+<meta property="article:author" content="Projiq Team">
+<meta property="article:section" content="Productivity">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Engineering Teams: How to Cut Meeting Time in Half Without Losing Alignment">
+<meta name="twitter:image" content="https://projiq.app/og.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Engineering Teams: How to Cut Meeting Time in Half Without Losing Alignment", "description": "A practical guide to reducing meeting time for engineering teams: audit what your meetings cost, move status updates to async, shorten planning, protect focus time, and keep everyone aligned.", "author": {"@type": "Organization", "name": "Projiq Team"}, "publisher": {"@type": "Organization", "name": "Projiq", "logo": {"@type": "ImageObject", "url": "https://projiq.app/og.png"}}, "datePublished": "2026-12-07", "dateModified": "2026-12-07", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://projiq.app/blog/reduce-meeting-time/"}, "image": "https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://projiq.app/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://projiq.app/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to Cut Meeting Time in Half", "item": "https://projiq.app/blog/reduce-meeting-time/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many hours of meetings per week is too many for an engineer?", "acceptedAnswer": {"@type": "Answer", "text": "There is no universal number, but a useful warning sign is when an engineer no longer has several uninterrupted blocks of two hours or more each week. Count fragmentation as well as total hours: four 30-minute meetings spread across a day can cost more focus than one two-hour session."}}, {"@type": "Question", "name": "Should we get rid of the daily standup?", "acceptedAnswer": {"@type": "Answer", "text": "Not necessarily. Many teams keep a short live standup on some days and replace it with a written update on others. If the live standup has turned into a status report for a manager, move status into the board and keep any live conversation focused on blockers and coordination."}}, {"@type": "Question", "name": "How do we stay aligned without regular status meetings?", "acceptedAnswer": {"@type": "Answer", "text": "Make status visible where the work already lives. A board that reflects reality, a short weekly written update from the lead, decisions recorded next to the issues they affect, and a regular demo usually give stakeholders more reliable information than a recurring status call."}}, {"@type": "Question", "name": "What is a meeting audit?", "acceptedAnswer": {"@type": "Answer", "text": "A meeting audit lists every recurring meeting a team attends, with its length, frequency, attendees and purpose, then multiplies length by attendees to show the weekly person-hours each one costs. It turns a vague feeling of too many meetings into specific candidates to shorten, shrink or replace."}}, {"@type": "Question", "name": "How long should sprint planning take?", "acceptedAnswer": {"@type": "Answer", "text": "The Scrum Guide sets a maximum of eight hours for a one-month sprint, with shorter sprints usually needing less. Teams that refine the backlog beforehand often finish planning for a two-week sprint in an hour or two, because the meeting is spent choosing work rather than discovering what it means."}}, {"@type": "Question", "name": "Do no-meeting days work for engineering teams?", "acceptedAnswer": {"@type": "Answer", "text": "They can, if the whole team and its stakeholders respect them. Start with one or two protected days or half-days, agree what counts as an exception, such as production incidents, and review after a few weeks whether focus time actually increased or meetings simply moved to other days."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#030812;color:#F1F5F9;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.prog{position:fixed;top:60px;left:0;height:3px;background:linear-gradient(90deg,#14B8A6,#06B6D4,#3B82F6);width:0;z-index:300;transition:width .08s linear}
+
+.b-nav{position:sticky;top:0;z-index:200;background:rgba(3,8,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.b-nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center}
+.b-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#F1F5F9;flex-shrink:0}
+.b-logo-mark{flex-shrink:0;display:block}.b-dot-app{color:#06B6D4}
+.b-nav-links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.b-nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.55);transition:color .2s}
+.b-nav-links a:hover,.b-nav-links a.active{color:#F1F5F9}
+.b-nav-cta{background:linear-gradient(90deg,#3B82F6,#8B5CF6);color:#fff;padding:8px 20px;border-radius:9px;font-size:13px;font-weight:700;flex-shrink:0;transition:opacity .2s}
+.b-nav-cta:hover{opacity:.86}
+
+.b-crumb{max-width:1200px;margin:0 auto;padding:28px 24px 0;display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.35);flex-wrap:wrap}
+.b-crumb a{color:rgba(255,255,255,.38);transition:color .2s}
+.b-crumb a:hover{color:#14B8A6}
+.b-crumb-sep{color:rgba(255,255,255,.18)}
+
+.art-wrap{max-width:1200px;margin:0 auto;padding:32px 24px 0}
+.art-header{margin-bottom:44px}
+.art-cat{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(20,184,166,.11);border:1px solid rgba(20,184,166,.28);color:#2DD4BF;margin-bottom:18px}
+.art-header h1{font-size:clamp(30px,4.5vw,50px);font-weight:900;line-height:1.15;letter-spacing:-1px;margin-bottom:22px}
+.art-meta{display:flex;align-items:center;gap:22px;color:rgba(255,255,255,.35);font-size:13px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+
+.art-layout{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:start}
+
+.art-body{min-width:0;overflow-wrap:break-word;word-break:break-word;font-size:17px;line-height:1.80;color:rgba(255,255,255,.78);padding-bottom:60px}
+.art-body p{margin-bottom:22px}
+.art-body h2{font-size:26px;font-weight:800;color:#F1F5F9;margin:48px 0 16px;letter-spacing:-.3px;line-height:1.3}
+.art-body h3{font-size:19px;font-weight:700;color:#F1F5F9;margin:28px 0 12px;letter-spacing:-.1px}
+.art-body ul,.art-body ol{margin:0 0 22px 22px}
+.art-body li{margin-bottom:9px;color:rgba(255,255,255,.72)}
+.art-body ul li::marker{color:#14B8A6}
+.art-body ol li::marker{color:#2DD4BF;font-weight:700}
+.art-body strong{color:#F1F5F9;font-weight:700}
+.art-body a{color:#2DD4BF;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(45,212,191,.4);transition:text-decoration-color .2s}
+.art-body a:hover{text-decoration-color:#2DD4BF}
+blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,184,166,.06);border-radius:0 10px 10px 0;margin:28px 0;font-style:italic;color:rgba(255,255,255,.72);font-size:16px}
+.tip-box{background:rgba(20,184,166,.07);border:1px solid rgba(20,184,166,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.tip-box b{color:#2DD4BF;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.warn-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.warn-box b{color:#FBBF24;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.hot-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.22);border-radius:12px;padding:20px 22px;margin:28px 0}
+.hot-box b{color:#F87171;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.info-box{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.info-box b{color:#60A5FA;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+
+/* Agent type cards */
+.agent-card{background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:30px;margin:36px 0;position:relative;overflow:hidden}
+.agent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.agent-card.coding::before{background:linear-gradient(90deg,#14B8A6,#06B6D4)}
+.agent-card.testing::before{background:linear-gradient(90deg,#8B5CF6,#A78BFA)}
+.agent-card.devops::before{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.agent-card.review::before{background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+.agent-card.docs::before{background:linear-gradient(90deg,#10B981,#34D399)}
+
+.agent-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.agent-emoji{font-size:28px;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-info h3{font-size:20px;font-weight:800;color:#F1F5F9;margin:0 0 4px;letter-spacing:-.2px}
+.agent-info .agent-tagline{font-size:13px;color:rgba(255,255,255,.42)}
+.agent-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.3px;margin-left:auto;white-space:nowrap}
+.badge-mature{background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28);color:#2DD4BF}
+.badge-emerging{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#FBBF24}
+.badge-early{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.45)}
+
+.agent-body p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.72;margin-bottom:16px}
+.examples-list{background:rgba(255,255,255,.03);border-radius:10px;padding:16px 18px;margin:14px 0}
+.examples-list h5{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.30);margin-bottom:10px}
+.examples-list ul{margin:0 0 0 16px}
+.examples-list li{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:6px}
+.examples-list li::marker{color:#14B8A6}
+.tools-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tool-chip{background:rgba(20,184,166,.10);border:1px solid rgba(20,184,166,.22);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;color:#2DD4BF}
+
+/* Comparison table */
+.cmp-table-wrap{overflow-x:auto;margin:28px 0;border-radius:12px;border:1px solid rgba(255,255,255,.07)}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.cmp-table th{background:rgba(20,184,166,.10);color:#2DD4BF;padding:12px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.cmp-table th:first-child{color:rgba(255,255,255,.45);min-width:160px}
+.cmp-table td{padding:11px 14px;border-top:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.65);vertical-align:middle;line-height:1.45;font-size:13px}
+.cmp-table td:first-child{color:rgba(255,255,255,.42);font-weight:600;font-size:12px;white-space:nowrap}
+.cmp-table tr:hover td{background:rgba(255,255,255,.02)}
+.check{color:#34D399}
+.cross{color:#F87171}
+.partial{color:#FBBF24}
+
+/* Verdict grid */
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.verdict-card{background:rgba(10,22,40,.7);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px}
+.verdict-card .v-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+.verdict-card .v-title{font-size:15px;font-weight:700;color:#F1F5F9;margin-bottom:6px}
+.verdict-card .v-desc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.6}
+
+/* Steps */
+.step-list{counter-reset:steps;list-style:none;margin:0 0 22px;padding:0}
+.step-list li{counter-increment:steps;display:flex;gap:16px;margin-bottom:20px;align-items:flex-start}
+.step-list li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;border-radius:50%;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.30);color:#2DD4BF;font-size:13px;font-weight:800;margin-top:1px}
+.step-content strong{display:block;color:#F1F5F9;font-size:16px;font-weight:700;margin-bottom:5px}
+.step-content span{font-size:14px;color:rgba(255,255,255,.55);line-height:1.65}
+
+.art-cta{background:linear-gradient(135deg,rgba(20,184,166,.13),rgba(59,130,246,.08));border:1px solid rgba(20,184,166,.22);border-radius:16px;padding:36px;text-align:center;margin:44px 0}
+.art-cta h3{font-size:22px;font-weight:800;margin-bottom:10px}
+.art-cta p{color:rgba(255,255,255,.52);font-size:15px;margin-bottom:22px;line-height:1.6}
+.art-cta a{display:inline-block;background:linear-gradient(90deg,#14B8A6,#3B82F6);color:#fff;padding:12px 28px;border-radius:9px;font-size:14px;font-weight:700;transition:opacity .2s}
+.art-cta a:hover{opacity:.86;text-decoration:none}
+
+.art-sidebar{position:sticky;top:80px}
+.sb-card{background:rgba(10,22,40,.8);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px;margin-bottom:18px}
+.sb-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:16px}
+.toc-list{list-style:none;padding:0}
+.toc-list li{margin-bottom:9px}
+.toc-list a{font-size:13px;color:rgba(255,255,255,.45);display:block;padding-left:10px;border-left:1px solid rgba(255,255,255,.08);line-height:1.5;transition:color .18s,border-color .18s}
+.toc-list a:hover,.toc-list a.active{color:#2DD4BF;border-left-color:#14B8A6;text-decoration:none}
+.rel-post{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start}
+.rel-icon{width:38px;height:38px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rel-post a{font-size:13px;font-weight:600;color:rgba(255,255,255,.65);line-height:1.4;transition:color .2s;display:block;margin-bottom:3px}
+.rel-post a:hover{color:#2DD4BF;text-decoration:none}
+.rel-cat{font-size:11px;color:rgba(255,255,255,.28)}
+
+.b-footer{background:#020810;border-top:1px solid rgba(255,255,255,.07);padding:56px 24px 32px}
+.b-footer-inner{max-width:1200px;margin:0 auto}
+.b-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.b-footer-brand p{color:rgba(255,255,255,.38);font-size:13px;line-height:1.7;margin-top:14px;max-width:230px}
+.b-footer-col h5{color:#F1F5F9;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.b-footer-col a{display:block;color:rgba(255,255,255,.38);font-size:13px;margin-bottom:9px;transition:color .2s}
+.b-footer-col a:hover{color:#2DD4BF}
+.b-footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
+
+@media(max-width:900px){.art-layout{grid-template-columns:1fr}.art-sidebar{display:none}.verdict-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.b-nav-links{display:none}.b-nav-cta{margin-left:auto}.art-header h1{font-size:28px}.art-body{font-size:16px}.b-footer-grid{grid-template-columns:1fr;gap:24px}.agent-card{padding:20px}}
+
+.faq-block{margin:44px 0}
+.faq-block h2{font-size:26px;font-weight:800;color:#F1F5F9;margin-bottom:22px;letter-spacing:-.3px}
+.faq-entry{border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:10px;overflow:hidden;background:rgba(10,22,40,.6)}
+.faq-entry summary{padding:17px 22px;font-size:15px;font-weight:700;color:#F1F5F9;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.4}
+.faq-entry summary::-webkit-details-marker{display:none}
+.faq-entry summary::after{content:'+';color:#2DD4BF;font-size:18px;font-weight:400;flex-shrink:0;transition:transform .2s}
+.faq-entry[open] summary::after{transform:rotate(45deg)}
+.faq-entry[open]{border-color:rgba(20,184,166,.22)}
+.faq-ans{padding:0 22px 18px;font-size:14px;color:rgba(255,255,255,.62);line-height:1.75}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<nav class="b-nav">
+  <div class="b-nav-inner">
+    <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+    <div class="b-nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/blog/" class="active">Blog</a>
+    </div>
+    <a href="https://app.projiq.app/register-org" class="b-nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<div class="b-crumb">
+  <a href="/">Home</a><span class="b-crumb-sep">›</span>
+  <a href="/blog/">Blog</a><span class="b-crumb-sep">›</span>
+  <span>How to Cut Meeting Time in Half</span>
+</div>
+
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Productivity</span><h1>Engineering Teams: How to Cut Meeting Time in Half Without Losing Alignment</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2026-12-07">December 7, 2026</time></span><span>10 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<p>It is Tuesday afternoon. A senior engineer opens their calendar and finds a standup at 10:00, a design sync at 11:30, a stakeholder update at 14:00 and backlog refinement at 16:00. Each meeting is reasonable on its own. Together they leave no block longer than ninety minutes, and the tricky migration that needed a clear head waits for another day.</p>
+<p>Most engineering teams do not have a meeting problem because someone booked a bad meeting. They have one because many sensible meetings accumulated, nobody owns the total, and nothing gets removed. The answer is not to ban meetings. Teams still need to decide things together, untangle disagreements and stay connected. The goal is to reserve live time for the work that genuinely needs it and move everything else somewhere better.</p>
+<p>This guide gives engineering managers, tech leads and founders a practical way to <strong>reduce meeting time</strong>: audit what your meetings cost, decide what each one is for, move status updates to async, shorten the ceremonies that remain and protect focus time. The figures in the examples are illustrative, not benchmarks. Use them as a template for measuring your own team.</p>
+
+<h2 id="cost">Why meetings cost engineers more than the calendar shows</h2>
+<p>A one-hour meeting with eight people costs eight person-hours, not one hour. That multiplication is easy to forget when you are the person sending the invite. It is the first reason recurring meetings grow expensive: each one is paid by everyone on the list, every week, until someone cancels it.</p>
+<p>The second cost is fragmentation. Paul Graham's essay <a href="http://www.paulgraham.com/makersschedule.html" target="_blank" rel="noopener">Maker's Schedule, Manager's Schedule</a> describes the difference well: managers often work in one-hour slots, while people who build things need half-days to get real work done. A single meeting in the middle of the afternoon can split it into two pieces too short for difficult work.</p>
+<p>The third cost is switching. Before a meeting, people stop starting anything substantial. Afterwards, they need time to reload the problem they were working on. We cover that effect in more depth in our guide to <a href="/blog/reduce-context-switching/">reducing context switching</a>. The result is that a calendar showing four hours of meetings can easily consume a whole day of focus.</p>
+
+<h2 id="audit">Step 1: Run a meeting audit</h2>
+<p>You cannot cut what you have not measured. List every recurring meeting the team attends, including the ones organized by other teams, and record five things for each: length, frequency, number of attendees, owner and purpose. Then convert everything into weekly person-hours.</p>
+<p>Here is an illustrative audit for an eight-person product engineering team on two-week sprints:</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Meeting</th><th>Format today</th><th>Person-hours / week</th><th>Possible change</th><th>After</th></tr></thead>
+<tbody>
+<tr><td>Daily standup</td><td>8 people, 15 min, 5x per week</td><td>10</td><td>Live 3 days, written 2 days</td><td>6</td></tr>
+<tr><td>Weekly status sync</td><td>8 people, 60 min</td><td>8</td><td>Written weekly update from the lead</td><td>1</td></tr>
+<tr><td>Backlog refinement</td><td>8 people, 60 min weekly</td><td>8</td><td>3 people, 45 min, async comments first</td><td>2.25</td></tr>
+<tr><td>Sprint planning</td><td>8 people, 2 h per sprint</td><td>8</td><td>1 h with a refined backlog</td><td>4</td></tr>
+<tr><td>Retrospective</td><td>8 people, 1 h per sprint</td><td>4</td><td>Keep as is</td><td>4</td></tr>
+<tr><td>Sprint review / demo</td><td>8 people, 1 h per sprint</td><td>4</td><td>45 min, recorded for stakeholders</td><td>3</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td><strong>42</strong></td><td></td><td><strong>20.25</strong></td></tr>
+</tbody></table></div>
+<p>No meeting in this example was banned, and the team still meets every sprint for planning, retro and review. Most of the savings came from three moves: removing a status meeting, inviting fewer people to refinement and preparing the backlog before planning. The rest of this guide explains each move.</p>
+<div class="tip-box"><b>Ask the team, not just the calendar</b>Add one column to your audit: ask attendees to rate each meeting as essential, useful or skippable. A meeting that most people rate skippable is a strong candidate to change first, and the team will be more willing to try the change because they suggested it.</div>
+
+<h2 id="purpose">Step 2: Give every meeting one clear job</h2>
+<p>Most recurring meetings exist for one of four reasons. Naming the reason makes it obvious whether the meeting needs to be live.</p>
+<ul>
+<li><strong>Decide.</strong> A group must choose between options and commit. These usually deserve live time, but only with the people who own the decision and a written proposal sent in advance.</li>
+<li><strong>Inform.</strong> One person shares status or news with others. This is the category that moves best to writing, because people can read it in a few minutes at a time that suits them.</li>
+<li><strong>Create.</strong> People design, debug or plan together. Live collaboration is often worth it here, as long as the group is small and the session has a concrete output.</li>
+<li><strong>Connect.</strong> People build trust and keep a team feeling like a team. Do not cut these to zero, especially on remote teams. Do keep them distinct from work meetings.</li>
+</ul>
+<p>If a meeting cannot be placed in one category, it is probably trying to do several jobs and doing all of them slowly. Split it, or decide which job matters and drop the rest. If a meeting has no owner willing to defend its purpose, cancel it for two weeks and see who notices.</p>
+
+<h2 id="status">Step 3: Move status updates out of meetings</h2>
+<p>Status meetings are the largest and least valuable block on most engineering calendars. Everyone takes turns reporting what they did, while the people listening wait for the one update that affects them. The same information can be read in a fraction of the time if it is written down somewhere reliable.</p>
+<p>The most reliable place is the work itself. When the board reflects reality, with each issue in the right status, an owner on every card and blockers flagged where everyone can see them, a manager or stakeholder can answer "where are we?" without asking anyone. That only works if updating the board is part of doing the work, not a separate reporting chore.</p>
+<p>For the summary layer, replace the weekly status call with a short written update from the tech lead or engineering manager. Keep it to a few headings:</p>
+<ul>
+<li><strong>Progress toward the sprint goal</strong>, in one or two sentences.</li>
+<li><strong>Risks and blockers</strong>, each with an owner and a next step.</li>
+<li><strong>Decisions made</strong> this week, with links to where they were discussed.</li>
+<li><strong>Decisions needed</strong>, and from whom.</li>
+</ul>
+<p>The daily standup deserves the same scrutiny. If it has become a status report, move status into the board and keep the live conversation for coordination: what is blocked, who needs help and what is at risk. Many teams keep a short live standup on some days and post a written check-in on others. Our guide to <a href="/blog/how-to-run-standup/">running a daily standup that does not waste time</a> covers formats that work.</p>
+
+<h2 id="ceremonies">Step 4: Shorten planning, refinement and reviews</h2>
+<p>Scrum ceremonies are often blamed for meeting overload, but the problem is usually how they are run rather than that they exist. The <a href="https://scrumguides.org/scrum-guide.html" target="_blank" rel="noopener">Scrum Guide</a> treats its events as timeboxes, which means maximums rather than targets: sprint planning, for example, is capped at eight hours for a one-month sprint and is usually shorter for shorter sprints.</p>
+<h3>Refinement: fewer people, more preparation</h3>
+<p>Refinement does not need the whole team every week. A product owner and two engineers, rotating so everyone shares context over time, can clarify upcoming stories, split large ones and flag open questions. Before the session, the product owner adds draft acceptance criteria to each issue and engineers leave questions as comments. The meeting is then spent on the items that are still unclear, not on reading tickets aloud.</p>
+<h3>Planning: choose work, do not discover it</h3>
+<p>When the top of the backlog is already refined and estimated, sprint planning becomes a short conversation about the sprint goal and capacity. If planning regularly runs long, look at the backlog before you look at the meeting. Our <a href="/blog/sprint-planning-guide/">sprint planning guide</a> includes a preparation checklist.</p>
+<h3>Reviews and retros: keep them, tighten them</h3>
+<p>Sprint reviews and retrospectives are among the few meetings that teams regularly rate as useful, so be careful about cutting them. Keep the review focused on working software, record it for stakeholders who cannot attend, and use a structured format for the retro so it ends with one or two agreed actions. Our <a href="/blog/sprint-retrospective-templates/">retrospective templates</a> make that easier.</p>
+
+<h2 id="rules">Step 5: Set house rules for the meetings that remain</h2>
+<p>The meetings you keep should be better meetings. A small set of team rules does more than any single cancellation:</p>
+<ol class="step-list">
+<li><div class="step-content"><strong>No agenda, no meeting</strong><span>Every invite states the purpose, the decision or output expected and anything to read beforehand. If the organizer cannot write that in two lines, the meeting is not ready.</span></div></li>
+<li><div class="step-content"><strong>Invite owners, inform everyone else</strong><span>Invite the people who must contribute or decide. Mark others as optional and promise them the written outcome. Most people are glad to be released.</span></div></li>
+<li><div class="step-content"><strong>Default to 25 or 50 minutes</strong><span>Shorter defaults leave a buffer between meetings and push discussion toward the point. Expand a meeting when it needs more time, not by habit.</span></div></li>
+<li><div class="step-content"><strong>End with a written outcome</strong><span>Before closing, someone records decisions, owners and next steps where the work lives, ideally on the issue or document the meeting was about. A meeting whose outcome is not written down will often need to happen again.</span></div></li>
+<li><div class="step-content"><strong>Review recurring meetings every quarter</strong><span>Each recurring meeting gets a short review: is it still needed, at this frequency, with these people? Re-run the audit and compare with your baseline.</span></div></li>
+</ol>
+
+<h2 id="focus">Step 6: Protect focus time on purpose</h2>
+<p>Removing meetings only helps if the freed time stays usable. Cluster the remaining meetings so they sit next to each other, for example in late mornings or at the start and end of the day, rather than scattering them across the calendar.</p>
+<p>Many teams also agree on protected focus blocks: one or two days, or several afternoons a week, when no internal meetings are scheduled. The idea has been tested in practice; MIT Sloan Management Review's <a href="https://sloanreview.mit.edu/article/the-surprising-impact-of-meeting-free-days/" target="_blank" rel="noopener">article on meeting-free days</a> reports on companies that introduced them. Results depend on whether leaders respect the blocks, so agree on exceptions in advance. Production incidents are a reasonable exception; a manager wanting a quick catch-up is not.</p>
+<div class="warn-box"><b>Watch for the meeting rebound</b>A common failure is that meetings removed from focus days simply reappear on the other days, packed even tighter. Track the total, not just the blocked days, and check after a month whether engineers actually have more long uninterrupted blocks.</div>
+
+<h2 id="alignment">How to keep alignment without the meetings</h2>
+<p>The fear behind most meeting-heavy calendars is reasonable: if we stop meeting, people will drift apart and make conflicting decisions. Alignment does not come from time spent in a room together. It comes from shared, current information and clear decisions. Writing provides both more reliably than talking, because it stays available after the meeting ends.</p>
+<ul>
+<li><strong>Record decisions where the work lives.</strong> When a decision is made in a comment thread, a chat or a meeting, summarize it on the issue or project document it affects. Anyone who arrives later can see what was decided and why.</li>
+<li><strong>Use comments and mentions for questions.</strong> A focused question with an @mention on the relevant issue reaches the right person without pulling a group into a call.</li>
+<li><strong>Write short design docs for larger changes.</strong> A one-page proposal circulated for comments lets people respond thoughtfully. Hold a meeting only if comments reveal a disagreement that writing does not resolve.</li>
+<li><strong>Keep a regular demo.</strong> Seeing working software is one of the most effective alignment tools available. It is worth a live slot.</li>
+</ul>
+<p>Remote and hybrid teams benefit most from this shift, because time zones make every live meeting expensive for someone. Our guide to <a href="/blog/how-to-manage-remote-teams/">managing remote teams</a> covers async rhythms in more depth.</p>
+
+<h2 id="plan">A two-week plan to cut your team's meeting time</h2>
+<ol class="step-list">
+<li><div class="step-content"><strong>Days 1-2: audit</strong><span>List every recurring meeting, calculate weekly person-hours and ask the team to rate each one. Share the total; it is often a surprise.</span></div></li>
+<li><div class="step-content"><strong>Days 3-4: choose three changes</strong><span>Pick the three biggest opportunities, typically a status meeting to remove, a meeting to shrink and a ceremony to prepare better for. Announce them as a two-week experiment, not a permanent rule.</span></div></li>
+<li><div class="step-content"><strong>Days 5-10: run the experiment</strong><span>Publish the first written weekly update, move standup to a written check-in on agreed days and invite fewer people to refinement. Keep the board current, because it is now the source of status.</span></div></li>
+<li><div class="step-content"><strong>Days 11-14: review</strong><span>Re-run the audit and ask two questions: did we get time back, and did anyone miss information they needed? Keep the changes that worked, adjust the ones that caused gaps and plan the next round.</span></div></li>
+</ol>
+<div class="info-box"><b>Measure both sides</b>Track meeting person-hours alongside a simple alignment check, such as whether the sprint goal was met and whether anyone was surprised by a decision. Cutting meetings is only a win if delivery and shared understanding hold steady.</div>
+
+<h2 id="projiq">Make the board your status meeting with Projiq</h2>
+<p>Async status only works when the place people check is trustworthy. In Projiq, boards update in real time for everyone, so a card moving to <strong>In Review</strong> is visible to the whole team the moment it happens. Each issue keeps its owner, priority, threaded comments and @mentions together, which makes the issue the natural place to ask a question or record a decision instead of booking a call.</p>
+<p>Project Docs give design proposals and weekly updates a home next to the work, and sprint reports with burndown charts show progress toward the sprint goal without anyone presenting slides. On the Professional plan, webhooks can post project updates to Slack, Microsoft Teams or Discord, so people see changes in the channels they already watch.</p>
+<div class="art-cta"><h3>Spend less time talking about the work</h3><p>Keep status, decisions and progress visible in one place, and save meetings for the conversations that need them.</p><a href="https://app.projiq.app/register-org">Start your free trial</a></div><section class="faq-block"><h2 id="faq">Frequently asked questions</h2><details class="faq-entry"><summary>How many hours of meetings per week is too many for an engineer?</summary><div class="faq-ans">There is no universal number, but a useful warning sign is when an engineer no longer has several uninterrupted blocks of two hours or more each week. Count fragmentation as well as total hours: four 30-minute meetings spread across a day can cost more focus than one two-hour session.</div></details><details class="faq-entry"><summary>Should we get rid of the daily standup?</summary><div class="faq-ans">Not necessarily. Many teams keep a short live standup on some days and replace it with a written update on others. If the live standup has turned into a status report for a manager, move status into the board and keep any live conversation focused on blockers and coordination.</div></details><details class="faq-entry"><summary>How do we stay aligned without regular status meetings?</summary><div class="faq-ans">Make status visible where the work already lives. A board that reflects reality, a short weekly written update from the lead, decisions recorded next to the issues they affect, and a regular demo usually give stakeholders more reliable information than a recurring status call.</div></details><details class="faq-entry"><summary>What is a meeting audit?</summary><div class="faq-ans">A meeting audit lists every recurring meeting a team attends, with its length, frequency, attendees and purpose, then multiplies length by attendees to show the weekly person-hours each one costs. It turns a vague feeling of too many meetings into specific candidates to shorten, shrink or replace.</div></details><details class="faq-entry"><summary>How long should sprint planning take?</summary><div class="faq-ans">The Scrum Guide sets a maximum of eight hours for a one-month sprint, with shorter sprints usually needing less. Teams that refine the backlog beforehand often finish planning for a two-week sprint in an hour or two, because the meeting is spent choosing work rather than discovering what it means.</div></details><details class="faq-entry"><summary>Do no-meeting days work for engineering teams?</summary><div class="faq-ans">They can, if the whole team and its stakeholders respect them. Start with one or two protected days or half-days, agree what counts as an exception, such as production incidents, and review after a few weeks whether focus time actually increased or meetings simply moved to other days.</div></details></section><h2 id="sources">Sources and further reading</h2><p>The audit method, example figures and two-week plan above are Projiq's editorial guidance and are illustrative. The linked sources discuss focus time, meeting-free days and Scrum timeboxes; they do not validate the specific plan.</p><ul><li><a href="http://www.paulgraham.com/makersschedule.html">Paul Graham: Maker's Schedule, Manager's Schedule (2009)</a></li><li><a href="https://scrumguides.org/scrum-guide.html">Schwaber and Sutherland: The Scrum Guide (2020)</a></li><li><a href="https://sloanreview.mit.edu/article/the-surprising-impact-of-meeting-free-days/">MIT Sloan Management Review: The Surprising Impact of Meeting-Free Days</a></li></ul></article><aside class="art-sidebar"><div class="sb-card"><h4>On this page</h4><ul class="toc-list"><li><a href="#cost">Why meetings cost more than they look</a></li><li><a href="#audit">Step 1: Run a meeting audit</a></li><li><a href="#purpose">Step 2: Give every meeting one job</a></li><li><a href="#status">Step 3: Move status updates out</a></li><li><a href="#ceremonies">Step 4: Shorten the ceremonies</a></li><li><a href="#rules">Step 5: House rules for meetings</a></li><li><a href="#focus">Step 6: Protect focus time</a></li><li><a href="#alignment">Keep alignment without meetings</a></li><li><a href="#plan">A two-week plan</a></li><li><a href="#projiq">Make the board your status meeting</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></div><div class="sb-card"><h4>Related articles</h4><ul class="toc-list"><li><a href="/blog/how-to-run-standup/">How to run a daily standup</a></li><li><a href="/blog/reduce-context-switching/">Reduce context switching</a></li><li><a href="/blog/sprint-planning-guide/">Sprint planning guide</a></li></ul></div></aside></div></main>
+
+<footer class="b-footer">
+  <div class="b-footer-inner">
+    <div class="b-footer-grid">
+      <div class="b-footer-brand">
+        <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+        <p>Project management built for engineering organizations. Sprints, boards, timelines, and real-time collaboration — one plan for your whole org.</p>
+      </div>
+      <div class="b-footer-col">
+        <h5>Product</h5>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#security">Security</a>
+        <a href="https://app.projiq.app/login">Sign In</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Blog</h5>
+        <a href="/blog/">All Articles</a>
+        <a href="/blog/ai-agents-engineering/">AI Agents 2026</a>
+        <a href="/blog/best-ai-coding-tools/">AI Coding Tools</a>
+        <a href="/blog/reduce-context-switching/">Context Switching</a>
+        <a href="/blog/dora-metrics/">DORA Metrics</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Alternatives</h5>
+        <a href="/jira-alternative/">Jira Alternative</a>
+        <a href="/linear-alternative/">Linear Alternative</a>
+        <a href="/asana-alternative/">Asana Alternative</a>
+        <a href="https://app.projiq.app/register-org">Free Trial</a>
+      </div>
+    </div>
+    <div class="b-footer-bottom">
+      <span class="b-footer-copy">© 2026 Projiq. All rights reserved.</span>
+      <a href="https://www.linkedin.com/company/porjiq-app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.38);font-size:12px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#2DD4BF'" onmouseout="this.style.color='rgba(255,255,255,.38)'"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      <span class="b-footer-copy">Built for engineering organizations.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var prog=document.getElementById('prog');
+  window.addEventListener('scroll',function(){
+    var d=document.documentElement;
+    var pct=(d.scrollTop||document.body.scrollTop)/(d.scrollHeight-d.clientHeight||1)*100;
+    prog.style.width=Math.min(pct,100)+'%';
+  },{passive:true});
+  var links=document.querySelectorAll('.art-sidebar .sb-card:first-child .toc-list a');
+  var heads=Array.from(links).map(function(l){
+    var id=l.getAttribute('href').replace('#','');
+    return document.getElementById(id);
+  }).filter(Boolean);
+  window.addEventListener('scroll',function(){
+    var top=window.scrollY+100;
+    var cur=heads[0];
+    heads.forEach(function(h){if(h&&h.offsetTop<=top)cur=h;});
+    links.forEach(function(l){l.classList.toggle('active',cur&&l.getAttribute('href')==='#'+cur.id);});
+  },{passive:true});
+})();
+</script>
+<style>.back-top{position:fixed;bottom:32px;right:32px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#14B8A6,#3B82F6);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,box-shadow .2s;z-index:500;box-shadow:0 4px 18px rgba(20,184,166,.40)}.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}.back-top:hover{box-shadow:0 6px 28px rgba(20,184,166,.60)}.back-top svg{display:block}@media(max-width:600px){.back-top{bottom:20px;right:20px;width:42px;height:42px}}</style>
+<button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4 9l5-5 5 5"/></svg></button>
+<script>var _bt=document.getElementById('back-top');window.addEventListener('scroll',function(){_bt.classList.toggle('visible',window.scrollY>320)},{passive:true});</script>
+</body>
+</html>

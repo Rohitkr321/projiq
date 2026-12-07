@@ -32,7 +32,7 @@ Always pick the next `pending` entry in order.
 | 17 | done | how to run standup meeting | How to Run a Daily Standup That Doesn't Waste Everyone's Time | /blog/how-to-run-standup/ |
 | 18 | done | software development lifecycle | The Software Development Lifecycle (SDLC) Explained for Engineering Teams | /blog/software-development-lifecycle/ |
 | 19 | done | project management for startups | Project Management for Startups: How to Stay Organized While Moving Fast | /blog/project-management-for-startups/ |
-| 20 | pending | how to reduce meeting time | Engineering Teams: How to Cut Meeting Time in Half Without Losing Alignment | /blog/reduce-meeting-time/ |
+| 20 | done | how to reduce meeting time | Engineering Teams: How to Cut Meeting Time in Half Without Losing Alignment | /blog/reduce-meeting-time/ |
 | 21 | pending | platform engineering | Platform Engineering: What It Is and Why Every Tech Company Needs It in 2026 | /blog/platform-engineering/ |
 | 22 | pending | continuous deployment | Continuous Deployment for Engineering Teams: A Practical Getting-Started Guide | /blog/continuous-deployment-guide/ |
 | 23 | pending | burndown chart | How to Read a Burndown Chart (And What to Do When It Looks Wrong) | /blog/burndown-chart-guide/ |
