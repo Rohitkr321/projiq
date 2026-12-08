@@ -33,9 +33,9 @@ Always pick the next `pending` entry in order.
 | 18 | done | software development lifecycle | The Software Development Lifecycle (SDLC) Explained for Engineering Teams | /blog/software-development-lifecycle/ |
 | 19 | done | project management for startups | Project Management for Startups: How to Stay Organized While Moving Fast | /blog/project-management-for-startups/ |
 | 20 | done | how to reduce meeting time | Engineering Teams: How to Cut Meeting Time in Half Without Losing Alignment | /blog/reduce-meeting-time/ |
-| 21 | pending | platform engineering | Platform Engineering: What It Is and Why Every Tech Company Needs It in 2026 | /blog/platform-engineering/ |
+| 21 | done | platform engineering | Platform Engineering: What It Is and Why Every Tech Company Needs It in 2026 | /blog/platform-engineering-guide/ (existing post; skipped to avoid a duplicate) |
 | 22 | pending | continuous deployment | Continuous Deployment for Engineering Teams: A Practical Getting-Started Guide | /blog/continuous-deployment-guide/ |
-| 23 | pending | burndown chart | How to Read a Burndown Chart (And What to Do When It Looks Wrong) | /blog/burndown-chart-guide/ |
+| 23 | done | burndown chart | How to Read a Burndown Chart (And What to Do When It Looks Wrong) | /blog/burndown-chart-guide/ |
 | 24 | pending | epic vs user story | Epics vs User Stories vs Tasks: The Complete Hierarchy Explained | /blog/epic-vs-user-story/ |
 | 25 | pending | remote work tools | Best Remote Work Tools for Engineering Teams in 2026 | /blog/remote-work-tools/ |
 | 26 | pending | how to prioritize backlog | How to Prioritize a Product Backlog: 5 Frameworks That Work | /blog/how-to-prioritize-backlog/ |
