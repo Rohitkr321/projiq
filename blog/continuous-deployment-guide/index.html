@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Continuous Deployment for Engineering Teams: A Practical Getting-Started Guide | Projiq Blog</title>
+<meta name="description" content="What continuous deployment is, how it differs from continuous integration and continuous delivery, what your team needs before you start, how to release safely with feature flags and canaries, and a four-week plan to get there.">
+<link rel="canonical" href="https://projiq.app/blog/continuous-deployment-guide/">
+<meta property="og:title" content="Continuous Deployment for Engineering Teams: A Practical Getting-Started Guide">
+<meta property="og:description" content="What continuous deployment is, how it differs from continuous integration and continuous delivery, what your team needs before you start, how to release safely with feature flags and canaries, and a four-week plan to get there.">
+<meta property="og:image" content="https://projiq.app/og.png">
+<meta property="og:url" content="https://projiq.app/blog/continuous-deployment-guide/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-09">
+<meta property="article:author" content="Projiq Team">
+<meta property="article:section" content="Engineering">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Continuous Deployment for Engineering Teams: A Practical Getting-Started Guide">
+<meta name="twitter:image" content="https://projiq.app/og.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Continuous Deployment for Engineering Teams: A Practical Getting-Started Guide","description":"What continuous deployment is, how it differs from continuous integration and continuous delivery, what your team needs before you start, how to release safely with feature flags and canaries, and a four-week plan to get there.","author":{"@type":"Organization","name":"Projiq Team"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2026-12-09","dateModified":"2026-12-09","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/continuous-deployment-guide/"},"image":"https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projiq.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://projiq.app/blog/"},{"@type":"ListItem","position":3,"name":"Continuous Deployment Guide","item":"https://projiq.app/blog/continuous-deployment-guide/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between continuous delivery and continuous deployment?","acceptedAnswer":{"@type":"Answer","text":"With continuous delivery, every change that passes the pipeline is ready to release, but a person decides when it goes to production, often with one click. With continuous deployment, there is no manual step: every change that passes the automated pipeline is deployed to production automatically."}},{"@type":"Question","name":"Is continuous deployment safe?","acceptedAnswer":{"@type":"Answer","text":"It can be safer than large, infrequent releases, because each deployment contains a small change that is easy to understand and roll back. It is only safe when the automated tests are trusted, production is monitored, rollback is quick, and unfinished features are hidden behind feature flags."}},{"@type":"Question","name":"Do you need 100% test coverage for continuous deployment?","acceptedAnswer":{"@type":"Answer","text":"No. Coverage percentage matters less than trust. You need reliable automated tests around the paths that would hurt most if they broke, no flaky tests that people learn to ignore, and monitoring that catches what tests miss. Many teams start with good coverage of critical flows and grow from there."}},{"@type":"Question","name":"How do you handle database changes with continuous deployment?","acceptedAnswer":{"@type":"Answer","text":"Use backward-compatible migrations, often called expand and contract. First add the new column or table without removing the old one, deploy code that works with both, move the data across, switch reads to the new structure, and only remove the old structure in a later deployment once nothing uses it."}},{"@type":"Question","name":"What is the difference between deploying and releasing?","acceptedAnswer":{"@type":"Answer","text":"Deploying means putting new code into production. Releasing means making a feature available to users. Feature flags let teams separate the two: code can be deployed many times a day while a feature stays switched off until it is ready, or is turned on for a small group first."}},{"@type":"Question","name":"Can regulated companies use continuous deployment?","acceptedAnswer":{"@type":"Answer","text":"Some can, especially when automated checks, audit logs and peer review on every change satisfy their controls. Others are required to keep a manual approval before production. In that case continuous delivery, where every change is releasable and the approval is a quick, recorded decision, gives most of the same benefits."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#030812;color:#F1F5F9;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.prog{position:fixed;top:60px;left:0;height:3px;background:linear-gradient(90deg,#14B8A6,#06B6D4,#3B82F6);width:0;z-index:300;transition:width .08s linear}
+
+.b-nav{position:sticky;top:0;z-index:200;background:rgba(3,8,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.b-nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center}
+.b-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#F1F5F9;flex-shrink:0}
+.b-logo-mark{flex-shrink:0;display:block}.b-dot-app{color:#06B6D4}
+.b-nav-links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.b-nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.55);transition:color .2s}
+.b-nav-links a:hover,.b-nav-links a.active{color:#F1F5F9}
+.b-nav-cta{background:linear-gradient(90deg,#3B82F6,#8B5CF6);color:#fff;padding:8px 20px;border-radius:9px;font-size:13px;font-weight:700;flex-shrink:0;transition:opacity .2s}
+.b-nav-cta:hover{opacity:.86}
+
+.b-crumb{max-width:1200px;margin:0 auto;padding:28px 24px 0;display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.35);flex-wrap:wrap}
+.b-crumb a{color:rgba(255,255,255,.38);transition:color .2s}
+.b-crumb a:hover{color:#14B8A6}
+.b-crumb-sep{color:rgba(255,255,255,.18)}
+
+.art-wrap{max-width:1200px;margin:0 auto;padding:32px 24px 0}
+.art-header{margin-bottom:44px}
+.art-cat{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(20,184,166,.11);border:1px solid rgba(20,184,166,.28);color:#2DD4BF;margin-bottom:18px}
+.art-header h1{font-size:clamp(30px,4.5vw,50px);font-weight:900;line-height:1.15;letter-spacing:-1px;margin-bottom:22px}
+.art-meta{display:flex;align-items:center;gap:22px;color:rgba(255,255,255,.35);font-size:13px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+
+.art-layout{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:start}
+
+.art-body{min-width:0;overflow-wrap:break-word;word-break:break-word;font-size:17px;line-height:1.80;color:rgba(255,255,255,.78);padding-bottom:60px}
+.art-body p{margin-bottom:22px}
+.art-body h2{font-size:26px;font-weight:800;color:#F1F5F9;margin:48px 0 16px;letter-spacing:-.3px;line-height:1.3}
+.art-body h3{font-size:19px;font-weight:700;color:#F1F5F9;margin:28px 0 12px;letter-spacing:-.1px}
+.art-body ul,.art-body ol{margin:0 0 22px 22px}
+.art-body li{margin-bottom:9px;color:rgba(255,255,255,.72)}
+.art-body ul li::marker{color:#14B8A6}
+.art-body ol li::marker{color:#2DD4BF;font-weight:700}
+.art-body strong{color:#F1F5F9;font-weight:700}
+.art-body a{color:#2DD4BF;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(45,212,191,.4);transition:text-decoration-color .2s}
+.art-body a:hover{text-decoration-color:#2DD4BF}
+blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,184,166,.06);border-radius:0 10px 10px 0;margin:28px 0;font-style:italic;color:rgba(255,255,255,.72);font-size:16px}
+.tip-box{background:rgba(20,184,166,.07);border:1px solid rgba(20,184,166,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.tip-box b{color:#2DD4BF;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.warn-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.warn-box b{color:#FBBF24;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.hot-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.22);border-radius:12px;padding:20px 22px;margin:28px 0}
+.hot-box b{color:#F87171;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.info-box{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.info-box b{color:#60A5FA;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+
+/* Agent type cards */
+.agent-card{background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:30px;margin:36px 0;position:relative;overflow:hidden}
+.agent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.agent-card.coding::before{background:linear-gradient(90deg,#14B8A6,#06B6D4)}
+.agent-card.testing::before{background:linear-gradient(90deg,#8B5CF6,#A78BFA)}
+.agent-card.devops::before{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.agent-card.review::before{background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+.agent-card.docs::before{background:linear-gradient(90deg,#10B981,#34D399)}
+
+.agent-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.agent-emoji{font-size:28px;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-info h3{font-size:20px;font-weight:800;color:#F1F5F9;margin:0 0 4px;letter-spacing:-.2px}
+.agent-info .agent-tagline{font-size:13px;color:rgba(255,255,255,.42)}
+.agent-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.3px;margin-left:auto;white-space:nowrap}
+.badge-mature{background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28);color:#2DD4BF}
+.badge-emerging{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#FBBF24}
+.badge-early{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.45)}
+
+.agent-body p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.72;margin-bottom:16px}
+.examples-list{background:rgba(255,255,255,.03);border-radius:10px;padding:16px 18px;margin:14px 0}
+.examples-list h5{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.30);margin-bottom:10px}
+.examples-list ul{margin:0 0 0 16px}
+.examples-list li{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:6px}
+.examples-list li::marker{color:#14B8A6}
+.tools-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tool-chip{background:rgba(20,184,166,.10);border:1px solid rgba(20,184,166,.22);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;color:#2DD4BF}
+
+/* Comparison table */
+.cmp-table-wrap{overflow-x:auto;margin:28px 0;border-radius:12px;border:1px solid rgba(255,255,255,.07)}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.cmp-table th{background:rgba(20,184,166,.10);color:#2DD4BF;padding:12px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.cmp-table th:first-child{color:rgba(255,255,255,.45);min-width:160px}
+.cmp-table td{padding:11px 14px;border-top:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.65);vertical-align:middle;line-height:1.45;font-size:13px}
+.cmp-table td:first-child{color:rgba(255,255,255,.42);font-weight:600;font-size:12px;white-space:nowrap}
+.cmp-table tr:hover td{background:rgba(255,255,255,.02)}
+.check{color:#34D399}
+.cross{color:#F87171}
+.partial{color:#FBBF24}
+
+/* Verdict grid */
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.verdict-card{background:rgba(10,22,40,.7);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px}
+.verdict-card .v-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+.verdict-card .v-title{font-size:15px;font-weight:700;color:#F1F5F9;margin-bottom:6px}
+.verdict-card .v-desc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.6}
+
+/* Steps */
+.step-list{counter-reset:steps;list-style:none;margin:0 0 22px;padding:0}
+.step-list li{counter-increment:steps;display:flex;gap:16px;margin-bottom:20px;align-items:flex-start}
+.step-list li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;border-radius:50%;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.30);color:#2DD4BF;font-size:13px;font-weight:800;margin-top:1px}
+.step-content strong{display:block;color:#F1F5F9;font-size:16px;font-weight:700;margin-bottom:5px}
+.step-content span{font-size:14px;color:rgba(255,255,255,.55);line-height:1.65}
+
+.art-cta{background:linear-gradient(135deg,rgba(20,184,166,.13),rgba(59,130,246,.08));border:1px solid rgba(20,184,166,.22);border-radius:16px;padding:36px;text-align:center;margin:44px 0}
+.art-cta h3{font-size:22px;font-weight:800;margin-bottom:10px}
+.art-cta p{color:rgba(255,255,255,.52);font-size:15px;margin-bottom:22px;line-height:1.6}
+.art-cta a{display:inline-block;background:linear-gradient(90deg,#14B8A6,#3B82F6);color:#fff;padding:12px 28px;border-radius:9px;font-size:14px;font-weight:700;transition:opacity .2s}
+.art-cta a:hover{opacity:.86;text-decoration:none}
+
+.art-sidebar{position:sticky;top:80px}
+.sb-card{background:rgba(10,22,40,.8);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px;margin-bottom:18px}
+.sb-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:16px}
+.toc-list{list-style:none;padding:0}
+.toc-list li{margin-bottom:9px}
+.toc-list a{font-size:13px;color:rgba(255,255,255,.45);display:block;padding-left:10px;border-left:1px solid rgba(255,255,255,.08);line-height:1.5;transition:color .18s,border-color .18s}
+.toc-list a:hover,.toc-list a.active{color:#2DD4BF;border-left-color:#14B8A6;text-decoration:none}
+.rel-post{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start}
+.rel-icon{width:38px;height:38px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rel-post a{font-size:13px;font-weight:600;color:rgba(255,255,255,.65);line-height:1.4;transition:color .2s;display:block;margin-bottom:3px}
+.rel-post a:hover{color:#2DD4BF;text-decoration:none}
+.rel-cat{font-size:11px;color:rgba(255,255,255,.28)}
+
+.b-footer{background:#020810;border-top:1px solid rgba(255,255,255,.07);padding:56px 24px 32px}
+.b-footer-inner{max-width:1200px;margin:0 auto}
+.b-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.b-footer-brand p{color:rgba(255,255,255,.38);font-size:13px;line-height:1.7;margin-top:14px;max-width:230px}
+.b-footer-col h5{color:#F1F5F9;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.b-footer-col a{display:block;color:rgba(255,255,255,.38);font-size:13px;margin-bottom:9px;transition:color .2s}
+.b-footer-col a:hover{color:#2DD4BF}
+.b-footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
+
+@media(max-width:900px){.art-layout{grid-template-columns:1fr}.art-sidebar{display:none}.verdict-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.b-nav-links{display:none}.b-nav-cta{margin-left:auto}.art-header h1{font-size:28px}.art-body{font-size:16px}.b-footer-grid{grid-template-columns:1fr;gap:24px}.agent-card{padding:20px}}
+
+.faq-block{margin:44px 0}
+.faq-block h2{font-size:26px;font-weight:800;color:#F1F5F9;margin-bottom:22px;letter-spacing:-.3px}
+.faq-entry{border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:10px;overflow:hidden;background:rgba(10,22,40,.6)}
+.faq-entry summary{padding:17px 22px;font-size:15px;font-weight:700;color:#F1F5F9;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.4}
+.faq-entry summary::-webkit-details-marker{display:none}
+.faq-entry summary::after{content:'+';color:#2DD4BF;font-size:18px;font-weight:400;flex-shrink:0;transition:transform .2s}
+.faq-entry[open] summary::after{transform:rotate(45deg)}
+.faq-entry[open]{border-color:rgba(20,184,166,.22)}
+.faq-ans{padding:0 22px 18px;font-size:14px;color:rgba(255,255,255,.62);line-height:1.75}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<nav class="b-nav">
+  <div class="b-nav-inner">
+    <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+    <div class="b-nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/blog/" class="active">Blog</a>
+    </div>
+    <a href="https://app.projiq.app/register-org" class="b-nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<div class="b-crumb">
+  <a href="/">Home</a><span class="b-crumb-sep">›</span>
+  <a href="/blog/">Blog</a><span class="b-crumb-sep">›</span>
+  <span>Continuous Deployment Guide</span>
+</div>
+
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Engineering</span><h1>Continuous Deployment for Engineering Teams: A Practical Getting-Started Guide</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2026-12-09">December 9, 2026</time></span><span>11 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<p>It is Thursday afternoon, release day. Three weeks of changes from eight engineers are bundled into one deployment. Something breaks in checkout, and nobody can say which of the forty merged pull requests caused it. The team rolls everything back, and the features that were fine wait another two weeks.</p>
+<p><strong>Continuous deployment</strong> takes the opposite approach. Instead of saving changes up for a big release, every change that passes an automated pipeline goes to production on its own, often many times a day. Each deployment is small, so when something goes wrong it is obvious what changed and quick to undo.</p>
+<p>This guide explains what continuous deployment is and how it differs from continuous integration and continuous delivery, what your team needs in place before you switch it on, how to release safely, and a realistic four-week plan to get started.</p>
+
+<h2 id="what">CI, continuous delivery and continuous deployment</h2>
+<p>The three terms are often used interchangeably, but they describe three different levels of automation. Each one builds on the one before.</p>
+<ul>
+<li><strong>Continuous integration (CI)</strong>: developers merge small changes into the main branch frequently, at least daily, and every merge triggers an automated build and test run. The goal is to find integration problems within minutes rather than at the end of a project.</li>
+<li><strong>Continuous delivery</strong>: every change that passes the pipeline is kept in a releasable state. Deploying to production is a business decision that can happen at any time, usually with a single click.</li>
+<li><strong>Continuous deployment</strong>: there is no click. Every change that passes all automated checks is deployed to production automatically.</li>
+</ul>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Practice</th><th>What is automated</th><th>Who decides to go to production</th></tr></thead>
+<tbody>
+<tr><td>Continuous integration</td><td>Build and tests on every merge</td><td>A separate, often manual, release process</td></tr>
+<tr><td>Continuous delivery</td><td>Build, tests and deployment to staging; production deploy is one step</td><td>A person, whenever the business wants</td></tr>
+<tr><td>Continuous deployment</td><td>Everything, through to production</td><td>The pipeline: passing checks is the approval</td></tr>
+</tbody></table></div>
+<p>Continuous delivery is a perfectly good destination for many teams. Continuous deployment is the next step once the pipeline is trusted enough that the manual click adds delay but no real safety.</p>
+
+<h2 id="why">Why teams move to continuous deployment</h2>
+<p>The main benefit is not speed for its own sake. It is <strong>smaller batches</strong>. A deployment that contains one change is easy to review, easy to test, easy to monitor and easy to roll back. A deployment that contains forty changes is none of those things.</p>
+<ul>
+<li><strong>Faster feedback.</strong> Engineers see their work in front of real users within hours, while the context is still fresh, instead of weeks later.</li>
+<li><strong>Lower risk per release.</strong> When something breaks, the cause is usually the one change that just went out.</li>
+<li><strong>No release-day crunch.</strong> Without a big release to prepare for, there is no freeze, no late-night deployment and no queue of finished work waiting to ship.</li>
+<li><strong>Better use of the pipeline.</strong> Automation that runs dozens of times a day gets fixed when it breaks. A release script that runs once a month quietly decays.</li>
+</ul>
+<p>Research supports this. DORA's multi-year study of software delivery, summarised in the book <em>Accelerate</em> by Nicole Forsgren, Jez Humble and Gene Kim, found that the strongest teams deploy more often <strong>and</strong> have lower change failure rates. Speed and stability tend to improve together rather than trading off against each other. Our guide to <a href="/blog/dora-metrics/">DORA metrics</a> explains how to measure both.</p>
+
+<h2 id="ready">Are you ready? A quick checklist</h2>
+<p>Turning on automatic production deploys before the basics are in place is how teams get burned and decide continuous deployment "doesn't work for us". Check these first:</p>
+<ol class="step-list">
+<li><div class="step-content"><strong>You trust your automated tests</strong><span>When the pipeline is green, the team believes the change works. Flaky tests are fixed or removed, not re-run until they pass. If people routinely ignore failures, automation cannot be the approval.</span></div></li>
+<li><div class="step-content"><strong>The pipeline is fast</strong><span>Many teams aim for build and test feedback in about ten minutes, an Extreme Programming guideline. Slow pipelines push people back toward batching changes.</span></div></li>
+<li><div class="step-content"><strong>Changes are small and short-lived</strong><span>Branches live for hours or a day or two, not weeks. Trunk-based development, where everyone integrates into main frequently, is the usual pattern.</span></div></li>
+<li><div class="step-content"><strong>You can see production</strong><span>Error rates, latency and key business events such as sign-ups or payments are monitored, with alerts that reach a person quickly.</span></div></li>
+<li><div class="step-content"><strong>Rollback is one step</strong><span>Anyone on the team can return to the previous version in minutes, and has practised doing it.</span></div></li>
+<li><div class="step-content"><strong>Unfinished work can be hidden</strong><span>Feature flags let you deploy incomplete features switched off, so main is always deployable.</span></div></li>
+</ol>
+<div class="tip-box"><b>Missing a few?</b>That is normal. Each item is valuable on its own, and the four-week plan below works through them in order. Start with continuous delivery and remove the manual click last.</div>
+
+<h2 id="pipeline">What a continuous deployment pipeline looks like</h2>
+<p>A pipeline is the automated path a change takes from a merged pull request to production. The exact stages vary by product, but most look something like this:</p>
+<figure style="margin:32px 0;background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px 18px 12px">
+<svg viewBox="0 0 640 184" width="100%" role="img" aria-label="A continuous deployment pipeline: commit to main, build and test, staging checks, canary release to a small share of traffic, then full rollout, with automatic rollback if error rates rise">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="rgba(255,255,255,.5)"/></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FBBF24"/></marker></defs>
+<g font-size="13" font-weight="700" fill="#F1F5F9" text-anchor="middle">
+<rect x="6" y="40" width="108" height="64" rx="12" fill="rgba(20,184,166,.12)" stroke="rgba(20,184,166,.45)"/><text x="60" y="68">Commit</text><text x="60" y="86" font-size="11" font-weight="400" fill="rgba(255,255,255,.55)">small change</text>
+<rect x="134" y="40" width="108" height="64" rx="12" fill="rgba(20,184,166,.12)" stroke="rgba(20,184,166,.45)"/><text x="188" y="68">Build &amp; test</text><text x="188" y="86" font-size="11" font-weight="400" fill="rgba(255,255,255,.55)">unit, lint, security</text>
+<rect x="262" y="40" width="108" height="64" rx="12" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.45)"/><text x="316" y="68">Staging</text><text x="316" y="86" font-size="11" font-weight="400" fill="rgba(255,255,255,.55)">integration, smoke</text>
+<rect x="390" y="40" width="108" height="64" rx="12" fill="rgba(139,92,246,.14)" stroke="rgba(139,92,246,.5)"/><text x="444" y="68">Canary</text><text x="444" y="86" font-size="11" font-weight="400" fill="rgba(255,255,255,.55)">small % of traffic</text>
+<rect x="518" y="40" width="116" height="64" rx="12" fill="rgba(16,185,129,.14)" stroke="rgba(16,185,129,.5)"/><text x="576" y="68">Full rollout</text><text x="576" y="86" font-size="11" font-weight="400" fill="rgba(255,255,255,.55)">all users</text>
+</g>
+<g stroke="rgba(255,255,255,.5)" stroke-width="2" marker-end="url(#arr)"><line x1="115" y1="72" x2="131" y2="72"/><line x1="243" y1="72" x2="259" y2="72"/><line x1="371" y1="72" x2="387" y2="72"/><line x1="499" y1="72" x2="515" y2="72"/></g>
+<path d="M444 106 V150 H60 V108" fill="none" stroke="#FBBF24" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrA)"/>
+<text x="252" y="170" fill="#FBBF24" font-size="12" text-anchor="middle">Error rate or latency rises? Roll back automatically and fix forward</text>
+<text x="320" y="24" fill="rgba(255,255,255,.45)" font-size="12" text-anchor="middle">Every stage is automated. A failure at any stage stops the change.</text>
+</svg>
+<figcaption style="font-size:13px;color:rgba(255,255,255,.45);margin-top:8px;text-align:center">A typical continuous deployment pipeline. Your stages may differ, but every one should run without a person pressing a button.</figcaption>
+</figure>
+<ol class="step-list">
+<li><div class="step-content"><strong>Commit and review</strong><span>A small change is reviewed and merged into main. Keeping pull requests small makes review fast and thorough; our guide to <a href="/blog/code-review-best-practices/">code review</a> covers how.</span></div></li>
+<li><div class="step-content"><strong>Build and fast checks</strong><span>The pipeline builds the artifact once and runs unit tests, linting, type checks and dependency or security scans. The same artifact moves through every later stage.</span></div></li>
+<li><div class="step-content"><strong>Staging and integration checks</strong><span>The artifact is deployed to a production-like environment, where integration and smoke tests confirm that the main user journeys still work.</span></div></li>
+<li><div class="step-content"><strong>Progressive production rollout</strong><span>The new version reaches a small share of users or servers first. The pipeline compares error rates and latency with the current version before going further.</span></div></li>
+<li><div class="step-content"><strong>Full rollout and monitoring</strong><span>If the health checks stay good, the rollout completes. If they degrade, the pipeline stops and rolls back automatically, and the team fixes forward with a new small change.</span></div></li>
+</ol>
+
+<h2 id="safety">Release safely: flags, canaries and rollbacks</h2>
+<p>Continuous deployment depends on making each deployment low-risk. These are the techniques teams rely on most.</p>
+<h3>Feature flags: deploy is not release</h3>
+<p><strong>Deploying</strong> means putting code into production. <strong>Releasing</strong> means making a feature available to users. Feature flags separate the two. A half-built feature can be deployed every day with its flag switched off, then turned on for internal users, then for a small group of customers, then for everyone. If something goes wrong, you switch the flag off instead of redeploying.</p>
+<div class="warn-box"><b>Flags are debt too</b>Every flag adds a code path to test. Give each flag an owner and a removal date, and delete it once the feature is fully released. Old flags nobody understands are a common source of <a href="/blog/technical-debt-management/">technical debt</a>.</div>
+<h3>Deployment strategies</h3>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Strategy</th><th>How it works</th><th>Best for</th></tr></thead>
+<tbody>
+<tr><td>Rolling</td><td>Instances are replaced with the new version a few at a time</td><td>Stateless services with several instances</td></tr>
+<tr><td>Blue-green</td><td>A full copy of production runs the new version; traffic switches over at once, and back if needed</td><td>Fast, simple rollback when you can afford two environments</td></tr>
+<tr><td>Canary</td><td>A small share of traffic goes to the new version while metrics are compared</td><td>High-traffic services where real usage reveals problems quickly</td></tr>
+</tbody></table></div>
+<h3>Automated rollback</h3>
+<p>Decide in advance which signals mean "stop": for example, the error rate on the new version is clearly higher than on the old one, or a key journey such as checkout starts failing. Let the pipeline act on those signals without waiting for a person to notice. Humans are slow at 3 a.m.; automation is not.</p>
+<h3>Database changes</h3>
+<p>Schema changes are the hardest part, because you cannot simply roll a database back. Use backward-compatible <strong>expand and contract</strong> migrations: add the new column or table first, deploy code that works with both old and new, move the data, switch reads over, and remove the old structure only in a later deployment. At every point, both the current and previous version of the code can run.</p>
+
+<h2 id="plan">A four-week plan to get started</h2>
+<p>You do not need a platform team or a big project. Most teams can move a single service to continuous deployment in about a month by changing one thing at a time.</p>
+<ol class="step-list">
+<li><div class="step-content"><strong>Week 1: make the pipeline trustworthy</strong><span>Pick one service with good test coverage. Fix or quarantine flaky tests, speed up the slowest steps, and make sure every merge to main produces one deployable artifact.</span></div></li>
+<li><div class="step-content"><strong>Week 2: automate deployment to staging</strong><span>Every green build deploys to staging automatically and runs smoke tests. Production deploys become one click from the same artifact: you now have continuous delivery.</span></div></li>
+<li><div class="step-content"><strong>Week 3: add safety nets</strong><span>Add health checks and alerts for errors and latency, introduce a feature flag tool, and practise a rollback during working hours so everyone has done it once.</span></div></li>
+<li><div class="step-content"><strong>Week 4: remove the click</strong><span>Let green builds deploy to production automatically, starting with a canary or a small rolling batch. Review every incident in a blameless <a href="/blog/incident-postmortem-template/">postmortem</a> and add a pipeline check so the same problem cannot ship twice.</span></div></li>
+</ol>
+<p>Once one service works well, the next ones go faster, because the pipeline templates, flags and monitoring already exist. Teams that reach this point across many services often invest in shared tooling; our guide to <a href="/blog/platform-engineering-guide/">platform engineering</a> covers that next step.</p>
+
+<h2 id="mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Automating a slow, flaky pipeline.</strong> Continuous deployment amplifies whatever your pipeline already does. Fix trust and speed first.</li>
+<li><strong>Keeping long-lived branches.</strong> If work sits on a branch for two weeks, deploying main continuously does not shrink the batch. Integrate small changes daily.</li>
+<li><strong>Testing in staging only.</strong> Staging never matches production exactly. Monitoring and progressive rollouts are what catch the problems tests miss.</li>
+<li><strong>No owner for a broken pipeline.</strong> When main is red, nothing ships. Agree that fixing the pipeline comes before new work.</li>
+<li><strong>Forgetting the people side.</strong> Support, sales and product need to know what is changing. Feature flags and release notes per feature, not per deployment, keep them informed.</li>
+</ul>
+
+<h2 id="measure">How to measure progress</h2>
+<p>Track the four DORA delivery metrics before you start and every month afterwards:</p>
+<ul>
+<li><strong>Deployment frequency</strong>: how often you deploy to production.</li>
+<li><strong>Lead time for changes</strong>: how long a change takes from commit to running in production.</li>
+<li><strong>Change failure rate</strong>: the share of deployments that cause a failure needing a fix or rollback.</li>
+<li><strong>Time to restore service</strong>: how quickly you recover from a failed deployment, which DORA now calls failed deployment recovery time.</li>
+</ul>
+<p>Healthy continuous deployment shows frequency rising and lead time falling, while change failure rate stays flat or improves. If failures climb as deploys speed up, slow down and strengthen the safety nets before going further.</p>
+<div class="info-box"><b>Done means deployed</b>With continuous deployment, it is natural to make "running in production" part of your <a href="/blog/definition-of-done/">definition of done</a>. A story that is merged but not deployed is not finished.</div>
+
+<h2 id="projiq">Connect code and work in Projiq</h2>
+<p>When changes ship many times a day, it matters that everyone can see which work is in which pull request. In Projiq, you can connect a GitHub, GitLab or Bitbucket repository under <strong>Project Settings → Integrations</strong>. Mention an issue key in a commit message, branch name or pull request title, and the issue's Development section lists the linked branches, commits and pull requests, including whether each pull request is open, merged or closed.</p>
+<p>Projiq webhooks can also post issue updates to Slack, Microsoft Teams or Discord, so the team sees progress without another meeting. Kanban boards with work-in-progress limits help keep the batch size small, which is what continuous deployment depends on. Repository integrations and webhooks are available on the Professional plan and above.</p>
+<div class="art-cta"><h3>Ship small, see everything</h3><p>Link pull requests to issues, track work on a live board, and keep your whole team in sync as you deploy more often.</p><a href="https://app.projiq.app/register-org">Start your free trial</a></div><section class="faq-block"><h2 id="faq">Frequently asked questions</h2><details class="faq-entry"><summary>What is the difference between continuous delivery and continuous deployment?</summary><div class="faq-ans">With continuous delivery, every change that passes the pipeline is ready to release, but a person decides when it goes to production, often with one click. With continuous deployment, there is no manual step: every change that passes the automated pipeline is deployed to production automatically.</div></details><details class="faq-entry"><summary>Is continuous deployment safe?</summary><div class="faq-ans">It can be safer than large, infrequent releases, because each deployment contains a small change that is easy to understand and roll back. It is only safe when the automated tests are trusted, production is monitored, rollback is quick, and unfinished features are hidden behind feature flags.</div></details><details class="faq-entry"><summary>Do you need 100% test coverage for continuous deployment?</summary><div class="faq-ans">No. Coverage percentage matters less than trust. You need reliable automated tests around the paths that would hurt most if they broke, no flaky tests that people learn to ignore, and monitoring that catches what tests miss. Many teams start with good coverage of critical flows and grow from there.</div></details><details class="faq-entry"><summary>How do you handle database changes with continuous deployment?</summary><div class="faq-ans">Use backward-compatible migrations, often called expand and contract. First add the new column or table without removing the old one, deploy code that works with both, move the data across, switch reads to the new structure, and only remove the old structure in a later deployment once nothing uses it.</div></details><details class="faq-entry"><summary>What is the difference between deploying and releasing?</summary><div class="faq-ans">Deploying means putting new code into production. Releasing means making a feature available to users. Feature flags let teams separate the two: code can be deployed many times a day while a feature stays switched off until it is ready, or is turned on for a small group first.</div></details><details class="faq-entry"><summary>Can regulated companies use continuous deployment?</summary><div class="faq-ans">Some can, especially when automated checks, audit logs and peer review on every change satisfy their controls. Others are required to keep a manual approval before production. In that case continuous delivery, where every change is releasable and the approval is a quick, recorded decision, gives most of the same benefits.</div></details></section><h2 id="sources">Sources and further reading</h2><p>The readiness checklist, four-week plan and mistakes above are Projiq's editorial guidance, based on common industry practice.</p><ul><li><a href="https://martinfowler.com/bliki/ContinuousDelivery.html">Martin Fowler: Continuous Delivery</a></li><li><a href="https://dora.dev/">DORA: DevOps Research and Assessment</a></li><li>Nicole Forsgren, Jez Humble and Gene Kim: <em>Accelerate: The Science of Lean Software and DevOps</em> (IT Revolution, 2018)</li><li><a href="https://martinfowler.com/articles/feature-toggles.html">Pete Hodgson: Feature Toggles (aka Feature Flags)</a></li><li><a href="https://martinfowler.com/bliki/ParallelChange.html">Martin Fowler: Parallel Change (expand and contract)</a></li><li><a href="https://trunkbaseddevelopment.com/">Trunk Based Development</a></li></ul></article><aside class="art-sidebar"><div class="sb-card"><h4>On this page</h4><ul class="toc-list"><li><a href="#what">CI vs delivery vs deployment</a></li><li><a href="#why">Why teams move to it</a></li><li><a href="#ready">Readiness checklist</a></li><li><a href="#pipeline">What the pipeline looks like</a></li><li><a href="#safety">Release safely</a></li><li><a href="#plan">A four-week plan</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#measure">How to measure progress</a></li><li><a href="#projiq">Code and work in Projiq</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></div><div class="sb-card"><h4>Related articles</h4><ul class="toc-list"><li><a href="/blog/dora-metrics/">DORA metrics explained</a></li><li><a href="/blog/code-review-best-practices/">Code review in the AI era</a></li><li><a href="/blog/platform-engineering-guide/">Platform engineering guide</a></li></ul></div></aside></div></main>
+<footer class="b-footer">
+  <div class="b-footer-inner">
+    <div class="b-footer-grid">
+      <div class="b-footer-brand">
+        <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+        <p>Project management built for engineering organizations. Sprints, boards, timelines, and real-time collaboration — one plan for your whole org.</p>
+        <div class="b-social" style="display:flex;gap:10px;margin-top:16px"><a href="https://www.linkedin.com/company/projiqapp/" target="_blank" rel="noopener" aria-label="Projiq on LinkedIn" title="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/@ProjiQApp" target="_blank" rel="noopener" aria-label="Projiq on YouTube" title="YouTube" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/projiq.app/" target="_blank" rel="noopener" aria-label="Projiq on Instagram" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></div>
+      </div>
+      <div class="b-footer-col">
+        <h5>Product</h5>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#security">Security</a>
+        <a href="https://app.projiq.app/login">Sign In</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Blog</h5>
+        <a href="/blog/">All Articles</a>
+        <a href="/blog/ai-agents-engineering/">AI Agents 2026</a>
+        <a href="/blog/best-ai-coding-tools/">AI Coding Tools</a>
+        <a href="/blog/reduce-context-switching/">Context Switching</a>
+        <a href="/blog/dora-metrics/">DORA Metrics</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Alternatives</h5>
+        <a href="/jira-alternative/">Jira Alternative</a>
+        <a href="/linear-alternative/">Linear Alternative</a>
+        <a href="/asana-alternative/">Asana Alternative</a>
+        <a href="https://app.projiq.app/register-org">Free Trial</a>
+      </div>
+    </div>
+    <div class="b-footer-bottom">
+      <span class="b-footer-copy">© 2026 Projiq. All rights reserved.</span>
+      <a href="https://www.linkedin.com/company/porjiq-app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.38);font-size:12px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#2DD4BF'" onmouseout="this.style.color='rgba(255,255,255,.38)'"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      <span class="b-footer-copy">Built for engineering organizations.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var prog=document.getElementById('prog');
+  window.addEventListener('scroll',function(){
+    var d=document.documentElement;
+    var pct=(d.scrollTop||document.body.scrollTop)/(d.scrollHeight-d.clientHeight||1)*100;
+    prog.style.width=Math.min(pct,100)+'%';
+  },{passive:true});
+  var links=document.querySelectorAll('.art-sidebar .sb-card:first-child .toc-list a');
+  var heads=Array.from(links).map(function(l){
+    var id=l.getAttribute('href').replace('#','');
+    return document.getElementById(id);
+  }).filter(Boolean);
+  window.addEventListener('scroll',function(){
+    var top=window.scrollY+100;
+    var cur=heads[0];
+    heads.forEach(function(h){if(h&&h.offsetTop<=top)cur=h;});
+    links.forEach(function(l){l.classList.toggle('active',cur&&l.getAttribute('href')==='#'+cur.id);});
+  },{passive:true});
+})();
+</script>
+<style>.back-top{position:fixed;bottom:32px;right:32px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#14B8A6,#3B82F6);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,box-shadow .2s;z-index:500;box-shadow:0 4px 18px rgba(20,184,166,.40)}.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}.back-top:hover{box-shadow:0 6px 28px rgba(20,184,166,.60)}.back-top svg{display:block}@media(max-width:600px){.back-top{bottom:20px;right:20px;width:42px;height:42px}}</style>
+<button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4 9l5-5 5 5"/></svg></button>
+<script>var _bt=document.getElementById('back-top');window.addEventListener('scroll',function(){_bt.classList.toggle('visible',window.scrollY>320)},{passive:true});</script>
+</body>
+</html>
