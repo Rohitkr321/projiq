@@ -1,14 +1,14 @@
 [
-  {"post": "burndown-chart-guide", "video": "burndown-explainer", "title": "How to Read a Burndown Chart in 30 Seconds", "seconds": 41, "added": "", "youtube": ""},
-  {"post": "agile-vs-scrum", "video": "agile-vs-scrum", "title": "Agile vs Scrum Explained in 30 Seconds", "seconds": 34, "added": "", "youtube": ""},
-  {"post": "code-review-best-practices", "video": "code-review", "title": "3 Code Review Habits That Keep Teams Fast", "seconds": 34, "added": "", "youtube": ""},
-  {"post": "continuous-deployment-guide", "video": "continuous-deployment", "title": "Continuous Deployment: Ship Daily, Safely", "seconds": 40, "added": "", "youtube": ""},
-  {"post": "engineering-manager-vs-tech-lead", "video": "em-vs-tech-lead", "title": "Engineering Manager vs Tech Lead: What's the Difference?", "seconds": 39, "added": "", "youtube": ""},
-  {"post": "engineering-kpis", "video": "engineering-kpis", "title": "Engineering KPIs: Why Fewer Metrics Work Better", "seconds": 34, "added": "", "youtube": ""},
-  {"post": "reduce-meeting-time", "video": "meetings", "title": "How to Win Back Focus Time From Meetings", "seconds": 39, "added": "", "youtube": ""},
-  {"post": "okrs-for-engineering-teams", "video": "okrs", "title": "Why Engineering OKRs Fail (and How to Fix Them)", "seconds": 32, "added": "", "youtube": ""},
-  {"post": "incident-postmortem-template", "video": "postmortem", "title": "How to Run an Incident Postmortem That Works", "seconds": 34, "added": "", "youtube": ""},
-  {"post": "how-to-manage-remote-teams", "video": "remote-teams", "title": "3 Habits for Managing Remote Engineering Teams", "seconds": 35, "added": "", "youtube": ""},
-  {"post": "product-roadmap-guide", "video": "roadmap", "title": "The Roadmap Format That Stays Honest: Now, Next, Later", "seconds": 30, "added": "", "youtube": ""},
-  {"post": "sprint-planning-guide", "video": "sprint-planning", "title": "4 Rules for Faster Sprint Planning", "seconds": 41, "added": "", "youtube": ""}
+  {"post":"burndown-chart-guide","video":"burndown-explainer","title":"How to Read a Burndown Chart in 30 Seconds","seconds":41,"added":"2026-12-10","youtube":"ni-7clvopjI"},
+  {"post":"agile-vs-scrum","video":"agile-vs-scrum","title":"Agile vs Scrum Explained in 30 Seconds","seconds":34,"added":"","youtube":""},
+  {"post":"code-review-best-practices","video":"code-review","title":"3 Code Review Habits That Keep Teams Fast","seconds":34,"added":"","youtube":""},
+  {"post":"continuous-deployment-guide","video":"continuous-deployment","title":"Continuous Deployment: Ship Daily, Safely","seconds":40,"added":"","youtube":""},
+  {"post":"engineering-manager-vs-tech-lead","video":"em-vs-tech-lead","title":"Engineering Manager vs Tech Lead: What's the Difference?","seconds":39,"added":"","youtube":""},
+  {"post":"engineering-kpis","video":"engineering-kpis","title":"Engineering KPIs: Why Fewer Metrics Work Better","seconds":34,"added":"","youtube":""},
+  {"post":"reduce-meeting-time","video":"meetings","title":"How to Win Back Focus Time From Meetings","seconds":39,"added":"","youtube":""},
+  {"post":"okrs-for-engineering-teams","video":"okrs","title":"Why Engineering OKRs Fail (and How to Fix Them)","seconds":32,"added":"","youtube":""},
+  {"post":"incident-postmortem-template","video":"postmortem","title":"How to Run an Incident Postmortem That Works","seconds":34,"added":"","youtube":""},
+  {"post":"how-to-manage-remote-teams","video":"remote-teams","title":"3 Habits for Managing Remote Engineering Teams","seconds":35,"added":"","youtube":""},
+  {"post":"product-roadmap-guide","video":"roadmap","title":"The Roadmap Format That Stays Honest: Now, Next, Later","seconds":30,"added":"","youtube":""},
+  {"post":"sprint-planning-guide","video":"sprint-planning","title":"4 Rules for Faster Sprint Planning","seconds":41,"added":"","youtube":""}
 ]
