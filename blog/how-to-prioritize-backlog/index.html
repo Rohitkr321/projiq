@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Prioritize a Product Backlog: 5 Frameworks That Work | Projiq Blog</title>
+<meta name="description" content="MoSCoW, RICE, value vs effort, WSJF and the Kano model explained with worked examples, when to use each, and a simple weekly routine that keeps your product backlog ordered and honest.">
+<link rel="canonical" href="https://projiq.app/blog/how-to-prioritize-backlog/">
+<meta property="og:title" content="How to Prioritize a Product Backlog: 5 Frameworks That Work">
+<meta property="og:description" content="MoSCoW, RICE, value vs effort, WSJF and the Kano model explained with worked examples, when to use each, and a simple weekly routine that keeps your product backlog ordered and honest.">
+<meta property="og:image" content="https://projiq.app/og.png">
+<meta property="og:url" content="https://projiq.app/blog/how-to-prioritize-backlog/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-10">
+<meta property="article:author" content="Projiq Team">
+<meta property="article:section" content="Product Management">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Prioritize a Product Backlog: 5 Frameworks That Work">
+<meta name="twitter:image" content="https://projiq.app/og.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Prioritize a Product Backlog: 5 Frameworks That Work","description":"MoSCoW, RICE, value vs effort, WSJF and the Kano model explained with worked examples, when to use each, and a simple weekly routine that keeps your product backlog ordered and honest.","author":{"@type":"Organization","name":"Projiq Team"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2026-12-10","dateModified":"2026-12-10","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/how-to-prioritize-backlog/"},"image":"https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projiq.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://projiq.app/blog/"},{"@type":"ListItem","position":3,"name":"How to Prioritize a Backlog","item":"https://projiq.app/blog/how-to-prioritize-backlog/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the best way to prioritize a product backlog?","acceptedAnswer":{"@type":"Answer","text":"There is no single best framework. Value vs effort is the quickest start, RICE works well when you have usage data, MoSCoW suits fixed-date releases, and WSJF helps when delay is expensive. Most teams pick one main method, score the top of the backlog only, and use judgment for strategic items the formula misses."}},{"@type":"Question","name":"Who is responsible for prioritizing the backlog?","acceptedAnswer":{"@type":"Answer","text":"In Scrum, the Product Owner is accountable for ordering Product Backlog items. In practice they decide with input from engineering, design, sales and support, so the order reflects value, cost, risk and dependencies, not just one opinion."}},{"@type":"Question","name":"How often should a backlog be prioritized?","acceptedAnswer":{"@type":"Answer","text":"Review the top of the backlog at least once per sprint, usually in a short refinement session before sprint planning. Re-order the whole backlog only when strategy changes. Items far down the list do not need precise ranking."}},{"@type":"Question","name":"What is the difference between MoSCoW and RICE?","acceptedAnswer":{"@type":"Answer","text":"MoSCoW sorts items into four buckets for a specific release: Must have, Should have, Could have and Won't have this time. RICE gives each item a numeric score from reach, impact, confidence and effort, which produces a ranked list. MoSCoW is about scope for a deadline; RICE is about comparing many options."}},{"@type":"Question","name":"How do you prioritize bugs and technical debt against features?","acceptedAnswer":{"@type":"Answer","text":"Put them in the same backlog and score them the same way, using impact on users, risk and the cost of delay. Many teams also reserve a fixed share of each sprint for maintenance so important technical work is not always pushed down by new features."}},{"@type":"Question","name":"Should every item in the backlog be ranked?","acceptedAnswer":{"@type":"Answer","text":"No. Order the next few sprints of work carefully and leave the rest roughly grouped. Old items that have sat untouched for months can usually be closed; if they matter, they will come back."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#030812;color:#F1F5F9;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.prog{position:fixed;top:60px;left:0;height:3px;background:linear-gradient(90deg,#14B8A6,#06B6D4,#3B82F6);width:0;z-index:300;transition:width .08s linear}
+
+.b-nav{position:sticky;top:0;z-index:200;background:rgba(3,8,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.b-nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center}
+.b-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#F1F5F9;flex-shrink:0}
+.b-logo-mark{flex-shrink:0;display:block}.b-dot-app{color:#06B6D4}
+.b-nav-links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.b-nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.55);transition:color .2s}
+.b-nav-links a:hover,.b-nav-links a.active{color:#F1F5F9}
+.b-nav-cta{background:linear-gradient(90deg,#3B82F6,#8B5CF6);color:#fff;padding:8px 20px;border-radius:9px;font-size:13px;font-weight:700;flex-shrink:0;transition:opacity .2s}
+.b-nav-cta:hover{opacity:.86}
+
+.b-crumb{max-width:1200px;margin:0 auto;padding:28px 24px 0;display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.35);flex-wrap:wrap}
+.b-crumb a{color:rgba(255,255,255,.38);transition:color .2s}
+.b-crumb a:hover{color:#14B8A6}
+.b-crumb-sep{color:rgba(255,255,255,.18)}
+
+.art-wrap{max-width:1200px;margin:0 auto;padding:32px 24px 0}
+.art-header{margin-bottom:44px}
+.art-cat{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(20,184,166,.11);border:1px solid rgba(20,184,166,.28);color:#2DD4BF;margin-bottom:18px}
+.art-header h1{font-size:clamp(30px,4.5vw,50px);font-weight:900;line-height:1.15;letter-spacing:-1px;margin-bottom:22px}
+.art-meta{display:flex;align-items:center;gap:22px;color:rgba(255,255,255,.35);font-size:13px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+
+.art-layout{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:start}
+
+.art-body{min-width:0;overflow-wrap:break-word;word-break:break-word;font-size:17px;line-height:1.80;color:rgba(255,255,255,.78);padding-bottom:60px}
+.art-body p{margin-bottom:22px}
+.art-body h2{font-size:26px;font-weight:800;color:#F1F5F9;margin:48px 0 16px;letter-spacing:-.3px;line-height:1.3}
+.art-body h3{font-size:19px;font-weight:700;color:#F1F5F9;margin:28px 0 12px;letter-spacing:-.1px}
+.art-body ul,.art-body ol{margin:0 0 22px 22px}
+.art-body li{margin-bottom:9px;color:rgba(255,255,255,.72)}
+.art-body ul li::marker{color:#14B8A6}
+.art-body ol li::marker{color:#2DD4BF;font-weight:700}
+.art-body strong{color:#F1F5F9;font-weight:700}
+.art-body a{color:#2DD4BF;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(45,212,191,.4);transition:text-decoration-color .2s}
+.art-body a:hover{text-decoration-color:#2DD4BF}
+blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,184,166,.06);border-radius:0 10px 10px 0;margin:28px 0;font-style:italic;color:rgba(255,255,255,.72);font-size:16px}
+.tip-box{background:rgba(20,184,166,.07);border:1px solid rgba(20,184,166,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.tip-box b{color:#2DD4BF;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.warn-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.warn-box b{color:#FBBF24;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.hot-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.22);border-radius:12px;padding:20px 22px;margin:28px 0}
+.hot-box b{color:#F87171;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.info-box{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.info-box b{color:#60A5FA;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+
+/* Agent type cards */
+.agent-card{background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:30px;margin:36px 0;position:relative;overflow:hidden}
+.agent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.agent-card.coding::before{background:linear-gradient(90deg,#14B8A6,#06B6D4)}
+.agent-card.testing::before{background:linear-gradient(90deg,#8B5CF6,#A78BFA)}
+.agent-card.devops::before{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.agent-card.review::before{background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+.agent-card.docs::before{background:linear-gradient(90deg,#10B981,#34D399)}
+
+.agent-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.agent-emoji{font-size:28px;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-info h3{font-size:20px;font-weight:800;color:#F1F5F9;margin:0 0 4px;letter-spacing:-.2px}
+.agent-info .agent-tagline{font-size:13px;color:rgba(255,255,255,.42)}
+.agent-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.3px;margin-left:auto;white-space:nowrap}
+.badge-mature{background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28);color:#2DD4BF}
+.badge-emerging{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#FBBF24}
+.badge-early{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.45)}
+
+.agent-body p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.72;margin-bottom:16px}
+.examples-list{background:rgba(255,255,255,.03);border-radius:10px;padding:16px 18px;margin:14px 0}
+.examples-list h5{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.30);margin-bottom:10px}
+.examples-list ul{margin:0 0 0 16px}
+.examples-list li{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:6px}
+.examples-list li::marker{color:#14B8A6}
+.tools-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tool-chip{background:rgba(20,184,166,.10);border:1px solid rgba(20,184,166,.22);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;color:#2DD4BF}
+
+/* Comparison table */
+.cmp-table-wrap{overflow-x:auto;margin:28px 0;border-radius:12px;border:1px solid rgba(255,255,255,.07)}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.cmp-table th{background:rgba(20,184,166,.10);color:#2DD4BF;padding:12px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.cmp-table th:first-child{color:rgba(255,255,255,.45);min-width:160px}
+.cmp-table td{padding:11px 14px;border-top:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.65);vertical-align:middle;line-height:1.45;font-size:13px}
+.cmp-table td:first-child{color:rgba(255,255,255,.42);font-weight:600;font-size:12px;white-space:nowrap}
+.cmp-table tr:hover td{background:rgba(255,255,255,.02)}
+.check{color:#34D399}
+.cross{color:#F87171}
+.partial{color:#FBBF24}
+
+/* Verdict grid */
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.verdict-card{background:rgba(10,22,40,.7);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px}
+.verdict-card .v-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+.verdict-card .v-title{font-size:15px;font-weight:700;color:#F1F5F9;margin-bottom:6px}
+.verdict-card .v-desc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.6}
+
+/* Steps */
+.step-list{counter-reset:steps;list-style:none;margin:0 0 22px;padding:0}
+.step-list li{counter-increment:steps;display:flex;gap:16px;margin-bottom:20px;align-items:flex-start}
+.step-list li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;border-radius:50%;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.30);color:#2DD4BF;font-size:13px;font-weight:800;margin-top:1px}
+.step-content strong{display:block;color:#F1F5F9;font-size:16px;font-weight:700;margin-bottom:5px}
+.step-content span{font-size:14px;color:rgba(255,255,255,.55);line-height:1.65}
+
+.art-cta{background:linear-gradient(135deg,rgba(20,184,166,.13),rgba(59,130,246,.08));border:1px solid rgba(20,184,166,.22);border-radius:16px;padding:36px;text-align:center;margin:44px 0}
+.art-cta h3{font-size:22px;font-weight:800;margin-bottom:10px}
+.art-cta p{color:rgba(255,255,255,.52);font-size:15px;margin-bottom:22px;line-height:1.6}
+.art-cta a{display:inline-block;background:linear-gradient(90deg,#14B8A6,#3B82F6);color:#fff;padding:12px 28px;border-radius:9px;font-size:14px;font-weight:700;transition:opacity .2s}
+.art-cta a:hover{opacity:.86;text-decoration:none}
+
+.art-sidebar{position:sticky;top:80px}
+.sb-card{background:rgba(10,22,40,.8);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px;margin-bottom:18px}
+.sb-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:16px}
+.toc-list{list-style:none;padding:0}
+.toc-list li{margin-bottom:9px}
+.toc-list a{font-size:13px;color:rgba(255,255,255,.45);display:block;padding-left:10px;border-left:1px solid rgba(255,255,255,.08);line-height:1.5;transition:color .18s,border-color .18s}
+.toc-list a:hover,.toc-list a.active{color:#2DD4BF;border-left-color:#14B8A6;text-decoration:none}
+.rel-post{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start}
+.rel-icon{width:38px;height:38px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rel-post a{font-size:13px;font-weight:600;color:rgba(255,255,255,.65);line-height:1.4;transition:color .2s;display:block;margin-bottom:3px}
+.rel-post a:hover{color:#2DD4BF;text-decoration:none}
+.rel-cat{font-size:11px;color:rgba(255,255,255,.28)}
+
+.b-footer{background:#020810;border-top:1px solid rgba(255,255,255,.07);padding:56px 24px 32px}
+.b-footer-inner{max-width:1200px;margin:0 auto}
+.b-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.b-footer-brand p{color:rgba(255,255,255,.38);font-size:13px;line-height:1.7;margin-top:14px;max-width:230px}
+.b-footer-col h5{color:#F1F5F9;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.b-footer-col a{display:block;color:rgba(255,255,255,.38);font-size:13px;margin-bottom:9px;transition:color .2s}
+.b-footer-col a:hover{color:#2DD4BF}
+.b-footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
+
+@media(max-width:900px){.art-layout{grid-template-columns:1fr}.art-sidebar{display:none}.verdict-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.b-nav-links{display:none}.b-nav-cta{margin-left:auto}.art-header h1{font-size:28px}.art-body{font-size:16px}.b-footer-grid{grid-template-columns:1fr;gap:24px}.agent-card{padding:20px}}
+
+.faq-block{margin:44px 0}
+.faq-block h2{font-size:26px;font-weight:800;color:#F1F5F9;margin-bottom:22px;letter-spacing:-.3px}
+.faq-entry{border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:10px;overflow:hidden;background:rgba(10,22,40,.6)}
+.faq-entry summary{padding:17px 22px;font-size:15px;font-weight:700;color:#F1F5F9;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.4}
+.faq-entry summary::-webkit-details-marker{display:none}
+.faq-entry summary::after{content:'+';color:#2DD4BF;font-size:18px;font-weight:400;flex-shrink:0;transition:transform .2s}
+.faq-entry[open] summary::after{transform:rotate(45deg)}
+.faq-entry[open]{border-color:rgba(20,184,166,.22)}
+.faq-ans{padding:0 22px 18px;font-size:14px;color:rgba(255,255,255,.62);line-height:1.75}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<nav class="b-nav">
+  <div class="b-nav-inner">
+    <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+    <div class="b-nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/blog/" class="active">Blog</a>
+    </div>
+    <a href="https://app.projiq.app/register-org" class="b-nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<div class="b-crumb">
+  <a href="/">Home</a><span class="b-crumb-sep">›</span>
+  <a href="/blog/">Blog</a><span class="b-crumb-sep">›</span>
+  <span>How to Prioritize a Backlog</span>
+</div>
+
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Product Management</span><h1>How to Prioritize a Product Backlog: 5 Frameworks That Work</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2026-12-10">December 10, 2026</time></span><span>12 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<p>Sales wants the enterprise integration. Support wants the bug that generates twenty tickets a week. The CEO saw a competitor's new feature over the weekend. Engineering has been asking for a database upgrade since spring. Everything is "high priority", and the backlog has 400 items in it.</p>
+<p>When everything is a priority, nothing is. A good prioritization method does not make the decision for you, but it turns a shouting match into a conversation about value, cost and timing, and it gives everyone the same way to compare very different requests.</p>
+<p>This guide covers five frameworks that product and engineering teams actually use, each with a worked example: <strong>value vs effort</strong>, <strong>MoSCoW</strong>, <strong>RICE</strong>, <strong>WSJF</strong> and the <strong>Kano model</strong>. It then shows how to choose between them and a simple weekly routine that keeps the backlog in order. Numbers in the examples are illustrative.</p>
+
+<h2 id="ordered">Prioritized means ordered</h2>
+<p>The <a href="https://scrumguides.org/scrum-guide.html" target="_blank" rel="noopener">Scrum Guide</a> describes the Product Backlog as "an emergent, ordered list of what is needed to improve the product", and makes the Product Owner accountable for ordering it. The key word is <strong>ordered</strong>. A backlog where 60 items are tagged "High" has not been prioritized; it has been labelled.</p>
+<p>Labels such as High, Medium and Low are still useful for filtering and for signalling urgency on bugs. But the real decision is sequence: what does the team do next, and what comes after that? Every framework below is a way to make that sequence easier to agree on.</p>
+<div class="tip-box"><b>Only the top needs precision</b>Order the next two or three sprints of work carefully. Items further down only need a rough grouping, because by the time the team reaches them, much will have changed.</div>
+
+<h2 id="value-effort">1. Value vs effort: the quick start</h2>
+<p>The simplest method: give each item a rough <strong>value</strong> and a rough <strong>effort</strong>, then place it on a two-by-two grid.</p>
+<figure style="margin:32px 0;background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px 18px 12px">
+<svg viewBox="0 0 640 330" width="100%" role="img" aria-label="Value versus effort matrix. High value, low effort: quick wins, do first. High value, high effort: big bets, plan carefully. Low value, low effort: fill-ins, do when convenient. Low value, high effort: money pits, avoid.">
+<rect x="80" y="20" width="270" height="135" rx="12" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.45)"/>
+<rect x="360" y="20" width="270" height="135" rx="12" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.45)"/>
+<rect x="80" y="165" width="270" height="135" rx="12" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)"/>
+<rect x="360" y="165" width="270" height="135" rx="12" fill="rgba(239,68,68,.10)" stroke="rgba(239,68,68,.40)"/>
+<g text-anchor="middle">
+<text x="215" y="80" fill="#34D399" font-size="18" font-weight="800">Quick wins</text><text x="215" y="102" fill="rgba(255,255,255,.6)" font-size="12">high value · low effort</text><text x="215" y="122" fill="#34D399" font-size="12" font-weight="700">Do first</text>
+<text x="495" y="80" fill="#60A5FA" font-size="18" font-weight="800">Big bets</text><text x="495" y="102" fill="rgba(255,255,255,.6)" font-size="12">high value · high effort</text><text x="495" y="122" fill="#60A5FA" font-size="12" font-weight="700">Plan and split</text>
+<text x="215" y="225" fill="rgba(255,255,255,.75)" font-size="18" font-weight="800">Fill-ins</text><text x="215" y="247" fill="rgba(255,255,255,.6)" font-size="12">low value · low effort</text><text x="215" y="267" fill="rgba(255,255,255,.75)" font-size="12" font-weight="700">Do when there is slack</text>
+<text x="495" y="225" fill="#F87171" font-size="18" font-weight="800">Money pits</text><text x="495" y="247" fill="rgba(255,255,255,.6)" font-size="12">low value · high effort</text><text x="495" y="267" fill="#F87171" font-size="12" font-weight="700">Avoid or drop</text>
+<text x="355" y="322" fill="rgba(255,255,255,.5)" font-size="12">Effort →</text>
+</g>
+<text x="40" y="160" fill="rgba(255,255,255,.5)" font-size="12" text-anchor="middle" transform="rotate(-90 40 160)">Value →</text>
+</svg>
+<figcaption style="font-size:13px;color:rgba(255,255,255,.45);margin-top:8px;text-align:center">The value vs effort matrix: plot each item by rough value and effort, then work the top-left first.</figcaption>
+</figure>
+<ul>
+<li><strong>Quick wins</strong> (high value, low effort): do these first.</li>
+<li><strong>Big bets</strong> (high value, high effort): worth doing, but plan them and break them into smaller pieces. Our guide to <a href="/blog/epic-vs-user-story/">epics, stories and tasks</a> covers how.</li>
+<li><strong>Fill-ins</strong> (low value, low effort): pick these up when there is spare capacity.</li>
+<li><strong>Money pits</strong> (low value, high effort): question them hard, and usually drop them.</li>
+</ul>
+<p><strong>Best for:</strong> small teams, early-stage products and quick sorting sessions. <strong>Watch out for:</strong> "value" means different things to different people, so agree what it means first, such as revenue, retention or support load.</p>
+
+<h2 id="moscow">2. MoSCoW: scope for a deadline</h2>
+<p>MoSCoW, created by Dai Clegg and widely used in the DSDM agile method, sorts items into four groups for a specific release or time box:</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Group</th><th>Meaning</th><th>Example: launch of team plans</th></tr></thead>
+<tbody>
+<tr><td>Must have</td><td>The release fails or is pointless without it</td><td>Invite teammates, per-seat billing</td></tr>
+<tr><td>Should have</td><td>Important, but there is a workaround</td><td>Resend and cancel invitations</td></tr>
+<tr><td>Could have</td><td>Nice to have if time allows</td><td>Bulk invite from a CSV file</td></tr>
+<tr><td>Won't have (this time)</td><td>Agreed to be out of scope for now</td><td>Single sign-on</td></tr>
+</tbody></table></div>
+<p>The "Won't have" group is the most valuable part: it makes saying no explicit and visible. DSDM guidance suggests keeping Must haves to around 60% of the effort, so the Should and Could items give the team room to absorb surprises without missing the date.</p>
+<p><strong>Best for:</strong> fixed-date releases and agreeing scope with stakeholders. <strong>Watch out for:</strong> Must-have inflation. If more than about half the list is a Must, the groups have stopped meaning anything.</p>
+
+<h2 id="rice">3. RICE: a score for comparing many ideas</h2>
+<p>RICE was developed by the product team at <a href="https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/" target="_blank" rel="noopener">Intercom</a>. Each item gets four estimates:</p>
+<ul>
+<li><strong>Reach</strong>: how many people it affects in a set period, such as users per quarter.</li>
+<li><strong>Impact</strong>: how much it moves the goal for each person, on a scale of 3 (massive), 2 (high), 1 (medium), 0.5 (low) and 0.25 (minimal).</li>
+<li><strong>Confidence</strong>: how sure you are about the estimates: 100% (high), 80% (medium) or 50% (low).</li>
+<li><strong>Effort</strong>: total work in person-months.</li>
+</ul>
+<p>The score is <strong>Reach × Impact × Confidence ÷ Effort</strong>. Here is an illustrative example:</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Item</th><th>Reach</th><th>Impact</th><th>Confidence</th><th>Effort</th><th>RICE score</th></tr></thead>
+<tbody>
+<tr><td>Dark mode</td><td>5,000</td><td>0.5</td><td>100%</td><td>2</td><td>1,250</td></tr>
+<tr><td>Team invitations</td><td>2,000</td><td>2</td><td>80%</td><td>3</td><td>1,067</td></tr>
+<tr><td>Faster search</td><td>4,000</td><td>1</td><td>50%</td><td>2</td><td>1,000</td></tr>
+<tr><td>Single sign-on</td><td>300</td><td>3</td><td>80%</td><td>4</td><td>180</td></tr>
+</tbody></table></div>
+<p>The scores are close at the top, which is normal: RICE separates clearly good ideas from clearly weak ones, but small differences are within the error of the estimates. Notice also that single sign-on scores lowest, yet it might be required to close several large deals. RICE does not capture strategic value like that, so treat the score as an input to the discussion, not the final answer.</p>
+<p><strong>Best for:</strong> teams with usage data comparing many feature ideas. <strong>Watch out for:</strong> false precision and inflated reach or impact for pet projects. Confidence is there to keep everyone honest.</p>
+
+<h2 id="wsjf">4. WSJF: when delay is expensive</h2>
+<p>Weighted Shortest Job First comes from Don Reinertsen's work on product development flow and is widely used in the Scaled Agile Framework (SAFe). It asks: what does it cost us to wait, relative to how long the work takes?</p>
+<p><strong>WSJF = Cost of Delay ÷ Job size.</strong> In SAFe, cost of delay is the sum of three relative scores: user and business value, time criticality, and risk reduction or opportunity enablement. Each is scored relative to the other items, often on a modified Fibonacci scale such as 1, 2, 3, 5, 8, 13, 20.</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Item</th><th>Value</th><th>Time criticality</th><th>Risk / opportunity</th><th>Cost of delay</th><th>Size</th><th>WSJF</th></tr></thead>
+<tbody>
+<tr><td>Payment provider migration</td><td>8</td><td>13</td><td>3</td><td>24</td><td>8</td><td>3.0</td></tr>
+<tr><td>Onboarding checklist</td><td>13</td><td>2</td><td>5</td><td>20</td><td>3</td><td>6.7</td></tr>
+</tbody></table></div>
+<p>The onboarding checklist goes first: slightly less urgent, but much smaller, so it delivers value sooner. The migration still scores well because its time criticality is high, for example if the old provider is being retired.</p>
+<p><strong>Best for:</strong> larger organisations, deadlines driven by outside events, and choosing between big pieces of work. <strong>Watch out for:</strong> it needs a calibrated group to score relatively; done alone, it becomes guesswork with extra steps.</p>
+
+<h2 id="kano">5. The Kano model: what users actually value</h2>
+<p>Developed by Professor Noriaki Kano in the 1980s, this model sorts features by how they affect customer satisfaction:</p>
+<ul>
+<li><strong>Basic (must-be) features</strong>: expected. Their absence causes frustration, but adding them does not delight anyone. Example: password reset.</li>
+<li><strong>Performance features</strong>: the more and better, the happier users are. Example: faster search.</li>
+<li><strong>Delighters</strong>: unexpected features that create enthusiasm. Their absence is not noticed. Example: an automatic weekly summary of team progress.</li>
+</ul>
+<p>Over time, delighters tend to become expected basics, so a feature's category changes. Kano is usually run with a short customer survey asking how people would feel with and without each feature.</p>
+<p><strong>Best for:</strong> product discovery and making sure basics are covered before chasing delighters. <strong>Watch out for:</strong> it classifies features but does not rank them by cost, so combine it with value vs effort or RICE.</p>
+
+<h2 id="choose">Which framework should you use?</h2>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Situation</th><th>Start with</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Small team, messy backlog</td><td>Value vs effort</td><td>Fast, visual, no data needed</td></tr>
+<tr><td>Fixed release date</td><td>MoSCoW</td><td>Makes scope and trade-offs explicit</td></tr>
+<tr><td>Many feature ideas, some usage data</td><td>RICE</td><td>Comparable scores across very different ideas</td></tr>
+<tr><td>Deadlines, big initiatives, several teams</td><td>WSJF</td><td>Puts the cost of waiting at the centre</td></tr>
+<tr><td>Deciding what to build next for customers</td><td>Kano</td><td>Separates expected basics from real differentiators</td></tr>
+</tbody></table></div>
+<p>Pick one main method and use it consistently for a few months. Switching frameworks every quarter makes scores incomparable and invites people to choose whichever method favours their item.</p>
+
+<h2 id="routine">A weekly routine that keeps the backlog healthy</h2>
+<ol class="step-list">
+<li><div class="step-content"><strong>Start from goals</strong><span>Agree the current product goal or <a href="/blog/okrs-for-engineering-teams/">OKRs</a> first. Value only means something relative to what you are trying to achieve.</span></div></li>
+<li><div class="step-content"><strong>Triage new items weekly</strong><span>Close duplicates and vague requests, ask for missing information, and give each new item a rough value and effort.</span></div></li>
+<li><div class="step-content"><strong>Score the top 20 to 30 items</strong><span>Apply your framework only to work that could realistically happen in the next couple of months.</span></div></li>
+<li><div class="step-content"><strong>Refine before sprint planning</strong><span>Make sure the top items are small, clear and estimated, so <a href="/blog/sprint-planning-guide/">sprint planning</a> is about commitment, not discovery. Our guide to <a href="/blog/how-to-write-user-stories/">user stories</a> helps here.</span></div></li>
+<li><div class="step-content"><strong>Prune monthly</strong><span>Close anything untouched for six months or more. If it really matters, someone will raise it again.</span></div></li>
+</ol>
+<div class="info-box"><b>Make room for maintenance</b>Bugs and <a href="/blog/technical-debt-management/">technical debt</a> rarely win a feature-by-feature comparison until they cause an outage. Many teams reserve a fixed share of each sprint, such as 15 to 20%, for this work, and prioritize within it.</div>
+
+<h2 id="mistakes">Common prioritization mistakes</h2>
+<ul>
+<li><strong>Everything is high priority.</strong> If most items share the top label, you have not decided anything. Force a sequence.</li>
+<li><strong>The loudest voice wins.</strong> Senior opinions and urgent emails matter, but put them through the same framework as everything else.</li>
+<li><strong>Scoring theatre.</strong> Spending hours debating whether impact is 1 or 2 for items that will never be built. Score only the top of the backlog.</li>
+<li><strong>Ignoring effort.</strong> High-value items that take a year can block many smaller wins. Split big bets into deliverable pieces.</li>
+<li><strong>Never saying no.</strong> A backlog that only grows becomes a graveyard. Closing items is part of prioritization.</li>
+<li><strong>Treating the score as the decision.</strong> Frameworks support judgment; they do not replace it. Write down why you overrode a score when you do.</li>
+</ul>
+
+<h2 id="projiq">Prioritize your backlog in Projiq</h2>
+<p>Projiq gives every issue a priority from <strong>Highest</strong> to <strong>Lowest</strong>. In the Backlog you can filter by priority or issue type, select several issues to change their priority in one go, and move the selected issues into a sprint when you plan.</p>
+<p>Group related work under epics to see which goals are moving, and group the board into swimlanes by priority so urgent items are always visible. When the plan changes, the backlog and board update in real time for the whole team. Sprints and epics are available on the Professional plan and above.</p>
+<div class="art-cta"><h3>Turn a messy backlog into a clear plan</h3><p>Prioritize issues, plan sprints and track progress on a live board, at one flat price for your whole team.</p><a href="https://app.projiq.app/register-org">Start your free trial</a></div><section class="faq-block"><h2 id="faq">Frequently asked questions</h2><details class="faq-entry"><summary>What is the best way to prioritize a product backlog?</summary><div class="faq-ans">There is no single best framework. Value vs effort is the quickest start, RICE works well when you have usage data, MoSCoW suits fixed-date releases, and WSJF helps when delay is expensive. Most teams pick one main method, score the top of the backlog only, and use judgment for strategic items the formula misses.</div></details><details class="faq-entry"><summary>Who is responsible for prioritizing the backlog?</summary><div class="faq-ans">In Scrum, the Product Owner is accountable for ordering Product Backlog items. In practice they decide with input from engineering, design, sales and support, so the order reflects value, cost, risk and dependencies, not just one opinion.</div></details><details class="faq-entry"><summary>How often should a backlog be prioritized?</summary><div class="faq-ans">Review the top of the backlog at least once per sprint, usually in a short refinement session before sprint planning. Re-order the whole backlog only when strategy changes. Items far down the list do not need precise ranking.</div></details><details class="faq-entry"><summary>What is the difference between MoSCoW and RICE?</summary><div class="faq-ans">MoSCoW sorts items into four buckets for a specific release: Must have, Should have, Could have and Won't have this time. RICE gives each item a numeric score from reach, impact, confidence and effort, which produces a ranked list. MoSCoW is about scope for a deadline; RICE is about comparing many options.</div></details><details class="faq-entry"><summary>How do you prioritize bugs and technical debt against features?</summary><div class="faq-ans">Put them in the same backlog and score them the same way, using impact on users, risk and the cost of delay. Many teams also reserve a fixed share of each sprint for maintenance so important technical work is not always pushed down by new features.</div></details><details class="faq-entry"><summary>Should every item in the backlog be ranked?</summary><div class="faq-ans">No. Order the next few sprints of work carefully and leave the rest roughly grouped. Old items that have sat untouched for months can usually be closed; if they matter, they will come back.</div></details></section><h2 id="sources">Sources and further reading</h2><p>The examples, weekly routine and mistakes above are Projiq's editorial guidance; all scores in the examples are illustrative.</p><ul><li><a href="https://scrumguides.org/scrum-guide.html">Schwaber and Sutherland: The Scrum Guide (2020)</a></li><li><a href="https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/">Intercom: RICE, simple prioritization for product managers</a></li><li>Agile Business Consortium: DSDM handbook, MoSCoW prioritisation</li><li>Scaled Agile Framework: Weighted Shortest Job First (WSJF)</li><li>Donald G. Reinertsen: <em>The Principles of Product Development Flow</em> (Celeritas, 2009)</li><li>Noriaki Kano et al.: "Attractive Quality and Must-Be Quality" (1984)</li></ul></article><aside class="art-sidebar"><div class="sb-card"><h4>On this page</h4><ul class="toc-list"><li><a href="#ordered">Prioritized means ordered</a></li><li><a href="#value-effort">1. Value vs effort</a></li><li><a href="#moscow">2. MoSCoW</a></li><li><a href="#rice">3. RICE</a></li><li><a href="#wsjf">4. WSJF</a></li><li><a href="#kano">5. The Kano model</a></li><li><a href="#choose">Which framework to use</a></li><li><a href="#routine">A weekly routine</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#projiq">Prioritize in Projiq</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></div><div class="sb-card"><h4>Related articles</h4><ul class="toc-list"><li><a href="/blog/epic-vs-user-story/">Epics vs user stories vs tasks</a></li><li><a href="/blog/product-roadmap-guide/">Product roadmap guide</a></li><li><a href="/blog/sprint-planning-guide/">Sprint planning guide</a></li></ul></div></aside></div></main>
+<footer class="b-footer">
+  <div class="b-footer-inner">
+    <div class="b-footer-grid">
+      <div class="b-footer-brand">
+        <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+        <p>Project management built for engineering organizations. Sprints, boards, timelines, and real-time collaboration — one plan for your whole org.</p>
+        <div class="b-social" style="display:flex;gap:10px;margin-top:16px"><a href="https://www.linkedin.com/company/projiqapp/" target="_blank" rel="noopener" aria-label="Projiq on LinkedIn" title="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/@ProjiQApp" target="_blank" rel="noopener" aria-label="Projiq on YouTube" title="YouTube" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/projiq.app/" target="_blank" rel="noopener" aria-label="Projiq on Instagram" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></div>
+      </div>
+      <div class="b-footer-col">
+        <h5>Product</h5>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#security">Security</a>
+        <a href="https://app.projiq.app/login">Sign In</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Blog</h5>
+        <a href="/blog/">All Articles</a>
+        <a href="/blog/ai-agents-engineering/">AI Agents 2026</a>
+        <a href="/blog/best-ai-coding-tools/">AI Coding Tools</a>
+        <a href="/blog/reduce-context-switching/">Context Switching</a>
+        <a href="/blog/dora-metrics/">DORA Metrics</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Alternatives</h5>
+        <a href="/jira-alternative/">Jira Alternative</a>
+        <a href="/linear-alternative/">Linear Alternative</a>
+        <a href="/asana-alternative/">Asana Alternative</a>
+        <a href="https://app.projiq.app/register-org">Free Trial</a>
+      </div>
+    </div>
+    <div class="b-footer-bottom">
+      <span class="b-footer-copy">© 2026 Projiq. All rights reserved.</span>
+      <a href="https://www.linkedin.com/company/porjiq-app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.38);font-size:12px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#2DD4BF'" onmouseout="this.style.color='rgba(255,255,255,.38)'"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      <span class="b-footer-copy">Built for engineering organizations.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var prog=document.getElementById('prog');
+  window.addEventListener('scroll',function(){
+    var d=document.documentElement;
+    var pct=(d.scrollTop||document.body.scrollTop)/(d.scrollHeight-d.clientHeight||1)*100;
+    prog.style.width=Math.min(pct,100)+'%';
+  },{passive:true});
+  var links=document.querySelectorAll('.art-sidebar .sb-card:first-child .toc-list a');
+  var heads=Array.from(links).map(function(l){
+    var id=l.getAttribute('href').replace('#','');
+    return document.getElementById(id);
+  }).filter(Boolean);
+  window.addEventListener('scroll',function(){
+    var top=window.scrollY+100;
+    var cur=heads[0];
+    heads.forEach(function(h){if(h&&h.offsetTop<=top)cur=h;});
+    links.forEach(function(l){l.classList.toggle('active',cur&&l.getAttribute('href')==='#'+cur.id);});
+  },{passive:true});
+})();
+</script>
+<style>.back-top{position:fixed;bottom:32px;right:32px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#14B8A6,#3B82F6);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,box-shadow .2s;z-index:500;box-shadow:0 4px 18px rgba(20,184,166,.40)}.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}.back-top:hover{box-shadow:0 6px 28px rgba(20,184,166,.60)}.back-top svg{display:block}@media(max-width:600px){.back-top{bottom:20px;right:20px;width:42px;height:42px}}</style>
+<button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4 9l5-5 5 5"/></svg></button>
+<script>var _bt=document.getElementById('back-top');window.addEventListener('scroll',function(){_bt.classList.toggle('visible',window.scrollY>320)},{passive:true});</script>
+</body>
+</html>
