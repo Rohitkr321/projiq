@@ -38,6 +38,7 @@ const changed = [];
 for (const v of list) {
   const rel = path.join('blog', v.post, 'index.html');
   const file = path.join(ROOT, rel);
+  if (!fs.existsSync(file)) continue; // post still in _scheduled/, not live yet
   const before = fs.readFileSync(file, 'utf8');
   let html = before
     .replace(new RegExp(START + '[\\s\\S]*?' + END + '\\n', 'g'), '')

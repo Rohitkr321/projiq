@@ -1,11 +1,13 @@
 # Projiq Blog Content Calendar
 
-This file is read by the scheduled blog writer. Each entry has a status:
-- `pending` = not yet written
-- `done` = post exists at the listed path
+Posts are written ahead by Claude and published automatically:
+- `scheduled` = written and waiting in `/_scheduled/<slug>/` (not served on the site), or planned and not written yet
+- `done` = live at the listed path
 
-When writing a new post, mark it `done` and update the path.
-Always pick the next `pending` entry in order.
+The n8n workflow "Projiq: blog auto-publish" runs `scripts/publish-scheduled.js --commit` on the server every day at 09:00 IST.
+It publishes each post whose date has arrived, adds its cards and sitemap entry, marks it `done` here and pushes.
+It emails projiqapp@gmail.com when a post goes live, and when fewer than 3 posts are left in the queue.
+Keep the scheduled list filled about three months ahead (two posts a week, Tuesday and Friday).
 
 ---
 
@@ -37,37 +39,56 @@ Always pick the next `pending` entry in order.
 | 22 | done | continuous deployment | Continuous Deployment for Engineering Teams: A Practical Getting-Started Guide | /blog/continuous-deployment-guide/ |
 | 23 | done | burndown chart | How to Read a Burndown Chart (And What to Do When It Looks Wrong) | /blog/burndown-chart-guide/ |
 | 24 | done | epic vs user story | Epics vs User Stories vs Tasks: The Complete Hierarchy Explained | /blog/epic-vs-user-story/ |
-| 25 | pending | remote work tools | Best Remote Work Tools for Engineering Teams in 2026 | /blog/remote-work-tools/ |
 | 26 | done | how to prioritize backlog | How to Prioritize a Product Backlog: 5 Frameworks That Work | /blog/how-to-prioritize-backlog/ |
 | 27 | done | engineering kpis | Engineering KPIs in the AI Era: 12 Metrics That Still Matter When AI Writes the Code | /blog/engineering-kpis/ |
 | 28 | done | code review best practices | Code Review in the AI Era: How to Keep Fast Coding from Becoming Slow Delivery | /blog/code-review-best-practices/ |
-| 29 | pending | onboarding new engineers | How to Onboard New Engineers in 30 Days Without Slowing Down the Team | /blog/onboarding-new-engineers/ |
-| 30 | pending | async communication | Async-First Communication: How Engineering Teams Ship Without Constant Meetings | /blog/async-communication/ |
 
 ---
 
-## Instructions for the Scheduled Writer
+## Scheduled (publish date order)
 
-When this cron fires, do the following:
+| # | Status | Publish date | Category | Title | Path |
+|---|--------|--------------|----------|-------|------|
+| 31 | scheduled | 2026-12-15 | Engineering | How to Onboard New Engineers in 30 Days Without Slowing Down the Team | /blog/onboarding-new-engineers/ |
+| 32 | scheduled | 2026-12-18 | Remote Work | Async-First Communication: How Engineering Teams Ship Without Constant Meetings | /blog/async-communication/ |
+| 33 | scheduled | 2026-12-22 | Remote Work | Best Remote Work Tools for Engineering Teams in 2027 | /blog/remote-work-tools/ |
+| 34 | scheduled | 2026-12-25 | Engineering | Engineering Annual Planning: How to Set 2027 Goals Your Team Will Actually Hit | /blog/engineering-annual-planning/ |
+| 35 | scheduled | 2026-12-29 | Project Management | Quarterly Planning for Engineering Teams: A Step-by-Step Process | /blog/quarterly-planning/ |
+| 36 | scheduled | 2027-01-01 | Agile | WIP Limits: How to Set Them and Why They Make Teams Faster | /blog/wip-limits/ |
+| 37 | scheduled | 2027-01-05 | Engineering | Cycle Time vs Lead Time: What's the Difference and How to Reduce Both | /blog/cycle-time-vs-lead-time/ |
+| 38 | scheduled | 2027-01-08 | Scrum | How to Write a Good Sprint Goal (With 15 Examples) | /blog/sprint-goal-examples/ |
+| 39 | scheduled | 2027-01-12 | Project Management | RACI Matrix: How to Assign Clear Ownership on Software Projects | /blog/raci-matrix/ |
+| 40 | scheduled | 2027-01-15 | Product Management | How to Write a PRD Engineers Actually Read (Template and Example) | /blog/product-requirements-document/ |
+| 41 | scheduled | 2027-01-19 | Engineering | Feature Flags: A Practical Guide to Safer Releases | /blog/feature-flags-guide/ |
+| 42 | scheduled | 2027-01-22 | Scrum | Backlog Refinement: How to Run a Session That Actually Prepares the Next Sprint | /blog/backlog-refinement/ |
+| 43 | scheduled | 2027-01-26 | Project Management | How to Prevent Scope Creep in Software Projects | /blog/scope-creep/ |
+| 44 | scheduled | 2027-01-29 | Agile | How to Read a Cumulative Flow Diagram (With Examples) | /blog/cumulative-flow-diagram/ |
+| 45 | scheduled | 2027-02-02 | Engineering | Bug Triage: A Simple Process to Prioritize and Fix Bugs Faster | /blog/bug-triage/ |
+| 46 | scheduled | 2027-02-05 | Project Management | Trello vs Jira: Which Is Right for Your Team in 2027? | /blog/trello-vs-jira/ |
+| 47 | scheduled | 2027-02-09 | Engineering | Developer Experience (DevEx): How to Measure and Improve It | /blog/developer-experience/ |
+| 48 | scheduled | 2027-02-12 | Scrum | Sprint Capacity Planning: How to Calculate What Your Team Can Deliver | /blog/sprint-capacity-planning/ |
+| 49 | scheduled | 2027-02-16 | Project Management | How to Write a Project Status Report Stakeholders Actually Read | /blog/project-status-report/ |
+| 50 | scheduled | 2027-02-19 | Agile | Scrumban: How to Combine Scrum and Kanban (And When You Should) | /blog/scrumban/ |
+| 51 | scheduled | 2027-02-23 | Engineering | How to Write a Technical Design Document (Template and Example) | /blog/technical-design-document/ |
+| 52 | scheduled | 2027-02-26 | Product Management | Product Manager vs Project Manager: Roles, Skills and Who Does What | /blog/product-manager-vs-project-manager/ |
+| 53 | scheduled | 2027-03-02 | Engineering | On-Call Best Practices: How to Run a Rotation That Doesn't Burn Out Your Team | /blog/on-call-best-practices/ |
+| 54 | scheduled | 2027-03-05 | Scrum | How Long Should a Sprint Be? 1 vs 2 vs 4 Weeks Compared | /blog/sprint-length/ |
+| 55 | scheduled | 2027-03-09 | Project Management | How to Build a Project Risk Register for Software Teams | /blog/risk-register/ |
+| 56 | scheduled | 2027-03-12 | Productivity | Engineering Documentation: How to Keep Docs Useful Without Slowing Down | /blog/engineering-documentation/ |
+| 57 | scheduled | 2027-03-16 | Project Management | ClickUp vs Jira: An Honest Comparison for Engineering Teams | /blog/clickup-vs-jira/ |
+| 58 | scheduled | 2027-03-19 | Agile | Release Planning in Agile: How to Plan Releases Without Fixed-Scope Promises | /blog/release-planning/ |
+| 59 | scheduled | 2027-03-23 | Project Management | How to Run a Project Kickoff Meeting (Agenda and Checklist) | /blog/project-kickoff-meeting/ |
+| 60 | scheduled | 2027-03-26 | Product Management | Product Discovery: How Teams Decide What to Build Before They Build It | /blog/product-discovery/ |
+| 61 | scheduled | 2027-03-30 | Productivity | Time Management for Engineering Managers: A Weekly System That Works | /blog/engineering-manager-time-management/ |
 
-1. Read this file and find the first row with `status = pending`
-2. Write a full blog post at the path listed — use the same HTML/CSS structure as existing posts in `/blog/`
-3. The post must include:
-   - Article + BreadcrumbList + FAQPage JSON-LD schemas
-   - Canonical URL, OG tags, Twitter Card tags
-   - Reading progress bar (`.prog`)
-   - Hidden SVG defs block (brand-grad + projiq-p symbol) before the nav
-   - Sticky TOC sidebar
-   - Real content minimum 8 min read (aim for 1800+ words)
-   - FAQ accordion section (minimum 5 questions)
-   - Internal links to 2–3 other existing blog posts
-   - CTA box linking to https://app.projiq.app/register-org
-   - Footer with blog and alternatives links
-   - Mobile responsive (same breakpoints as existing posts)
-   - JS progress bar + TOC highlight script
-4. Update this file — change the post's status from `pending` to `done`
-5. Add a new card for the post in `/blog/index.html` — insert it into the `<div class="post-grid">` before the first `coming-soon` card, or as the featured post if more impactful
-6. Add the new URL to `/blog/sitemap.xml` with today's date, changefreq monthly, priority 0.7
-7. Do NOT commit any changes — editing files only
+---
 
-Always match the visual style, accent colors, and content quality of the existing blog posts.
+## How to write a scheduled post
+
+1. Write the page at `/_scheduled/<slug>/index.html`, using the same HTML/CSS shell as the live posts (head, styles, nav, footer and scripts copied from a recent post such as `/blog/how-to-prioritize-backlog/`).
+2. Date everything for the publish day: `article:published_time`, the Article JSON-LD `datePublished`/`dateModified`, and the visible `<time>`.
+3. Include Article, BreadcrumbList and FAQPage JSON-LD; canonical, OG and Twitter tags; a sticky table of contents; an FAQ (at least 5 questions); a "Sources and further reading" section; the CTA box linking to https://app.projiq.app/register-org.
+4. Aim for 1,800+ words of real, specific content. Only describe Projiq features that exist; do not invent integrations or numbers.
+5. Link only to posts that are already live (or scheduled before this one), never to a future post.
+6. Add `/_scheduled/<slug>/post.json`: `{ "slug", "date", "category", "title", "excerpt", "minutes", "icon" }` (icon is an HTML entity). The publisher builds the blog cards from it.
+7. Do not add cards, sitemap entries or a video block yourself: the publisher and the blog video sync do that.
