@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Run a Project Kickoff Meeting (Agenda and Checklist) | Projiq Blog</title>
+<meta name="description" content="A 60-minute project kickoff agenda for engineering teams, with a preparation checklist, a simple RACI, a 15-minute premortem for risks and a follow-up template you can copy.">
+<link rel="canonical" href="https://projiq.app/blog/project-kickoff-meeting/">
+<meta property="og:title" content="How to Run a Project Kickoff Meeting (Agenda and Checklist)">
+<meta property="og:description" content="A 60-minute project kickoff agenda for engineering teams, with a preparation checklist, a simple RACI, a 15-minute premortem for risks and a follow-up template you can copy.">
+<meta property="og:image" content="https://projiq.app/og.png">
+<meta property="og:url" content="https://projiq.app/blog/project-kickoff-meeting/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-03-23">
+<meta property="article:author" content="Projiq Team">
+<meta property="article:section" content="Project Management">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Run a Project Kickoff Meeting (Agenda and Checklist)">
+<meta name="twitter:image" content="https://projiq.app/og.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Run a Project Kickoff Meeting (Agenda and Checklist)","description":"A 60-minute project kickoff agenda for engineering teams, with a preparation checklist, a simple RACI, a 15-minute premortem for risks and a follow-up template you can copy.","author":{"@type":"Organization","name":"Projiq Team"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2027-03-23","dateModified":"2027-03-23","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/project-kickoff-meeting/"},"image":"https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projiq.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://projiq.app/blog/"},{"@type":"ListItem","position":3,"name":"How to Run a Project Kickoff Meeting","item":"https://projiq.app/blog/project-kickoff-meeting/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the purpose of a project kickoff meeting?","acceptedAnswer":{"@type":"Answer","text":"A kickoff meeting gets everyone who will work on or depend on a project to the same understanding of why it exists, what success looks like, what is in and out of scope, who owns what, and how the team will work. It turns a plan on paper into shared commitments."}},{"@type":"Question","name":"How long should a project kickoff meeting be?","acceptedAnswer":{"@type":"Answer","text":"For most engineering projects, 60 minutes is enough if the pre-read is sent a few days ahead. Large cross-team programmes may need 90 minutes or two shorter sessions, one for stakeholders and one for the delivery team. If it runs much longer, the project is probably not defined well enough yet."}},{"@type":"Question","name":"Who should attend a project kickoff meeting?","acceptedAnswer":{"@type":"Answer","text":"Invite the project lead, the engineers, designers and QA who will do the work, the product owner or sponsor who decides on scope, and one representative from each team the project depends on or affects. Keep the group small enough for real discussion; others can read the notes."}},{"@type":"Question","name":"What is the difference between an internal and a client kickoff?","acceptedAnswer":{"@type":"Answer","text":"An internal kickoff focuses on the team: roles, technical approach, ways of working and risks. A client or stakeholder kickoff focuses on goals, scope, timeline, decision rights and communication. Many teams run both, with the internal one first so the team speaks with one voice."}},{"@type":"Question","name":"What should be sent out after a kickoff meeting?","acceptedAnswer":{"@type":"Answer","text":"Send short notes within a day: the agreed goal and success measures, the scope list including what is out, the owner of each area, the first milestones, the top risks with owners, decisions made, open questions and the next check-in date. Link the notes from the project so they are easy to find later."}},{"@type":"Question","name":"Do agile teams still need a kickoff meeting?","acceptedAnswer":{"@type":"Answer","text":"Yes. Scrum events such as sprint planning cover the next sprint, not the whole project. A kickoff sets the goal, boundaries and working agreements that make the first sprint planning faster and keep later sprints pointed in the same direction."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#030812;color:#F1F5F9;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.prog{position:fixed;top:60px;left:0;height:3px;background:linear-gradient(90deg,#14B8A6,#06B6D4,#3B82F6);width:0;z-index:300;transition:width .08s linear}
+
+.b-nav{position:sticky;top:0;z-index:200;background:rgba(3,8,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.b-nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center}
+.b-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#F1F5F9;flex-shrink:0}
+.b-logo-mark{flex-shrink:0;display:block}.b-dot-app{color:#06B6D4}
+.b-nav-links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.b-nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.55);transition:color .2s}
+.b-nav-links a:hover,.b-nav-links a.active{color:#F1F5F9}
+.b-nav-cta{background:linear-gradient(90deg,#3B82F6,#8B5CF6);color:#fff;padding:8px 20px;border-radius:9px;font-size:13px;font-weight:700;flex-shrink:0;transition:opacity .2s}
+.b-nav-cta:hover{opacity:.86}
+
+.b-crumb{max-width:1200px;margin:0 auto;padding:28px 24px 0;display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.35);flex-wrap:wrap}
+.b-crumb a{color:rgba(255,255,255,.38);transition:color .2s}
+.b-crumb a:hover{color:#14B8A6}
+.b-crumb-sep{color:rgba(255,255,255,.18)}
+
+.art-wrap{max-width:1200px;margin:0 auto;padding:32px 24px 0}
+.art-header{margin-bottom:44px}
+.art-cat{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(20,184,166,.11);border:1px solid rgba(20,184,166,.28);color:#2DD4BF;margin-bottom:18px}
+.art-header h1{font-size:clamp(30px,4.5vw,50px);font-weight:900;line-height:1.15;letter-spacing:-1px;margin-bottom:22px}
+.art-meta{display:flex;align-items:center;gap:22px;color:rgba(255,255,255,.35);font-size:13px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+
+.art-layout{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:start}
+
+.art-body{min-width:0;overflow-wrap:break-word;word-break:break-word;font-size:17px;line-height:1.80;color:rgba(255,255,255,.78);padding-bottom:60px}
+.art-body p{margin-bottom:22px}
+.art-body h2{font-size:26px;font-weight:800;color:#F1F5F9;margin:48px 0 16px;letter-spacing:-.3px;line-height:1.3}
+.art-body h3{font-size:19px;font-weight:700;color:#F1F5F9;margin:28px 0 12px;letter-spacing:-.1px}
+.art-body ul,.art-body ol{margin:0 0 22px 22px}
+.art-body li{margin-bottom:9px;color:rgba(255,255,255,.72)}
+.art-body ul li::marker{color:#14B8A6}
+.art-body ol li::marker{color:#2DD4BF;font-weight:700}
+.art-body strong{color:#F1F5F9;font-weight:700}
+.art-body a{color:#2DD4BF;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(45,212,191,.4);transition:text-decoration-color .2s}
+.art-body a:hover{text-decoration-color:#2DD4BF}
+blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,184,166,.06);border-radius:0 10px 10px 0;margin:28px 0;font-style:italic;color:rgba(255,255,255,.72);font-size:16px}
+.tip-box{background:rgba(20,184,166,.07);border:1px solid rgba(20,184,166,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.tip-box b{color:#2DD4BF;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.warn-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.warn-box b{color:#FBBF24;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.hot-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.22);border-radius:12px;padding:20px 22px;margin:28px 0}
+.hot-box b{color:#F87171;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.info-box{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.info-box b{color:#60A5FA;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+
+/* Agent type cards */
+.agent-card{background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:30px;margin:36px 0;position:relative;overflow:hidden}
+.agent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.agent-card.coding::before{background:linear-gradient(90deg,#14B8A6,#06B6D4)}
+.agent-card.testing::before{background:linear-gradient(90deg,#8B5CF6,#A78BFA)}
+.agent-card.devops::before{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.agent-card.review::before{background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+.agent-card.docs::before{background:linear-gradient(90deg,#10B981,#34D399)}
+
+.agent-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.agent-emoji{font-size:28px;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-info h3{font-size:20px;font-weight:800;color:#F1F5F9;margin:0 0 4px;letter-spacing:-.2px}
+.agent-info .agent-tagline{font-size:13px;color:rgba(255,255,255,.42)}
+.agent-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.3px;margin-left:auto;white-space:nowrap}
+.badge-mature{background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28);color:#2DD4BF}
+.badge-emerging{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#FBBF24}
+.badge-early{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.45)}
+
+.agent-body p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.72;margin-bottom:16px}
+.examples-list{background:rgba(255,255,255,.03);border-radius:10px;padding:16px 18px;margin:14px 0}
+.examples-list h5{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.30);margin-bottom:10px}
+.examples-list ul{margin:0 0 0 16px}
+.examples-list li{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:6px}
+.examples-list li::marker{color:#14B8A6}
+.tools-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tool-chip{background:rgba(20,184,166,.10);border:1px solid rgba(20,184,166,.22);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;color:#2DD4BF}
+
+/* Comparison table */
+.cmp-table-wrap{overflow-x:auto;margin:28px 0;border-radius:12px;border:1px solid rgba(255,255,255,.07)}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.cmp-table th{background:rgba(20,184,166,.10);color:#2DD4BF;padding:12px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.cmp-table th:first-child{color:rgba(255,255,255,.45);min-width:160px}
+.cmp-table td{padding:11px 14px;border-top:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.65);vertical-align:middle;line-height:1.45;font-size:13px}
+.cmp-table td:first-child{color:rgba(255,255,255,.42);font-weight:600;font-size:12px;white-space:nowrap}
+.cmp-table tr:hover td{background:rgba(255,255,255,.02)}
+.check{color:#34D399}
+.cross{color:#F87171}
+.partial{color:#FBBF24}
+
+/* Verdict grid */
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.verdict-card{background:rgba(10,22,40,.7);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px}
+.verdict-card .v-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+.verdict-card .v-title{font-size:15px;font-weight:700;color:#F1F5F9;margin-bottom:6px}
+.verdict-card .v-desc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.6}
+
+/* Steps */
+.step-list{counter-reset:steps;list-style:none;margin:0 0 22px;padding:0}
+.step-list li{counter-increment:steps;display:flex;gap:16px;margin-bottom:20px;align-items:flex-start}
+.step-list li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;border-radius:50%;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.30);color:#2DD4BF;font-size:13px;font-weight:800;margin-top:1px}
+.step-content strong{display:block;color:#F1F5F9;font-size:16px;font-weight:700;margin-bottom:5px}
+.step-content span{font-size:14px;color:rgba(255,255,255,.55);line-height:1.65}
+
+.art-cta{background:linear-gradient(135deg,rgba(20,184,166,.13),rgba(59,130,246,.08));border:1px solid rgba(20,184,166,.22);border-radius:16px;padding:36px;text-align:center;margin:44px 0}
+.art-cta h3{font-size:22px;font-weight:800;margin-bottom:10px}
+.art-cta p{color:rgba(255,255,255,.52);font-size:15px;margin-bottom:22px;line-height:1.6}
+.art-cta a{display:inline-block;background:linear-gradient(90deg,#14B8A6,#3B82F6);color:#fff;padding:12px 28px;border-radius:9px;font-size:14px;font-weight:700;transition:opacity .2s}
+.art-cta a:hover{opacity:.86;text-decoration:none}
+
+.art-sidebar{position:sticky;top:80px}
+.sb-card{background:rgba(10,22,40,.8);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px;margin-bottom:18px}
+.sb-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:16px}
+.toc-list{list-style:none;padding:0}
+.toc-list li{margin-bottom:9px}
+.toc-list a{font-size:13px;color:rgba(255,255,255,.45);display:block;padding-left:10px;border-left:1px solid rgba(255,255,255,.08);line-height:1.5;transition:color .18s,border-color .18s}
+.toc-list a:hover,.toc-list a.active{color:#2DD4BF;border-left-color:#14B8A6;text-decoration:none}
+.rel-post{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start}
+.rel-icon{width:38px;height:38px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rel-post a{font-size:13px;font-weight:600;color:rgba(255,255,255,.65);line-height:1.4;transition:color .2s;display:block;margin-bottom:3px}
+.rel-post a:hover{color:#2DD4BF;text-decoration:none}
+.rel-cat{font-size:11px;color:rgba(255,255,255,.28)}
+
+.b-footer{background:#020810;border-top:1px solid rgba(255,255,255,.07);padding:56px 24px 32px}
+.b-footer-inner{max-width:1200px;margin:0 auto}
+.b-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.b-footer-brand p{color:rgba(255,255,255,.38);font-size:13px;line-height:1.7;margin-top:14px;max-width:230px}
+.b-footer-col h5{color:#F1F5F9;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.b-footer-col a{display:block;color:rgba(255,255,255,.38);font-size:13px;margin-bottom:9px;transition:color .2s}
+.b-footer-col a:hover{color:#2DD4BF}
+.b-footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
+
+@media(max-width:900px){.art-layout{grid-template-columns:1fr}.art-sidebar{display:none}.verdict-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.b-nav-links{display:none}.b-nav-cta{margin-left:auto}.art-header h1{font-size:28px}.art-body{font-size:16px}.b-footer-grid{grid-template-columns:1fr;gap:24px}.agent-card{padding:20px}}
+
+.faq-block{margin:44px 0}
+.faq-block h2{font-size:26px;font-weight:800;color:#F1F5F9;margin-bottom:22px;letter-spacing:-.3px}
+.faq-entry{border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:10px;overflow:hidden;background:rgba(10,22,40,.6)}
+.faq-entry summary{padding:17px 22px;font-size:15px;font-weight:700;color:#F1F5F9;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.4}
+.faq-entry summary::-webkit-details-marker{display:none}
+.faq-entry summary::after{content:'+';color:#2DD4BF;font-size:18px;font-weight:400;flex-shrink:0;transition:transform .2s}
+.faq-entry[open] summary::after{transform:rotate(45deg)}
+.faq-entry[open]{border-color:rgba(20,184,166,.22)}
+.faq-ans{padding:0 22px 18px;font-size:14px;color:rgba(255,255,255,.62);line-height:1.75}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<nav class="b-nav">
+  <div class="b-nav-inner">
+    <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+    <div class="b-nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/blog/" class="active">Blog</a>
+    </div>
+    <a href="https://app.projiq.app/register-org" class="b-nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<div class="b-crumb">
+  <a href="/">Home</a><span class="b-crumb-sep">›</span>
+  <a href="/blog/">Blog</a><span class="b-crumb-sep">›</span>
+  <span>How to Run a Project Kickoff Meeting</span>
+</div>
+
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Project Management</span><h1>How to Run a Project Kickoff Meeting (Agenda and Checklist)</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2027-03-23">March 23, 2027</time></span><span>11 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<p>Most projects that go wrong do not fail in month three. They fail in week one, when five people leave the first meeting with five different ideas of what "done" means, who decides on scope, and what happens if the date slips. Nobody notices until the demo.</p>
+<p>A good kickoff meeting is the cheapest fix for this. One focused hour, prepared properly, gives the team a shared goal, clear boundaries, named owners and an honest list of risks. This guide gives you a ready-to-use agenda, a preparation checklist, a premortem exercise for risks, and a follow-up template, written for engineering projects with several people or teams involved.</p>
+
+<h2 id="why">What a kickoff meeting is for</h2>
+<p>A kickoff is not a status meeting, a planning poker session or a launch party. It has one job: to make sure that everyone who will build, approve or depend on the project leaves with the same answers to six questions.</p>
+<ol>
+<li><strong>Why</strong> are we doing this, and why now?</li>
+<li><strong>What</strong> does success look like, and how will we measure it?</li>
+<li><strong>What is in scope</strong>, and just as important, what is not?</li>
+<li><strong>Who</strong> owns each part, and who makes the final call on trade-offs?</li>
+<li><strong>When</strong> are the milestones, and what could stop us hitting them?</li>
+<li><strong>How</strong> will we work together: where updates live, how often we meet, how decisions are recorded?</li>
+</ol>
+<p>If your project can't answer one of these before the meeting, that is useful information. Either answer it in the room, or name it as an open question with an owner and a date.</p>
+<div class="tip-box"><b>When to hold one</b>Run a kickoff for anything that involves more than one team, lasts longer than a few sprints, or has an external deadline. For a two-week task inside one team, a short conversation and a well-written ticket are enough.</div>
+
+<h2 id="prepare">Before the meeting: a preparation checklist</h2>
+<p>The quality of a kickoff is decided before it starts. A meeting where people see the plan for the first time turns into a reading session. Send a one- or two-page brief two or three working days ahead and ask people to come with questions.</p>
+<p>Use this checklist to prepare:</p>
+<ul>
+<li><strong>Write the project brief.</strong> Problem, goal, success measures, scope in and out, milestones, team and known risks. One page is better than ten.</li>
+<li><strong>Confirm the sponsor.</strong> Know who owns the business outcome and can make scope or date trade-offs. If that person cannot attend, the meeting is premature.</li>
+<li><strong>Check dependencies.</strong> Talk to each team you depend on before the kickoff, not during it. Nobody likes discovering in front of a group that they are on the critical path.</li>
+<li><strong>Pick the right people.</strong> Invite the people doing the work and the people deciding on it. Aim for eight or fewer active participants; share notes with everyone else.</li>
+<li><strong>Draft the roles table.</strong> Fill in who you think owns what, so the meeting confirms or corrects it rather than starting from a blank page.</li>
+<li><strong>Prepare a draft milestone plan.</strong> Rough is fine. Mark which dates are fixed by the outside world and which are estimates.</li>
+<li><strong>Set up the project space.</strong> Create the project, the first epics and a place for decisions, so you can link everything in the follow-up.</li>
+<li><strong>Book the room or call and assign a note-taker</strong> who is not the facilitator.</li>
+</ul>
+
+<h2 id="agenda">A 60-minute kickoff agenda</h2>
+<p>This agenda works for most engineering projects. Adjust the timings, but keep the order: purpose before scope, scope before plan, plan before risks.</p>
+<figure style="margin:32px 0;background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px 18px 12px">
+<svg viewBox="0 0 640 310" width="100%" role="img" aria-label="A 60-minute project kickoff agenda shown as bars sized by time. Why we are here, 5 minutes. Goal and success measures, 10 minutes. Scope, in and out, 10 minutes. Roles and decision owners, 10 minutes. Plan, milestones and risks, 15 minutes. Ways of working, 5 minutes. Questions and next steps, 5 minutes.">
+<text x="20" y="39" fill="rgba(255,255,255,.75)" font-size="14" font-weight="700">Why we are here</text><rect x="250" y="18" width="110" height="30" rx="8" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)"/><text x="350" y="38" fill="rgba(255,255,255,.75)" font-size="12" font-weight="800" text-anchor="end">5 min</text>
+<text x="20" y="77" fill="rgba(255,255,255,.75)" font-size="14" font-weight="700">Goal and success measures</text><rect x="250" y="56" width="220" height="30" rx="8" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.45)"/><text x="460" y="76" fill="#34D399" font-size="12" font-weight="800" text-anchor="end">10 min</text>
+<text x="20" y="115" fill="rgba(255,255,255,.75)" font-size="14" font-weight="700">Scope: in and out</text><rect x="250" y="94" width="220" height="30" rx="8" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.45)"/><text x="460" y="114" fill="#34D399" font-size="12" font-weight="800" text-anchor="end">10 min</text>
+<text x="20" y="153" fill="rgba(255,255,255,.75)" font-size="14" font-weight="700">Roles and decision owners</text><rect x="250" y="132" width="220" height="30" rx="8" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.45)"/><text x="460" y="152" fill="#60A5FA" font-size="12" font-weight="800" text-anchor="end">10 min</text>
+<text x="20" y="191" fill="rgba(255,255,255,.75)" font-size="14" font-weight="700">Plan, milestones and risks</text><rect x="250" y="170" width="330" height="30" rx="8" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.45)"/><text x="570" y="190" fill="#60A5FA" font-size="12" font-weight="800" text-anchor="end">15 min</text>
+<text x="20" y="229" fill="rgba(255,255,255,.75)" font-size="14" font-weight="700">Ways of working</text><rect x="250" y="208" width="110" height="30" rx="8" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)"/><text x="350" y="228" fill="rgba(255,255,255,.75)" font-size="12" font-weight="800" text-anchor="end">5 min</text>
+<text x="20" y="267" fill="rgba(255,255,255,.75)" font-size="14" font-weight="700">Questions and next steps</text><rect x="250" y="246" width="110" height="30" rx="8" fill="rgba(239,68,68,.10)" stroke="rgba(239,68,68,.40)"/><text x="350" y="266" fill="#F87171" font-size="12" font-weight="800" text-anchor="end">5 min</text>
+<text x="415" y="298" fill="rgba(255,255,255,.5)" font-size="12" text-anchor="middle">Total: 60 minutes, with a pre-read sent 2 to 3 days before</text>
+</svg>
+<figcaption style="font-size:13px;color:rgba(255,255,255,.45);margin-top:8px;text-align:center">A 60-minute kickoff agenda. Most of the time goes to the goal, scope and risks, not to slides.</figcaption>
+</figure>
+
+<h3>1. Why we are here (5 minutes)</h3>
+<p>The sponsor explains the problem in plain words and why it matters now. A customer quote, a support trend or a lost deal works better than a strategy slide. End with one sentence the whole team could repeat: "We are building X so that Y can do Z."</p>
+
+<h3>2. Goal and success measures (10 minutes)</h3>
+<p>State the outcome and how you will know you reached it. Good measures are observable and have a date: "checkout errors below 0.5% of sessions by the end of Q3" is better than "improve checkout". If the project supports a wider objective, link it; our guide to <a href="/blog/okrs-for-engineering-teams/">OKRs for engineering teams</a> shows how to connect project goals to team goals without turning every task into a key result.</p>
+
+<h3>3. Scope: in and out (10 minutes)</h3>
+<p>Walk through what is included, then spend more time on what is not. An explicit "out of scope" list prevents more arguments than any other part of the meeting. Agree what "done" means for the whole project, not just for each ticket. If the team already has a <a href="/blog/definition-of-done/">definition of done</a>, confirm whether the project adds anything, such as documentation, a migration plan or a security review.</p>
+
+<h3>4. Roles and decision owners (10 minutes)</h3>
+<p>Go through the draft roles table and correct it live. The most important row is "who decides when scope, time and quality conflict". See the RACI section below for a simple format.</p>
+
+<h3>5. Plan, milestones and risks (15 minutes)</h3>
+<p>Show the milestone plan and mark the fixed dates. Then run a short premortem (described below) to surface risks. This is usually the most valuable part of the meeting and the part most often cut for time. Protect it.</p>
+
+<h3>6. Ways of working (5 minutes)</h3>
+<p>Agree the basics: where the work is tracked, where updates and decisions are written, which recurring meetings exist and how long they are. If you work in sprints, set the date of the first sprint planning. Keep recurring meetings to the minimum; our guide to <a href="/blog/reduce-meeting-time/">reducing meeting time</a> has patterns for replacing status meetings with written updates.</p>
+
+<h3>7. Questions and next steps (5 minutes)</h3>
+<p>Read back the decisions, the open questions with owners, and the first actions. Confirm when the notes will go out and when the first check-in is.</p>
+
+<h2 id="roles">Roles and decisions: a simple RACI</h2>
+<p>A RACI table lists the main areas of work and, for each, who is <strong>Responsible</strong> for doing it, who is <strong>Accountable</strong> for the result (exactly one person), who is <strong>Consulted</strong> before decisions, and who is <strong>Informed</strong> after. Keep it to the six to ten decisions or areas that actually cause confusion. Here is an illustrative example for a payments migration:</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Area or decision</th><th>Responsible</th><th>Accountable</th><th>Consulted</th><th>Informed</th></tr></thead>
+<tbody>
+<tr><td>Scope changes</td><td>Project lead</td><td>Product sponsor</td><td>Engineering lead, Finance</td><td>Whole team</td></tr>
+<tr><td>Technical design</td><td>Backend engineers</td><td>Engineering lead</td><td>Security, Platform team</td><td>Product sponsor</td></tr>
+<tr><td>Data migration</td><td>Backend engineer</td><td>Engineering lead</td><td>Finance, Support</td><td>Whole team</td></tr>
+<tr><td>Release go/no-go</td><td>Project lead</td><td>Engineering lead</td><td>QA, Support</td><td>Stakeholders</td></tr>
+<tr><td>Customer communication</td><td>Support lead</td><td>Product sponsor</td><td>Project lead</td><td>Sales</td></tr>
+</tbody></table></div>
+<p>Two rules keep RACI useful. First, every row has exactly one Accountable person; "the team" is not an answer. Second, keep the Consulted column short. Every name there adds a conversation before each decision.</p>
+
+<h2 id="risks">Run a 15-minute premortem</h2>
+<p>The premortem, described by psychologist Gary Klein in the <em>Harvard Business Review</em>, flips the usual risk discussion. Instead of asking "what might go wrong?", which invites polite optimism, you ask people to imagine the project has already failed and explain why. It makes raising concerns normal rather than negative.</p>
+<ol class="step-list">
+<li><div class="step-content"><strong>Set the scene (1 minute)</strong><span>"It is six months from now. The project has failed badly. Take a few minutes and write down every reason you can think of."</span></div></li>
+<li><div class="step-content"><strong>Write silently (4 minutes)</strong><span>Everyone writes on their own, on sticky notes or a shared board. Silence stops the first speaker from anchoring the group.</span></div></li>
+<li><div class="step-content"><strong>Share one at a time (5 minutes)</strong><span>Go round the room, one reason per person per turn, until the lists are exhausted. Group duplicates.</span></div></li>
+<li><div class="step-content"><strong>Pick the top three to five (3 minutes)</strong><span>Vote on the risks that are both likely and damaging.</span></div></li>
+<li><div class="step-content"><strong>Assign owners (2 minutes)</strong><span>Each top risk gets an owner and a first mitigation step, even if that step is "find out more by Friday".</span></div></li>
+</ol>
+<p>Typical premortem findings on engineering projects: a dependency team had other priorities, the data was messier than expected, nobody owned the rollout plan, scope grew without the date moving, or the person who understood the old system left. All of these can be reduced if they are named in week one.</p>
+<div class="warn-box"><b>Don't skip the owners</b>A risk list without owners is a list of things you will later say you knew about. Track risks next to the work, and review them at each check-in.</div>
+
+<h2 id="after">After the kickoff: follow-up template</h2>
+<p>Send notes within 24 hours, while memory is fresh. Keep them short enough to read in two minutes, and link them from the project so new joiners can find them. A template:</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Section</th><th>What to write</th></tr></thead>
+<tbody>
+<tr><td>Goal</td><td>The one-sentence purpose and the success measures with dates</td></tr>
+<tr><td>Scope</td><td>In scope, out of scope, and the project-level definition of done</td></tr>
+<tr><td>Owners</td><td>The RACI table or a link to it</td></tr>
+<tr><td>Milestones</td><td>Dates, marked fixed or estimated</td></tr>
+<tr><td>Risks</td><td>Top risks, owners and first mitigation steps</td></tr>
+<tr><td>Decisions</td><td>What was decided in the meeting, and by whom</td></tr>
+<tr><td>Open questions</td><td>Each with an owner and a due date</td></tr>
+<tr><td>Next steps</td><td>First actions, first sprint planning date, next check-in</td></tr>
+</tbody></table></div>
+<p>Then turn the notes into tracked work straight away: create epics for the main deliverables, issues for the first actions and open questions, and put the milestone dates on the roadmap. A kickoff whose output lives only in a meeting doc tends to be forgotten by the second sprint. If you run Scrum, the first <a href="/blog/sprint-planning-guide/">sprint planning</a> should now be much shorter, because the goal and boundaries are already agreed.</p>
+
+<h2 id="mistakes">Common kickoff mistakes</h2>
+<ul>
+<li><strong>Presenting instead of deciding.</strong> If the meeting is 50 minutes of slides and 10 minutes of questions, send the slides as a pre-read and use the time to resolve disagreements.</li>
+<li><strong>Too many people.</strong> Twenty attendees means nobody raises the awkward question. Invite fewer people and share the notes widely.</li>
+<li><strong>No sponsor in the room.</strong> Without the person who can trade scope against time, every hard question ends with "we'll check".</li>
+<li><strong>Skipping "out of scope".</strong> Unstated assumptions about what is included are the most common source of later conflict.</li>
+<li><strong>Treating the date as the plan.</strong> A deadline is a constraint. The plan is the milestones, the owners and the risks that sit behind it.</li>
+<li><strong>No follow-up.</strong> If the notes do not go out and the work is not created, the meeting mostly did not happen.</li>
+</ul>
+
+<h2 id="checklist">The one-page kickoff checklist</h2>
+<p>Copy this into your project template:</p>
+<ul>
+<li>Brief sent two to three days before, with problem, goal, scope and draft milestones</li>
+<li>Sponsor confirmed and attending</li>
+<li>Dependency teams contacted in advance</li>
+<li>Success measures are observable and dated</li>
+<li>Out-of-scope list agreed</li>
+<li>Project-level definition of done agreed</li>
+<li>One accountable person per decision area</li>
+<li>Fixed and estimated dates marked</li>
+<li>Premortem run; top risks have owners</li>
+<li>Ways of working agreed: tracking, updates, meetings</li>
+<li>Notes sent within 24 hours and linked from the project</li>
+<li>Epics, first issues and milestone dates created</li>
+</ul>
+
+<h2 id="projiq">Turn kickoff notes into work in Projiq</h2>
+<p>In Projiq, create one project for the outcome and an epic for each main deliverable, with start and end dates so they appear on the project roadmap alongside your sprints. Add the first actions and open questions as issues with owners and priorities, and use the Risk issue type for the top premortem risks so they stay visible next to the work.</p>
+<p>Keep the kickoff brief and notes in Project Docs, next to the issues they describe. Because boards update in real time, the whole team sees progress without a status meeting, and threaded comments and @mentions on each issue give questions and decisions a home. Epics and the roadmap are available on the Professional plan and above.</p>
+<div class="art-cta"><h3>Start your next project with a plan everyone can see</h3><p>Set up epics, owners and milestones in one place, with a live board and roadmap for the whole team.</p><a href="https://app.projiq.app/register-org">Start your free trial</a></div><section class="faq-block"><h2 id="faq">Frequently asked questions</h2><details class="faq-entry"><summary>What is the purpose of a project kickoff meeting?</summary><div class="faq-ans">A kickoff meeting gets everyone who will work on or depend on a project to the same understanding of why it exists, what success looks like, what is in and out of scope, who owns what, and how the team will work. It turns a plan on paper into shared commitments.</div></details><details class="faq-entry"><summary>How long should a project kickoff meeting be?</summary><div class="faq-ans">For most engineering projects, 60 minutes is enough if the pre-read is sent a few days ahead. Large cross-team programmes may need 90 minutes or two shorter sessions, one for stakeholders and one for the delivery team. If it runs much longer, the project is probably not defined well enough yet.</div></details><details class="faq-entry"><summary>Who should attend a project kickoff meeting?</summary><div class="faq-ans">Invite the project lead, the engineers, designers and QA who will do the work, the product owner or sponsor who decides on scope, and one representative from each team the project depends on or affects. Keep the group small enough for real discussion; others can read the notes.</div></details><details class="faq-entry"><summary>What is the difference between an internal and a client kickoff?</summary><div class="faq-ans">An internal kickoff focuses on the team: roles, technical approach, ways of working and risks. A client or stakeholder kickoff focuses on goals, scope, timeline, decision rights and communication. Many teams run both, with the internal one first so the team speaks with one voice.</div></details><details class="faq-entry"><summary>What should be sent out after a kickoff meeting?</summary><div class="faq-ans">Send short notes within a day: the agreed goal and success measures, the scope list including what is out, the owner of each area, the first milestones, the top risks with owners, decisions made, open questions and the next check-in date. Link the notes from the project so they are easy to find later.</div></details><details class="faq-entry"><summary>Do agile teams still need a kickoff meeting?</summary><div class="faq-ans">Yes. Scrum events such as sprint planning cover the next sprint, not the whole project. A kickoff sets the goal, boundaries and working agreements that make the first sprint planning faster and keep later sprints pointed in the same direction.</div></details></section><h2 id="sources">Sources and further reading</h2><p>The agenda, checklists and templates above are Projiq's editorial guidance; the RACI table and the success measure are illustrative examples.</p><ul><li><a href="https://hbr.org/2007/09/performing-a-project-premortem">Gary Klein: "Performing a Project Premortem", <em>Harvard Business Review</em> (September 2007)</a></li><li>Project Management Institute: <em>A Guide to the Project Management Body of Knowledge (PMBOK Guide)</em>, 7th edition (2021)</li><li>Atlassian Team Playbook: Project kickoff play</li><li><a href="https://scrumguides.org/scrum-guide.html">Schwaber and Sutherland: The Scrum Guide (2020)</a></li><li>Daniel Kahneman: <em>Thinking, Fast and Slow</em> (Farrar, Straus and Giroux, 2011), on the planning fallacy and the premortem</li></ul></article><aside class="art-sidebar"><div class="sb-card"><h4>On this page</h4><ul class="toc-list"><li><a href="#why">What a kickoff is for</a></li><li><a href="#prepare">Preparation checklist</a></li><li><a href="#agenda">A 60-minute agenda</a></li><li><a href="#roles">Roles and a simple RACI</a></li><li><a href="#risks">Run a premortem</a></li><li><a href="#after">Follow-up template</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#checklist">One-page checklist</a></li><li><a href="#projiq">Kickoffs in Projiq</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></div><div class="sb-card"><h4>Related articles</h4><ul class="toc-list"><li><a href="/blog/sprint-planning-guide/">Sprint planning guide</a></li><li><a href="/blog/definition-of-done/">Definition of done</a></li><li><a href="/blog/product-roadmap-guide/">Product roadmap guide</a></li></ul></div></aside></div></main>
+<footer class="b-footer">
+  <div class="b-footer-inner">
+    <div class="b-footer-grid">
+      <div class="b-footer-brand">
+        <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+        <p>Project management built for engineering organizations. Sprints, boards, timelines, and real-time collaboration — one plan for your whole org.</p>
+        <div class="b-social" style="display:flex;gap:10px;margin-top:16px"><a href="https://www.linkedin.com/company/projiqapp/" target="_blank" rel="noopener" aria-label="Projiq on LinkedIn" title="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/@ProjiQApp" target="_blank" rel="noopener" aria-label="Projiq on YouTube" title="YouTube" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/projiq.app/" target="_blank" rel="noopener" aria-label="Projiq on Instagram" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></div>
+      </div>
+      <div class="b-footer-col">
+        <h5>Product</h5>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#security">Security</a>
+        <a href="https://app.projiq.app/login">Sign In</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Blog</h5>
+        <a href="/blog/">All Articles</a>
+        <a href="/blog/ai-agents-engineering/">AI Agents 2026</a>
+        <a href="/blog/best-ai-coding-tools/">AI Coding Tools</a>
+        <a href="/blog/reduce-context-switching/">Context Switching</a>
+        <a href="/blog/dora-metrics/">DORA Metrics</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Alternatives</h5>
+        <a href="/jira-alternative/">Jira Alternative</a>
+        <a href="/linear-alternative/">Linear Alternative</a>
+        <a href="/asana-alternative/">Asana Alternative</a>
+        <a href="https://app.projiq.app/register-org">Free Trial</a>
+      </div>
+    </div>
+    <div class="b-footer-bottom">
+      <span class="b-footer-copy">© 2026 Projiq. All rights reserved.</span>
+      <a href="https://www.linkedin.com/company/porjiq-app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.38);font-size:12px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#2DD4BF'" onmouseout="this.style.color='rgba(255,255,255,.38)'"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      <span class="b-footer-copy">Built for engineering organizations.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var prog=document.getElementById('prog');
+  window.addEventListener('scroll',function(){
+    var d=document.documentElement;
+    var pct=(d.scrollTop||document.body.scrollTop)/(d.scrollHeight-d.clientHeight||1)*100;
+    prog.style.width=Math.min(pct,100)+'%';
+  },{passive:true});
+  var links=document.querySelectorAll('.art-sidebar .sb-card:first-child .toc-list a');
+  var heads=Array.from(links).map(function(l){
+    var id=l.getAttribute('href').replace('#','');
+    return document.getElementById(id);
+  }).filter(Boolean);
+  window.addEventListener('scroll',function(){
+    var top=window.scrollY+100;
+    var cur=heads[0];
+    heads.forEach(function(h){if(h&&h.offsetTop<=top)cur=h;});
+    links.forEach(function(l){l.classList.toggle('active',cur&&l.getAttribute('href')==='#'+cur.id);});
+  },{passive:true});
+})();
+</script>
+<style>.back-top{position:fixed;bottom:32px;right:32px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#14B8A6,#3B82F6);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,box-shadow .2s;z-index:500;box-shadow:0 4px 18px rgba(20,184,166,.40)}.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}.back-top:hover{box-shadow:0 6px 28px rgba(20,184,166,.60)}.back-top svg{display:block}@media(max-width:600px){.back-top{bottom:20px;right:20px;width:42px;height:42px}}</style>
+<button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4 9l5-5 5 5"/></svg></button>
+<script>var _bt=document.getElementById('back-top');window.addEventListener('scroll',function(){_bt.classList.toggle('visible',window.scrollY>320)},{passive:true});</script>
+</body>
+</html>

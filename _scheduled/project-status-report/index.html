@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Write a Project Status Report Stakeholders Actually Read | Projiq Blog</title>
+<meta name="description" content="A one-page project status report structure, honest Red, Amber and Green definitions, a template and a filled-in example, plus writing habits that make stakeholders read your updates.">
+<link rel="canonical" href="https://projiq.app/blog/project-status-report/">
+<meta property="og:title" content="How to Write a Project Status Report Stakeholders Actually Read">
+<meta property="og:description" content="A one-page project status report structure, honest Red, Amber and Green definitions, a template and a filled-in example, plus writing habits that make stakeholders read your updates.">
+<meta property="og:image" content="https://projiq.app/og.png">
+<meta property="og:url" content="https://projiq.app/blog/project-status-report/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-02-16">
+<meta property="article:author" content="Projiq Team">
+<meta property="article:section" content="Project Management">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Write a Project Status Report Stakeholders Actually Read">
+<meta name="twitter:image" content="https://projiq.app/og.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Write a Project Status Report Stakeholders Actually Read","description":"A one-page project status report structure, honest Red, Amber and Green definitions, a template and a filled-in example, plus writing habits that make stakeholders read your updates.","author":{"@type":"Organization","name":"Projiq Team"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2027-02-16","dateModified":"2027-02-16","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/project-status-report/"},"image":"https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projiq.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://projiq.app/blog/"},{"@type":"ListItem","position":3,"name":"Project Status Report","item":"https://projiq.app/blog/project-status-report/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What should a project status report include?","acceptedAnswer":{"@type":"Answer","text":"An overall status (Green, Amber or Red), a one or two sentence headline, any decisions or help needed, progress against milestones, the top risks and issues with owners, and next steps. Keep it to one page and link to the detail."}},{"@type":"Question","name":"How often should you send a project status report?","acceptedAnswer":{"@type":"Answer","text":"Weekly or once per sprint for stakeholders works for most projects. Executives often need only a monthly summary, plus an immediate update whenever the overall status changes."}},{"@type":"Question","name":"What does RAG status mean?","acceptedAnswer":{"@type":"Answer","text":"RAG stands for Red, Amber, Green. Green means on track, Amber means at risk but with a recovery plan, and Red means a target will be missed without a decision or help from outside the team. Write the definitions down so everyone uses them the same way."}},{"@type":"Question","name":"What is watermelon reporting?","acceptedAnswer":{"@type":"Answer","text":"Watermelon reporting is when a project looks green on the outside but is red on the inside: status stays green until shortly before a deadline is missed. It is fixed by clear RAG definitions and by treating amber as a useful early warning, not a failure."}},{"@type":"Question","name":"How long should a status report be?","acceptedAnswer":{"@type":"Answer","text":"Short enough to read in a minute or two, ideally one screen. The headline and asks should make sense on their own; everything else can sit behind links to the board, roadmap or documents."}},{"@type":"Question","name":"Can a status report replace a status meeting?","acceptedAnswer":{"@type":"Answer","text":"Often, yes. Send the report at a fixed time, take questions in writing, and meet only when there is a decision that needs discussion. This works best when the project board is kept up to date."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#030812;color:#F1F5F9;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.prog{position:fixed;top:60px;left:0;height:3px;background:linear-gradient(90deg,#14B8A6,#06B6D4,#3B82F6);width:0;z-index:300;transition:width .08s linear}
+
+.b-nav{position:sticky;top:0;z-index:200;background:rgba(3,8,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.b-nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center}
+.b-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#F1F5F9;flex-shrink:0}
+.b-logo-mark{flex-shrink:0;display:block}.b-dot-app{color:#06B6D4}
+.b-nav-links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.b-nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.55);transition:color .2s}
+.b-nav-links a:hover,.b-nav-links a.active{color:#F1F5F9}
+.b-nav-cta{background:linear-gradient(90deg,#3B82F6,#8B5CF6);color:#fff;padding:8px 20px;border-radius:9px;font-size:13px;font-weight:700;flex-shrink:0;transition:opacity .2s}
+.b-nav-cta:hover{opacity:.86}
+
+.b-crumb{max-width:1200px;margin:0 auto;padding:28px 24px 0;display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.35);flex-wrap:wrap}
+.b-crumb a{color:rgba(255,255,255,.38);transition:color .2s}
+.b-crumb a:hover{color:#14B8A6}
+.b-crumb-sep{color:rgba(255,255,255,.18)}
+
+.art-wrap{max-width:1200px;margin:0 auto;padding:32px 24px 0}
+.art-header{margin-bottom:44px}
+.art-cat{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(20,184,166,.11);border:1px solid rgba(20,184,166,.28);color:#2DD4BF;margin-bottom:18px}
+.art-header h1{font-size:clamp(30px,4.5vw,50px);font-weight:900;line-height:1.15;letter-spacing:-1px;margin-bottom:22px}
+.art-meta{display:flex;align-items:center;gap:22px;color:rgba(255,255,255,.35);font-size:13px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+
+.art-layout{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:start}
+
+.art-body{min-width:0;overflow-wrap:break-word;word-break:break-word;font-size:17px;line-height:1.80;color:rgba(255,255,255,.78);padding-bottom:60px}
+.art-body p{margin-bottom:22px}
+.art-body h2{font-size:26px;font-weight:800;color:#F1F5F9;margin:48px 0 16px;letter-spacing:-.3px;line-height:1.3}
+.art-body h3{font-size:19px;font-weight:700;color:#F1F5F9;margin:28px 0 12px;letter-spacing:-.1px}
+.art-body ul,.art-body ol{margin:0 0 22px 22px}
+.art-body li{margin-bottom:9px;color:rgba(255,255,255,.72)}
+.art-body ul li::marker{color:#14B8A6}
+.art-body ol li::marker{color:#2DD4BF;font-weight:700}
+.art-body strong{color:#F1F5F9;font-weight:700}
+.art-body a{color:#2DD4BF;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(45,212,191,.4);transition:text-decoration-color .2s}
+.art-body a:hover{text-decoration-color:#2DD4BF}
+blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,184,166,.06);border-radius:0 10px 10px 0;margin:28px 0;font-style:italic;color:rgba(255,255,255,.72);font-size:16px}
+.tip-box{background:rgba(20,184,166,.07);border:1px solid rgba(20,184,166,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.tip-box b{color:#2DD4BF;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.warn-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.warn-box b{color:#FBBF24;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.hot-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.22);border-radius:12px;padding:20px 22px;margin:28px 0}
+.hot-box b{color:#F87171;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.info-box{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.info-box b{color:#60A5FA;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+
+/* Agent type cards */
+.agent-card{background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:30px;margin:36px 0;position:relative;overflow:hidden}
+.agent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.agent-card.coding::before{background:linear-gradient(90deg,#14B8A6,#06B6D4)}
+.agent-card.testing::before{background:linear-gradient(90deg,#8B5CF6,#A78BFA)}
+.agent-card.devops::before{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.agent-card.review::before{background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+.agent-card.docs::before{background:linear-gradient(90deg,#10B981,#34D399)}
+
+.agent-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.agent-emoji{font-size:28px;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-info h3{font-size:20px;font-weight:800;color:#F1F5F9;margin:0 0 4px;letter-spacing:-.2px}
+.agent-info .agent-tagline{font-size:13px;color:rgba(255,255,255,.42)}
+.agent-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.3px;margin-left:auto;white-space:nowrap}
+.badge-mature{background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28);color:#2DD4BF}
+.badge-emerging{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#FBBF24}
+.badge-early{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.45)}
+
+.agent-body p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.72;margin-bottom:16px}
+.examples-list{background:rgba(255,255,255,.03);border-radius:10px;padding:16px 18px;margin:14px 0}
+.examples-list h5{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.30);margin-bottom:10px}
+.examples-list ul{margin:0 0 0 16px}
+.examples-list li{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:6px}
+.examples-list li::marker{color:#14B8A6}
+.tools-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tool-chip{background:rgba(20,184,166,.10);border:1px solid rgba(20,184,166,.22);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;color:#2DD4BF}
+
+/* Comparison table */
+.cmp-table-wrap{overflow-x:auto;margin:28px 0;border-radius:12px;border:1px solid rgba(255,255,255,.07)}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.cmp-table th{background:rgba(20,184,166,.10);color:#2DD4BF;padding:12px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.cmp-table th:first-child{color:rgba(255,255,255,.45);min-width:160px}
+.cmp-table td{padding:11px 14px;border-top:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.65);vertical-align:middle;line-height:1.45;font-size:13px}
+.cmp-table td:first-child{color:rgba(255,255,255,.42);font-weight:600;font-size:12px;white-space:nowrap}
+.cmp-table tr:hover td{background:rgba(255,255,255,.02)}
+.check{color:#34D399}
+.cross{color:#F87171}
+.partial{color:#FBBF24}
+
+/* Verdict grid */
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.verdict-card{background:rgba(10,22,40,.7);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px}
+.verdict-card .v-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+.verdict-card .v-title{font-size:15px;font-weight:700;color:#F1F5F9;margin-bottom:6px}
+.verdict-card .v-desc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.6}
+
+/* Steps */
+.step-list{counter-reset:steps;list-style:none;margin:0 0 22px;padding:0}
+.step-list li{counter-increment:steps;display:flex;gap:16px;margin-bottom:20px;align-items:flex-start}
+.step-list li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;border-radius:50%;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.30);color:#2DD4BF;font-size:13px;font-weight:800;margin-top:1px}
+.step-content strong{display:block;color:#F1F5F9;font-size:16px;font-weight:700;margin-bottom:5px}
+.step-content span{font-size:14px;color:rgba(255,255,255,.55);line-height:1.65}
+
+.art-cta{background:linear-gradient(135deg,rgba(20,184,166,.13),rgba(59,130,246,.08));border:1px solid rgba(20,184,166,.22);border-radius:16px;padding:36px;text-align:center;margin:44px 0}
+.art-cta h3{font-size:22px;font-weight:800;margin-bottom:10px}
+.art-cta p{color:rgba(255,255,255,.52);font-size:15px;margin-bottom:22px;line-height:1.6}
+.art-cta a{display:inline-block;background:linear-gradient(90deg,#14B8A6,#3B82F6);color:#fff;padding:12px 28px;border-radius:9px;font-size:14px;font-weight:700;transition:opacity .2s}
+.art-cta a:hover{opacity:.86;text-decoration:none}
+
+.art-sidebar{position:sticky;top:80px}
+.sb-card{background:rgba(10,22,40,.8);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px;margin-bottom:18px}
+.sb-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:16px}
+.toc-list{list-style:none;padding:0}
+.toc-list li{margin-bottom:9px}
+.toc-list a{font-size:13px;color:rgba(255,255,255,.45);display:block;padding-left:10px;border-left:1px solid rgba(255,255,255,.08);line-height:1.5;transition:color .18s,border-color .18s}
+.toc-list a:hover,.toc-list a.active{color:#2DD4BF;border-left-color:#14B8A6;text-decoration:none}
+.rel-post{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start}
+.rel-icon{width:38px;height:38px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rel-post a{font-size:13px;font-weight:600;color:rgba(255,255,255,.65);line-height:1.4;transition:color .2s;display:block;margin-bottom:3px}
+.rel-post a:hover{color:#2DD4BF;text-decoration:none}
+.rel-cat{font-size:11px;color:rgba(255,255,255,.28)}
+
+.b-footer{background:#020810;border-top:1px solid rgba(255,255,255,.07);padding:56px 24px 32px}
+.b-footer-inner{max-width:1200px;margin:0 auto}
+.b-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.b-footer-brand p{color:rgba(255,255,255,.38);font-size:13px;line-height:1.7;margin-top:14px;max-width:230px}
+.b-footer-col h5{color:#F1F5F9;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.b-footer-col a{display:block;color:rgba(255,255,255,.38);font-size:13px;margin-bottom:9px;transition:color .2s}
+.b-footer-col a:hover{color:#2DD4BF}
+.b-footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
+
+@media(max-width:900px){.art-layout{grid-template-columns:1fr}.art-sidebar{display:none}.verdict-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.b-nav-links{display:none}.b-nav-cta{margin-left:auto}.art-header h1{font-size:28px}.art-body{font-size:16px}.b-footer-grid{grid-template-columns:1fr;gap:24px}.agent-card{padding:20px}}
+
+.faq-block{margin:44px 0}
+.faq-block h2{font-size:26px;font-weight:800;color:#F1F5F9;margin-bottom:22px;letter-spacing:-.3px}
+.faq-entry{border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:10px;overflow:hidden;background:rgba(10,22,40,.6)}
+.faq-entry summary{padding:17px 22px;font-size:15px;font-weight:700;color:#F1F5F9;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.4}
+.faq-entry summary::-webkit-details-marker{display:none}
+.faq-entry summary::after{content:'+';color:#2DD4BF;font-size:18px;font-weight:400;flex-shrink:0;transition:transform .2s}
+.faq-entry[open] summary::after{transform:rotate(45deg)}
+.faq-entry[open]{border-color:rgba(20,184,166,.22)}
+.faq-ans{padding:0 22px 18px;font-size:14px;color:rgba(255,255,255,.62);line-height:1.75}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<nav class="b-nav">
+  <div class="b-nav-inner">
+    <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+    <div class="b-nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/blog/" class="active">Blog</a>
+    </div>
+    <a href="https://app.projiq.app/register-org" class="b-nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<div class="b-crumb">
+  <a href="/">Home</a><span class="b-crumb-sep">›</span>
+  <a href="/blog/">Blog</a><span class="b-crumb-sep">›</span>
+  <span>Project Status Report</span>
+</div>
+
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Project Management</span><h1>How to Write a Project Status Report Stakeholders Actually Read</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2027-02-16">February 16, 2027</time></span><span>10 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<p>Most project status reports fail the same way. They are long, they list everything the team did this week, and they bury the one thing a stakeholder needed to know (the launch date has moved, or a decision is needed by Friday) in paragraph six. Readers learn to skim them, then to skip them, and then they book a meeting to ask what is going on.</p>
+<p>A good status report does the opposite. It answers three questions in the first few lines: <strong>are we on track, what has changed, and what do you need from me?</strong> This guide gives you a one-page structure, an honest way to use Red, Amber and Green, a template and a filled-in example, plus the habits that make people actually read what you send.</p>
+
+<h2 id="purpose">What a status report is really for</h2>
+<p>A status report is not a diary of activity. Its job is to help readers make decisions and set expectations. That means it should tell them:</p>
+<ul>
+<li><strong>Whether the project will deliver what was promised, when it was promised.</strong></li>
+<li><strong>What has changed since the last report</strong>, especially anything that affects scope, dates or cost.</li>
+<li><strong>What could go wrong</strong>, and what is being done about it.</li>
+<li><strong>What decisions or help are needed</strong>, from whom, and by when.</li>
+</ul>
+<p>If a reader finishes your report and cannot answer these four points, it has not done its job, however much detail it contains. The list of completed tickets belongs in the project tracker, where anyone who wants it can find it.</p>
+
+<h2 id="structure">The one-page structure</h2>
+<p>Write the report so a busy reader can stop at any point and still have the most important information. Put the conclusion first, then the asks, then the detail. This "answer first" approach is the core idea of Barbara Minto's <em>The Pyramid Principle</em>, and it works as well for a weekly update as for a board paper.</p>
+<figure style="margin:32px 0;background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px 18px 12px">
+<svg viewBox="0 0 640 380" width="100%" role="img" aria-label="Layout of a one-page project status report, from top to bottom. First, the headline and overall status, which most readers stop at. Second, decisions and help needed. Third, progress against milestones. Fourth, risks and issues with owners. Fifth, next steps and dates. The most important information comes first.">
+
+<rect x="40" y="20" width="420" height="62" rx="12" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.45)"/>
+<text x="60" y="46" fill="#34D399" font-size="16" font-weight="800">1. Headline and status</text>
+<text x="60" y="66" fill="rgba(255,255,255,.6)" font-size="12">One sentence: where we are, and Green, Amber or Red</text>
+<text x="480" y="56" fill="rgba(255,255,255,.5)" font-size="12">Everyone reads this</text>
+<rect x="40" y="92" width="420" height="62" rx="12" fill="rgba(239,68,68,.10)" stroke="rgba(239,68,68,.40)"/>
+<text x="60" y="118" fill="#F87171" font-size="16" font-weight="800">2. Decisions and help needed</text>
+<text x="60" y="138" fill="rgba(255,255,255,.6)" font-size="12">What you need, from whom, by when</text>
+<text x="480" y="128" fill="rgba(255,255,255,.5)" font-size="12">Decision makers</text>
+<rect x="40" y="164" width="420" height="62" rx="12" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.45)"/>
+<text x="60" y="190" fill="#60A5FA" font-size="16" font-weight="800">3. Progress against plan</text>
+<text x="60" y="210" fill="rgba(255,255,255,.6)" font-size="12">Milestones: planned date, forecast date, status</text>
+<text x="480" y="200" fill="rgba(255,255,255,.5)" font-size="12">Stakeholders</text>
+<rect x="40" y="236" width="420" height="62" rx="12" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.45)"/>
+<text x="60" y="262" fill="#60A5FA" font-size="16" font-weight="800">4. Risks and issues</text>
+<text x="60" y="282" fill="rgba(255,255,255,.6)" font-size="12">Each with impact, owner and next action</text>
+<text x="480" y="272" fill="rgba(255,255,255,.5)" font-size="12">Stakeholders</text>
+<rect x="40" y="308" width="420" height="54" rx="12" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)"/>
+<text x="60" y="334" fill="rgba(255,255,255,.75)" font-size="16" font-weight="800">5. Next steps</text>
+<text x="60" y="354" fill="rgba(255,255,255,.6)" font-size="12">What happens before the next report</text>
+<text x="480" y="344" fill="rgba(255,255,255,.5)" font-size="12">Team and details</text>
+<text x="560" y="200" fill="rgba(255,255,255,.35)" font-size="12" text-anchor="middle" transform="rotate(90 560 200)">Fewer readers further down →</text>
+</svg>
+<figcaption style="font-size:13px;color:rgba(255,255,255,.45);margin-top:8px;text-align:center">A one-page status report puts the conclusion and the asks first; detail comes last for those who want it.</figcaption>
+</figure>
+<ol class="step-list">
+<li><div class="step-content"><strong>Headline and overall status</strong><span>One or two sentences and a single status colour. "Amber: beta launch is forecast for 14 March, one week late, because the payment provider's sandbox was unavailable. Public launch date is still achievable."</span></div></li>
+<li><div class="step-content"><strong>Decisions and help needed</strong><span>Specific asks with an owner and a date. If there are none, say "No decisions needed this week". That line alone tells readers they can relax.</span></div></li>
+<li><div class="step-content"><strong>Progress against plan</strong><span>A short table of milestones with the planned date, the current forecast and a status. Not a list of tasks.</span></div></li>
+<li><div class="step-content"><strong>Risks and issues</strong><span>The top three to five, each with its impact, an owner and the next action. A risk might happen; an issue already has.</span></div></li>
+<li><div class="step-content"><strong>Next steps</strong><span>What will happen before the next report, so readers know what to expect.</span></div></li>
+</ol>
+<div class="tip-box"><b>The one-minute test</b>Give the report to someone outside the project and ask them to read it for one minute. Then ask: is it on track, and does anyone need to do anything? If they cannot answer, rewrite the top.</div>
+
+<h2 id="rag">Using Red, Amber and Green honestly</h2>
+<p>RAG status is the most-read part of any report and the most abused. The common failure has a name: <strong>watermelon reporting</strong>, green on the outside and red on the inside. Projects stay green week after week, then turn red the week before the deadline. It usually happens because nobody agreed what the colours mean, and amber feels like admitting failure.</p>
+<p>Fix it by writing the definitions down and sharing them with every reader:</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Status</th><th>Meaning</th><th>What the reader should do</th></tr></thead>
+<tbody>
+<tr><td>Green</td><td>On track for agreed scope and date. Risks are under control within the team.</td><td>Nothing. Read the headline and move on.</td></tr>
+<tr><td>Amber</td><td>At risk. A date or scope target may be missed, but the team has a plan to recover it.</td><td>Watch, and check the recovery plan is credible.</td></tr>
+<tr><td>Red</td><td>A date or scope target will be missed without a decision or help from outside the team.</td><td>Act. Read the asks section and respond.</td></tr>
+</tbody></table></div>
+<p>Two rules keep the colours honest. First, <strong>amber is not a failure</strong>; it is the early warning that gives leaders time to help. Reward people for raising it early. Second, <strong>always explain a change of colour</strong> in the headline: what changed and why. A project that moves from green straight to red without an amber week should prompt a conversation about how risk is being spotted.</p>
+<div class="info-box"><b>Status trend helps</b>Adding an arrow (improving, stable, worsening) next to the colour tells readers far more than the colour alone. An amber that is improving is a very different situation from an amber that is getting worse.</div>
+
+<h2 id="template">A status report template</h2>
+<p>Copy this structure into whatever you use for updates: a doc, an email or a message in your team channel.</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Section</th><th>What to write</th><th>Length</th></tr></thead>
+<tbody>
+<tr><td>Project, date, author</td><td>Name of the project, reporting period, who to contact</td><td>One line</td></tr>
+<tr><td>Overall status</td><td>Green, Amber or Red, plus trend arrow</td><td>One word</td></tr>
+<tr><td>Headline</td><td>Where we are and the single most important change</td><td>One or two sentences</td></tr>
+<tr><td>Decisions and help needed</td><td>The ask, who it is for, the deadline, what happens if it is late</td><td>Zero to three bullets</td></tr>
+<tr><td>Milestones</td><td>Milestone, planned date, forecast date, status</td><td>Small table</td></tr>
+<tr><td>Risks and issues</td><td>Description, impact, owner, next action</td><td>Three to five bullets</td></tr>
+<tr><td>Done since last report</td><td>Outcomes, not tasks: what users or the business can now do</td><td>Three bullets at most</td></tr>
+<tr><td>Next steps</td><td>What happens before the next report</td><td>Three bullets at most</td></tr>
+<tr><td>Links</td><td>Project board, roadmap, design docs</td><td>One line</td></tr>
+</tbody></table></div>
+
+<h2 id="example">A filled-in example</h2>
+<p>Here is an illustrative weekly report for a fictional project, written to the template:</p>
+<div class="tip-box"><b>Team plans launch, week of 8 March</b><strong>Status: Amber, improving.</strong> Beta is forecast for 14 March, one week later than planned, because the payment provider's test environment was down for three days. The 1 April public launch is still achievable if the decision below is made by Wednesday.<br><br><strong>Decision needed:</strong> Head of Product to confirm by Wednesday 10 March whether bulk invite can move to the first post-launch release. If not, the public launch moves to 8 April.<br><br><strong>Milestones:</strong> Invitations, done. Per-seat billing, in testing, forecast 12 March (planned 5 March). Beta, forecast 14 March (planned 7 March). Public launch, forecast 1 April, on plan.<br><br><strong>Top risks:</strong> Tax calculation for EU customers not yet tested; owner Alex, test plan ready Thursday. Support team not yet trained; owner Jo, session booked for 22 March.<br><br><strong>Next week:</strong> Finish billing tests, start beta with ten customers, run the support training dry run.</div>
+<p>The reader learns everything important from the first paragraph. Someone who only needs to know "should I worry?" can stop there. The Head of Product sees a clear ask with a deadline and a consequence.</p>
+
+<h2 id="audience">Tailoring for different readers</h2>
+<p>One report rarely fits everyone. A practical split:</p>
+<ul>
+<li><strong>Executives</strong>: headline, status, asks and milestones only. Monthly, or when the status changes. Connect it to the goals they care about, such as the company's <a href="/blog/okrs-for-engineering-teams/">OKRs</a>.</li>
+<li><strong>Stakeholders and partner teams</strong>: the full one-page report, weekly or every sprint. Include dependencies on their teams explicitly.</li>
+<li><strong>The project team</strong>: they should not need a report at all; the board and the sprint goal tell them where things stand.</li>
+</ul>
+<p>Keep the cadence predictable: same day, same format, same place. Readers trust a report they can find without searching. If the project has a <a href="/blog/product-roadmap-guide/">product roadmap</a>, link to it rather than repeating it, and make sure the dates in both agree.</p>
+
+<h2 id="writing">Writing tips that make reports readable</h2>
+<ul>
+<li><strong>Lead with the conclusion.</strong> Start with what it means, then the facts behind it.</li>
+<li><strong>Compare with the plan.</strong> "Forecast 14 March, planned 7 March" is clearer than "billing is progressing well".</li>
+<li><strong>Use dates, not durations.</strong> "By Wednesday 10 March" beats "in a few days".</li>
+<li><strong>Name owners.</strong> Every risk and every ask needs a person, not a team.</li>
+<li><strong>Write outcomes, not activity.</strong> "Teams can now invite colleagues" says more than "closed 14 tickets".</li>
+<li><strong>Cut jargon.</strong> Ticket numbers, internal code names and acronyms mean nothing to most readers.</li>
+<li><strong>Keep it short.</strong> If it does not fit on one screen, move the detail behind a link.</li>
+</ul>
+
+<h2 id="async">Let the report replace a meeting</h2>
+<p>A clear written report can replace a weekly status meeting. Send it at a fixed time, invite questions in the thread, and keep a short meeting only when there is a decision to discuss. Our guide to <a href="/blog/reduce-meeting-time/">cutting meeting time</a> covers how to move status updates to async without losing alignment.</p>
+<p>The report also gets easier to write when the source data is trustworthy. If the board reflects reality, a status report takes fifteen minutes to write. If it does not, writing the report becomes a weekly investigation, which is a sign the tracker needs attention first.</p>
+
+<h2 id="mistakes">Common status report mistakes</h2>
+<ul>
+<li><strong>Activity lists.</strong> Long lists of completed tasks hide what matters. Report outcomes and changes.</li>
+<li><strong>Burying bad news.</strong> If a date has moved, say so in the first line. Readers forgive late projects far more easily than surprises.</li>
+<li><strong>Permanent green.</strong> A project that is always green either is not taking risks or is not reporting them.</li>
+<li><strong>Vague asks.</strong> "We may need some support from design" will not get a response. Name the person, the decision and the date.</li>
+<li><strong>Inconsistent format.</strong> Changing the layout every week forces readers to hunt. Use the same template every time.</li>
+<li><strong>No link to the detail.</strong> Always point to the board or roadmap for anyone who wants to dig deeper.</li>
+</ul>
+
+<h2 id="projiq">Write status reports from Projiq</h2>
+<p>A status report is only as good as the data behind it. In Projiq, boards update in real time, so the milestones and risks in your report match what the team sees. Epics with start and end dates appear on the project roadmap by week, month or quarter, which gives you the milestone view for the progress section, and each epic's progress bar shows how much of its work is done.</p>
+<p>Write and keep weekly updates in Project Docs next to the work, and use sprint reports to show progress toward the sprint goal. On the Professional plan, webhooks can post project updates to Slack, Microsoft Teams or Discord, so stakeholders see changes in the channels they already watch.</p>
+<div class="art-cta"><h3>Status reports that write themselves faster</h3><p>Keep the roadmap, board and weekly updates in one place, so reporting takes minutes, not hours.</p><a href="https://app.projiq.app/register-org">Start your free trial</a></div>
+<section class="faq-block"><h2 id="faq">Frequently asked questions</h2><details class="faq-entry"><summary>What should a project status report include?</summary><div class="faq-ans">An overall status (Green, Amber or Red), a one or two sentence headline, any decisions or help needed, progress against milestones, the top risks and issues with owners, and next steps. Keep it to one page and link to the detail.</div></details><details class="faq-entry"><summary>How often should you send a project status report?</summary><div class="faq-ans">Weekly or once per sprint for stakeholders works for most projects. Executives often need only a monthly summary, plus an immediate update whenever the overall status changes.</div></details><details class="faq-entry"><summary>What does RAG status mean?</summary><div class="faq-ans">RAG stands for Red, Amber, Green. Green means on track, Amber means at risk but with a recovery plan, and Red means a target will be missed without a decision or help from outside the team. Write the definitions down so everyone uses them the same way.</div></details><details class="faq-entry"><summary>What is watermelon reporting?</summary><div class="faq-ans">Watermelon reporting is when a project looks green on the outside but is red on the inside: status stays green until shortly before a deadline is missed. It is fixed by clear RAG definitions and by treating amber as a useful early warning, not a failure.</div></details><details class="faq-entry"><summary>How long should a status report be?</summary><div class="faq-ans">Short enough to read in a minute or two, ideally one screen. The headline and asks should make sense on their own; everything else can sit behind links to the board, roadmap or documents.</div></details><details class="faq-entry"><summary>Can a status report replace a status meeting?</summary><div class="faq-ans">Often, yes. Send the report at a fixed time, take questions in writing, and meet only when there is a decision that needs discussion. This works best when the project board is kept up to date.</div></details></section><h2 id="sources">Sources and further reading</h2><p>The structure, template, RAG definitions and example are Projiq's editorial guidance; the example project is fictional.</p><ul><li>Barbara Minto: <em>The Pyramid Principle: Logic in Writing and Thinking</em></li><li>Project Management Institute: <em>A Guide to the Project Management Body of Knowledge (PMBOK Guide)</em>, Seventh Edition (2021)</li><li>Tom DeMarco and Timothy Lister: <em>Waltzing with Bears: Managing Risk on Software Projects</em> (Dorset House, 2003)</li></ul></article><aside class="art-sidebar"><div class="sb-card"><h4>On this page</h4><ul class="toc-list"><li><a href="#purpose">What a status report is for</a></li><li><a href="#structure">The one-page structure</a></li><li><a href="#rag">Red, Amber and Green honestly</a></li><li><a href="#template">A status report template</a></li><li><a href="#example">A filled-in example</a></li><li><a href="#audience">Tailoring for different readers</a></li><li><a href="#writing">Writing tips</a></li><li><a href="#async">Let the report replace a meeting</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#projiq">Status reports from Projiq</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></div><div class="sb-card"><h4>Related articles</h4><ul class="toc-list"><li><a href="/blog/reduce-meeting-time/">Cut meeting time in half</a></li><li><a href="/blog/product-roadmap-guide/">Product roadmap guide</a></li><li><a href="/blog/okrs-for-engineering-teams/">OKRs for engineering teams</a></li><li><a href="/blog/project-management-for-startups/">Project management for startups</a></li></ul></div></aside></div></main>
+<footer class="b-footer">
+  <div class="b-footer-inner">
+    <div class="b-footer-grid">
+      <div class="b-footer-brand">
+        <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+        <p>Project management built for engineering organizations. Sprints, boards, timelines, and real-time collaboration — one plan for your whole org.</p>
+        <div class="b-social" style="display:flex;gap:10px;margin-top:16px"><a href="https://www.linkedin.com/company/projiqapp/" target="_blank" rel="noopener" aria-label="Projiq on LinkedIn" title="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/@ProjiQApp" target="_blank" rel="noopener" aria-label="Projiq on YouTube" title="YouTube" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/projiq.app/" target="_blank" rel="noopener" aria-label="Projiq on Instagram" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></div>
+      </div>
+      <div class="b-footer-col">
+        <h5>Product</h5>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#security">Security</a>
+        <a href="https://app.projiq.app/login">Sign In</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Blog</h5>
+        <a href="/blog/">All Articles</a>
+        <a href="/blog/ai-agents-engineering/">AI Agents 2026</a>
+        <a href="/blog/best-ai-coding-tools/">AI Coding Tools</a>
+        <a href="/blog/reduce-context-switching/">Context Switching</a>
+        <a href="/blog/dora-metrics/">DORA Metrics</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Alternatives</h5>
+        <a href="/jira-alternative/">Jira Alternative</a>
+        <a href="/linear-alternative/">Linear Alternative</a>
+        <a href="/asana-alternative/">Asana Alternative</a>
+        <a href="https://app.projiq.app/register-org">Free Trial</a>
+      </div>
+    </div>
+    <div class="b-footer-bottom">
+      <span class="b-footer-copy">© 2026 Projiq. All rights reserved.</span>
+      <a href="https://www.linkedin.com/company/porjiq-app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.38);font-size:12px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#2DD4BF'" onmouseout="this.style.color='rgba(255,255,255,.38)'"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      <span class="b-footer-copy">Built for engineering organizations.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var prog=document.getElementById('prog');
+  window.addEventListener('scroll',function(){
+    var d=document.documentElement;
+    var pct=(d.scrollTop||document.body.scrollTop)/(d.scrollHeight-d.clientHeight||1)*100;
+    prog.style.width=Math.min(pct,100)+'%';
+  },{passive:true});
+  var links=document.querySelectorAll('.art-sidebar .sb-card:first-child .toc-list a');
+  var heads=Array.from(links).map(function(l){
+    var id=l.getAttribute('href').replace('#','');
+    return document.getElementById(id);
+  }).filter(Boolean);
+  window.addEventListener('scroll',function(){
+    var top=window.scrollY+100;
+    var cur=heads[0];
+    heads.forEach(function(h){if(h&&h.offsetTop<=top)cur=h;});
+    links.forEach(function(l){l.classList.toggle('active',cur&&l.getAttribute('href')==='#'+cur.id);});
+  },{passive:true});
+})();
+</script>
+<style>.back-top{position:fixed;bottom:32px;right:32px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#14B8A6,#3B82F6);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,box-shadow .2s;z-index:500;box-shadow:0 4px 18px rgba(20,184,166,.40)}.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}.back-top:hover{box-shadow:0 6px 28px rgba(20,184,166,.60)}.back-top svg{display:block}@media(max-width:600px){.back-top{bottom:20px;right:20px;width:42px;height:42px}}</style>
+<button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4 9l5-5 5 5"/></svg></button>
+<script>var _bt=document.getElementById('back-top');window.addEventListener('scroll',function(){_bt.classList.toggle('visible',window.scrollY>320)},{passive:true});</script>
+</body>
+</html>

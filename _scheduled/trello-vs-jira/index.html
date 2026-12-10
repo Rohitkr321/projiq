@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trello vs Jira: Which Is Right for Your Team in 2027? | Projiq Blog</title>
+<meta name="description" content="Trello vs Jira compared for engineering teams: sprints and backlog, ease of use, reporting, integrations, permissions and pricing as of December 2026, with a simple guide to choosing.">
+<link rel="canonical" href="https://projiq.app/blog/trello-vs-jira/">
+<meta property="og:title" content="Trello vs Jira: Which Is Right for Your Team in 2027?">
+<meta property="og:description" content="Trello vs Jira compared for engineering teams: sprints and backlog, ease of use, reporting, integrations, permissions and pricing as of December 2026, with a simple guide to choosing.">
+<meta property="og:image" content="https://projiq.app/og.png">
+<meta property="og:url" content="https://projiq.app/blog/trello-vs-jira/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-02-05">
+<meta property="article:author" content="Projiq Team">
+<meta property="article:section" content="Project Management">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trello vs Jira: Which Is Right for Your Team in 2027?">
+<meta name="twitter:image" content="https://projiq.app/og.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Trello vs Jira: Which Is Right for Your Team in 2027?","description":"Trello vs Jira compared for engineering teams: sprints and backlog, ease of use, reporting, integrations, permissions and pricing as of December 2026, with a simple guide to choosing.","author":{"@type":"Organization","name":"Projiq Team"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2027-02-05","dateModified":"2027-02-05","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/trello-vs-jira/"},"image":"https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projiq.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://projiq.app/blog/"},{"@type":"ListItem","position":3,"name":"Trello vs Jira","item":"https://projiq.app/blog/trello-vs-jira/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Trello or Jira better for software development?","acceptedAnswer":{"@type":"Answer","text":"For software teams that run Scrum with sprints, estimates and a structured backlog, Jira is usually the better fit because those features are built in. Trello works well for small teams with a simple Kanban flow, side projects, or mixed technical and non-technical teams who value simplicity over reporting."}},{"@type":"Question","name":"Are Trello and Jira made by the same company?","acceptedAnswer":{"@type":"Answer","text":"Yes. Jira was created by Atlassian and first released in 2002. Atlassian acquired Trello in 2017. The two products remain separate, with different pricing and different target users."}},{"@type":"Question","name":"How much do Trello and Jira cost?","acceptedAnswer":{"@type":"Answer","text":"As of December 2026, Trello's Free plan covers up to 10 collaborators per Workspace, Standard is $5 per user per month billed annually, Premium is $10, and Enterprise is $17.50. Jira Free covers up to 10 users, and Atlassian's pricing page lists Standard at $8.48 and Premium at $15.56 per user per month, with Enterprise billed annually. Check the official pricing pages, as prices change and depend on team size and billing."}},{"@type":"Question","name":"Can Trello do sprints?","acceptedAnswer":{"@type":"Answer","text":"Not natively in the way Jira does. Teams can model sprints in Trello with lists, labels, due dates and Power-Ups, and some add estimation through Power-Ups. But there is no built-in sprint backlog, sprint planning flow or sprint report, so it takes more manual work as the team grows."}},{"@type":"Question","name":"Can you move from Trello to Jira later?","acceptedAnswer":{"@type":"Answer","text":"Yes. Jira offers an importer for Trello boards, and moving is common when a team adopts Scrum or grows. Plan the move: decide your Jira workflow and issue types first, clean up old cards, and migrate active work rather than every archived card."}},{"@type":"Question","name":"Is Jira too complex for a small team?","acceptedAnswer":{"@type":"Answer","text":"It can be if you enable every feature. Jira works well for small teams when you start with a team-managed project, the default workflow and a simple board, and add configuration only when a real need appears. The complexity people complain about usually comes from years of accumulated customisation."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#030812;color:#F1F5F9;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.prog{position:fixed;top:60px;left:0;height:3px;background:linear-gradient(90deg,#14B8A6,#06B6D4,#3B82F6);width:0;z-index:300;transition:width .08s linear}
+
+.b-nav{position:sticky;top:0;z-index:200;background:rgba(3,8,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.b-nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center}
+.b-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#F1F5F9;flex-shrink:0}
+.b-logo-mark{flex-shrink:0;display:block}.b-dot-app{color:#06B6D4}
+.b-nav-links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.b-nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.55);transition:color .2s}
+.b-nav-links a:hover,.b-nav-links a.active{color:#F1F5F9}
+.b-nav-cta{background:linear-gradient(90deg,#3B82F6,#8B5CF6);color:#fff;padding:8px 20px;border-radius:9px;font-size:13px;font-weight:700;flex-shrink:0;transition:opacity .2s}
+.b-nav-cta:hover{opacity:.86}
+
+.b-crumb{max-width:1200px;margin:0 auto;padding:28px 24px 0;display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.35);flex-wrap:wrap}
+.b-crumb a{color:rgba(255,255,255,.38);transition:color .2s}
+.b-crumb a:hover{color:#14B8A6}
+.b-crumb-sep{color:rgba(255,255,255,.18)}
+
+.art-wrap{max-width:1200px;margin:0 auto;padding:32px 24px 0}
+.art-header{margin-bottom:44px}
+.art-cat{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(20,184,166,.11);border:1px solid rgba(20,184,166,.28);color:#2DD4BF;margin-bottom:18px}
+.art-header h1{font-size:clamp(30px,4.5vw,50px);font-weight:900;line-height:1.15;letter-spacing:-1px;margin-bottom:22px}
+.art-meta{display:flex;align-items:center;gap:22px;color:rgba(255,255,255,.35);font-size:13px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+
+.art-layout{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:start}
+
+.art-body{min-width:0;overflow-wrap:break-word;word-break:break-word;font-size:17px;line-height:1.80;color:rgba(255,255,255,.78);padding-bottom:60px}
+.art-body p{margin-bottom:22px}
+.art-body h2{font-size:26px;font-weight:800;color:#F1F5F9;margin:48px 0 16px;letter-spacing:-.3px;line-height:1.3}
+.art-body h3{font-size:19px;font-weight:700;color:#F1F5F9;margin:28px 0 12px;letter-spacing:-.1px}
+.art-body ul,.art-body ol{margin:0 0 22px 22px}
+.art-body li{margin-bottom:9px;color:rgba(255,255,255,.72)}
+.art-body ul li::marker{color:#14B8A6}
+.art-body ol li::marker{color:#2DD4BF;font-weight:700}
+.art-body strong{color:#F1F5F9;font-weight:700}
+.art-body a{color:#2DD4BF;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(45,212,191,.4);transition:text-decoration-color .2s}
+.art-body a:hover{text-decoration-color:#2DD4BF}
+blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,184,166,.06);border-radius:0 10px 10px 0;margin:28px 0;font-style:italic;color:rgba(255,255,255,.72);font-size:16px}
+.tip-box{background:rgba(20,184,166,.07);border:1px solid rgba(20,184,166,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.tip-box b{color:#2DD4BF;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.warn-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.warn-box b{color:#FBBF24;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.hot-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.22);border-radius:12px;padding:20px 22px;margin:28px 0}
+.hot-box b{color:#F87171;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.info-box{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.info-box b{color:#60A5FA;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+
+/* Agent type cards */
+.agent-card{background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:30px;margin:36px 0;position:relative;overflow:hidden}
+.agent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.agent-card.coding::before{background:linear-gradient(90deg,#14B8A6,#06B6D4)}
+.agent-card.testing::before{background:linear-gradient(90deg,#8B5CF6,#A78BFA)}
+.agent-card.devops::before{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.agent-card.review::before{background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+.agent-card.docs::before{background:linear-gradient(90deg,#10B981,#34D399)}
+
+.agent-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.agent-emoji{font-size:28px;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-info h3{font-size:20px;font-weight:800;color:#F1F5F9;margin:0 0 4px;letter-spacing:-.2px}
+.agent-info .agent-tagline{font-size:13px;color:rgba(255,255,255,.42)}
+.agent-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.3px;margin-left:auto;white-space:nowrap}
+.badge-mature{background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28);color:#2DD4BF}
+.badge-emerging{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#FBBF24}
+.badge-early{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.45)}
+
+.agent-body p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.72;margin-bottom:16px}
+.examples-list{background:rgba(255,255,255,.03);border-radius:10px;padding:16px 18px;margin:14px 0}
+.examples-list h5{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.30);margin-bottom:10px}
+.examples-list ul{margin:0 0 0 16px}
+.examples-list li{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:6px}
+.examples-list li::marker{color:#14B8A6}
+.tools-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tool-chip{background:rgba(20,184,166,.10);border:1px solid rgba(20,184,166,.22);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;color:#2DD4BF}
+
+/* Comparison table */
+.cmp-table-wrap{overflow-x:auto;margin:28px 0;border-radius:12px;border:1px solid rgba(255,255,255,.07)}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.cmp-table th{background:rgba(20,184,166,.10);color:#2DD4BF;padding:12px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.cmp-table th:first-child{color:rgba(255,255,255,.45);min-width:160px}
+.cmp-table td{padding:11px 14px;border-top:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.65);vertical-align:middle;line-height:1.45;font-size:13px}
+.cmp-table td:first-child{color:rgba(255,255,255,.42);font-weight:600;font-size:12px;white-space:nowrap}
+.cmp-table tr:hover td{background:rgba(255,255,255,.02)}
+.check{color:#34D399}
+.cross{color:#F87171}
+.partial{color:#FBBF24}
+
+/* Verdict grid */
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.verdict-card{background:rgba(10,22,40,.7);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px}
+.verdict-card .v-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+.verdict-card .v-title{font-size:15px;font-weight:700;color:#F1F5F9;margin-bottom:6px}
+.verdict-card .v-desc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.6}
+
+/* Steps */
+.step-list{counter-reset:steps;list-style:none;margin:0 0 22px;padding:0}
+.step-list li{counter-increment:steps;display:flex;gap:16px;margin-bottom:20px;align-items:flex-start}
+.step-list li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;border-radius:50%;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.30);color:#2DD4BF;font-size:13px;font-weight:800;margin-top:1px}
+.step-content strong{display:block;color:#F1F5F9;font-size:16px;font-weight:700;margin-bottom:5px}
+.step-content span{font-size:14px;color:rgba(255,255,255,.55);line-height:1.65}
+
+.art-cta{background:linear-gradient(135deg,rgba(20,184,166,.13),rgba(59,130,246,.08));border:1px solid rgba(20,184,166,.22);border-radius:16px;padding:36px;text-align:center;margin:44px 0}
+.art-cta h3{font-size:22px;font-weight:800;margin-bottom:10px}
+.art-cta p{color:rgba(255,255,255,.52);font-size:15px;margin-bottom:22px;line-height:1.6}
+.art-cta a{display:inline-block;background:linear-gradient(90deg,#14B8A6,#3B82F6);color:#fff;padding:12px 28px;border-radius:9px;font-size:14px;font-weight:700;transition:opacity .2s}
+.art-cta a:hover{opacity:.86;text-decoration:none}
+
+.art-sidebar{position:sticky;top:80px}
+.sb-card{background:rgba(10,22,40,.8);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px;margin-bottom:18px}
+.sb-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:16px}
+.toc-list{list-style:none;padding:0}
+.toc-list li{margin-bottom:9px}
+.toc-list a{font-size:13px;color:rgba(255,255,255,.45);display:block;padding-left:10px;border-left:1px solid rgba(255,255,255,.08);line-height:1.5;transition:color .18s,border-color .18s}
+.toc-list a:hover,.toc-list a.active{color:#2DD4BF;border-left-color:#14B8A6;text-decoration:none}
+.rel-post{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start}
+.rel-icon{width:38px;height:38px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rel-post a{font-size:13px;font-weight:600;color:rgba(255,255,255,.65);line-height:1.4;transition:color .2s;display:block;margin-bottom:3px}
+.rel-post a:hover{color:#2DD4BF;text-decoration:none}
+.rel-cat{font-size:11px;color:rgba(255,255,255,.28)}
+
+.b-footer{background:#020810;border-top:1px solid rgba(255,255,255,.07);padding:56px 24px 32px}
+.b-footer-inner{max-width:1200px;margin:0 auto}
+.b-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.b-footer-brand p{color:rgba(255,255,255,.38);font-size:13px;line-height:1.7;margin-top:14px;max-width:230px}
+.b-footer-col h5{color:#F1F5F9;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.b-footer-col a{display:block;color:rgba(255,255,255,.38);font-size:13px;margin-bottom:9px;transition:color .2s}
+.b-footer-col a:hover{color:#2DD4BF}
+.b-footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
+
+@media(max-width:900px){.art-layout{grid-template-columns:1fr}.art-sidebar{display:none}.verdict-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.b-nav-links{display:none}.b-nav-cta{margin-left:auto}.art-header h1{font-size:28px}.art-body{font-size:16px}.b-footer-grid{grid-template-columns:1fr;gap:24px}.agent-card{padding:20px}}
+
+.faq-block{margin:44px 0}
+.faq-block h2{font-size:26px;font-weight:800;color:#F1F5F9;margin-bottom:22px;letter-spacing:-.3px}
+.faq-entry{border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:10px;overflow:hidden;background:rgba(10,22,40,.6)}
+.faq-entry summary{padding:17px 22px;font-size:15px;font-weight:700;color:#F1F5F9;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.4}
+.faq-entry summary::-webkit-details-marker{display:none}
+.faq-entry summary::after{content:'+';color:#2DD4BF;font-size:18px;font-weight:400;flex-shrink:0;transition:transform .2s}
+.faq-entry[open] summary::after{transform:rotate(45deg)}
+.faq-entry[open]{border-color:rgba(20,184,166,.22)}
+.faq-ans{padding:0 22px 18px;font-size:14px;color:rgba(255,255,255,.62);line-height:1.75}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<nav class="b-nav">
+  <div class="b-nav-inner">
+    <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+    <div class="b-nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/blog/" class="active">Blog</a>
+    </div>
+    <a href="https://app.projiq.app/register-org" class="b-nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<div class="b-crumb">
+  <a href="/">Home</a><span class="b-crumb-sep">›</span>
+  <a href="/blog/">Blog</a><span class="b-crumb-sep">›</span>
+  <span>Trello vs Jira</span>
+</div>
+
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Project Management</span><h1>Trello vs Jira: Which Is Right for Your Team in 2027?</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2027-02-05">February 5, 2027</time></span><span>9 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<p>Trello and Jira are both made by Atlassian, both use boards and cards, and both have a free plan. Yet they are built for quite different teams. Trello is a simple, visual board that almost anyone can use in minutes. Jira is a configurable work-tracking system built around software development, with sprints, backlogs, workflows and reporting.</p>
+<p>This comparison looks at how each tool handles the work engineering teams actually do, what each costs as of December 2026, and which one fits which kind of team. It is meant to be fair to both: neither is better in general, only better for a particular way of working.</p>
+
+<h2 id="summary">The short answer</h2>
+<ul>
+<li><strong>Choose Trello</strong> if your team is small, your process is a simple Kanban flow, non-technical people use the board every day, and you value speed of setup over reporting.</li>
+<li><strong>Choose Jira</strong> if your team runs Scrum with sprints and estimates, you need custom workflows, permissions or reports across several teams, or you expect to grow.</li>
+<li><strong>Use both</strong> if it suits you: some organisations run engineering in Jira and marketing or operations in Trello.</li>
+</ul>
+
+<h2 id="overview">Trello and Jira at a glance</h2>
+<p><strong>Trello</strong> launched in 2011 and was acquired by Atlassian in 2017. Its core idea is the board: lists of cards that you drag from left to right. Cards hold checklists, attachments, due dates, labels and comments. Automation is built in (originally a Power-Up called Butler), and Power-Ups add integrations and extra features. Paid plans add more views, such as Calendar, Timeline and Table.</p>
+<p><strong>Jira</strong> was first released by Atlassian in 2002 as an issue tracker and grew into a full agile project management tool. It offers Scrum and Kanban boards, a backlog, sprints, story points, configurable workflows and issue types, a query language (JQL) for searching, and reports for sprints and releases.</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th></th><th>Trello</th><th>Jira</th></tr></thead>
+<tbody>
+<tr><td>Core model</td><td>Boards, lists and cards</td><td>Issues in projects, shown on boards and in a backlog</td></tr>
+<tr><td>Best suited to</td><td>Simple workflows, mixed teams</td><td>Software teams, Scrum and Kanban</td></tr>
+<tr><td>Sprints and backlog</td><td>Not built in; modelled with lists or Power-Ups</td><td>Built in</td></tr>
+<tr><td>Estimation</td><td>Via Power-Ups</td><td>Story points and other estimates built in</td></tr>
+<tr><td>Workflows</td><td>Lists act as stages</td><td>Configurable statuses and transitions</td></tr>
+<tr><td>Reporting</td><td>Dashboard view on Premium and above</td><td>Sprint, velocity and other agile reports</td></tr>
+<tr><td>Learning curve</td><td>Minutes</td><td>Hours to days, depending on configuration</td></tr>
+<tr><td>Free plan</td><td>Up to 10 collaborators per Workspace</td><td>Up to 10 users</td></tr>
+</tbody></table></div>
+
+<h2 id="pricing">Pricing and plan limits (as of December 2026)</h2>
+<p>Both tools charge per user. Figures below are from the official pricing pages as of December 2026, in US dollars. Prices change, and Jira's per-user rate depends on team size and billing period, so check the current pages before you decide.</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Plan</th><th>Trello</th><th>Jira</th></tr></thead>
+<tbody>
+<tr><td>Free</td><td>$0; up to 10 collaborators and 10 boards per Workspace; 10 MB per file; 250 automation command runs per month</td><td>$0; up to 10 users; 2 GB storage</td></tr>
+<tr><td>Standard</td><td>$5 per user per month billed annually ($6 monthly); unlimited boards; 250 MB per file; 1,000 command runs per month</td><td>Listed at $8.48 per user per month; 250 GB storage</td></tr>
+<tr><td>Premium</td><td>$10 per user per month billed annually ($12.50 monthly); adds Calendar, Timeline, Table, Dashboard and Map views; unlimited command runs</td><td>Listed at $15.56 per user per month; unlimited storage</td></tr>
+<tr><td>Enterprise</td><td>$17.50 per user per month billed annually; unlimited Workspaces</td><td>Billed annually; price on request or via the annual pricing page</td></tr>
+</tbody></table></div>
+<p>For a team of 10, both free plans are usable. Past 10 people, Trello Standard is cheaper per seat than Jira Standard, but the comparison only makes sense if Trello covers the features you need. If you would have to add several paid Power-Ups to get sprints and estimates, the real cost difference shrinks.</p>
+<div class="tip-box"><b>Count the full cost</b>Licence price is only part of it. Include add-ons, admin time to configure and maintain the tool, and the cost of moving later if you outgrow it.</div>
+
+<h2 id="agile">Sprints, backlog and agile workflows</h2>
+<p>This is where the two tools differ most for engineering teams.</p>
+<h3>Jira</h3>
+<p>Jira was designed around agile software development. A Scrum project gives you a backlog to order, a sprint planning flow where you drag issues into the next sprint, story point estimates, a sprint goal, and reports at the end of the sprint. Kanban projects support work-in-progress limits on columns. Issue types such as epic, story, task, bug and sub-task let you structure work at different levels. If your team follows the practices in our <a href="/blog/sprint-planning-guide/">sprint planning guide</a>, Jira supports them without add-ons.</p>
+<h3>Trello</h3>
+<p>Trello is a Kanban-style board at heart. You can approximate Scrum with a "Backlog" list, a "This sprint" list, labels and due dates, and Power-Ups can add estimates or reporting. This works well for a small team with a light process. As the team grows, though, the manual work increases: there is no built-in sprint report, no velocity history, and no backlog view separate from the board.</p>
+<p>If you are still deciding between the two ways of working, our comparison of <a href="/blog/kanban-vs-scrum/">Kanban vs Scrum</a> may help before you pick a tool.</p>
+
+<h2 id="ease">Ease of use and setup</h2>
+<p>Trello is one of the easiest work tools to learn. A new user can create a board, add lists and start moving cards within minutes, and there is very little to configure. That simplicity is its main strength, especially when people outside engineering need to use the board.</p>
+<p>Jira takes longer to learn, mainly because it can do more. Atlassian has simplified this with team-managed projects, which let a team set up its own board, statuses and fields without an administrator. Company-managed projects offer shared configuration across many teams, which is powerful but needs someone to own it. Most complaints about Jira's complexity come from instances that have collected years of custom fields, workflows and schemes.</p>
+<div class="warn-box"><b>Configuration debt is real</b>Whichever tool you choose, add structure only when a real need appears. A board nobody updates is worse than a simple one everyone trusts.</div>
+
+<h2 id="reporting">Reporting and visibility</h2>
+<p>Jira includes agile reports out of the box, such as sprint reports, velocity charts and cumulative flow, along with dashboards and JQL for custom filters. For managers who need to see progress across several teams, this is a major reason to choose it. Our guide to <a href="/blog/engineering-kpis/">engineering KPIs</a> covers what is worth tracking once you have the data.</p>
+<p>Trello's reporting is lighter. The Dashboard view on Premium and above shows charts of cards by list, member, label and due date. That is enough for many small teams, but it does not replace sprint-level reporting.</p>
+
+<h2 id="integrations">Integrations and ecosystem</h2>
+<p>Both tools sit in the Atlassian ecosystem and connect with Confluence, Slack, Microsoft Teams, Google Drive and many other services. Jira has deeper development integrations, linking issues to branches, commits, pull requests and deployments in tools such as Bitbucket, GitHub and GitLab. Atlassian Marketplace offers thousands of apps for Jira. Trello extends through Power-Ups, which cover a wide range of tools, though fewer are aimed at software delivery.</p>
+
+<h2 id="permissions">Permissions, scale and administration</h2>
+<p>Trello's permission model is simple: Workspaces, boards, and whether a board is private, visible to the Workspace, or public. Enterprise adds organisation-wide controls. This is easy to understand and usually sufficient for small teams.</p>
+<p>Jira offers more granular control: project roles, permission schemes, issue-level security on some plans, and admin controls for large organisations. If you have contractors, clients or regulated data, this matters. The cost is that someone needs to manage it.</p>
+
+<h2 id="who">Which should your team choose?</h2>
+<figure style="margin:32px 0;background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px 18px 12px">
+<svg viewBox="0 0 640 330" width="100%" role="img" aria-label="Decision guide in three questions. Question one: do you run sprints with estimates and a backlog? If yes, lean towards Jira. If no, question two: do you need detailed permissions, custom workflows or cross-project reporting? If yes, lean towards Jira. If no, question three: will non-technical people use it every day? If yes, lean towards Trello. If no, either can work; try both on a real project.">
+<rect x="20" y="20" width="260" height="70" rx="12" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)"/><rect x="20" y="130" width="260" height="70" rx="12" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)"/><rect x="20" y="240" width="260" height="70" rx="12" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)"/>
+<rect x="360" y="20" width="260" height="70" rx="12" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.45)"/><rect x="360" y="130" width="260" height="70" rx="12" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.45)"/><rect x="360" y="240" width="125" height="70" rx="12" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.45)"/><rect x="495" y="240" width="125" height="70" rx="12" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)"/>
+<g text-anchor="middle">
+<text x="150" y="50" fill="rgba(255,255,255,.85)" font-size="14" font-weight="800">Sprints, estimates, backlog?</text><text x="150" y="72" fill="rgba(255,255,255,.5)" font-size="12">Scrum is how you work</text>
+<text x="150" y="160" fill="rgba(255,255,255,.85)" font-size="14" font-weight="800">Permissions, workflows,</text><text x="150" y="180" fill="rgba(255,255,255,.85)" font-size="14" font-weight="800">cross-project reports?</text>
+<text x="150" y="270" fill="rgba(255,255,255,.85)" font-size="14" font-weight="800">Non-technical daily users?</text><text x="150" y="292" fill="rgba(255,255,255,.5)" font-size="12">marketing, ops, clients</text>
+<text x="490" y="52" fill="#60A5FA" font-size="16" font-weight="800">Lean Jira</text><text x="490" y="74" fill="rgba(255,255,255,.5)" font-size="12">built-in Scrum tooling</text>
+<text x="490" y="162" fill="#60A5FA" font-size="16" font-weight="800">Lean Jira</text><text x="490" y="184" fill="rgba(255,255,255,.5)" font-size="12">configurable at scale</text>
+<text x="422" y="272" fill="#34D399" font-size="16" font-weight="800">Lean Trello</text><text x="422" y="292" fill="rgba(255,255,255,.5)" font-size="11">simple and visual</text>
+<text x="557" y="272" fill="rgba(255,255,255,.75)" font-size="14" font-weight="800">Either</text><text x="557" y="292" fill="rgba(255,255,255,.5)" font-size="11">trial both</text>
+<g fill="rgba(255,255,255,.6)" font-size="12" font-weight="700"><text x="320" y="48">yes</text><text x="320" y="158">yes</text><text x="320" y="268">yes</text><text x="165" y="114">no</text><text x="165" y="224">no</text><text x="557" y="234">no</text></g>
+</g>
+<g stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none"><path d="M280 55 L356 55"/><path d="M280 165 L356 165"/><path d="M280 275 L356 275"/><path d="M150 90 L150 126"/><path d="M150 200 L150 236"/><path d="M280 300 Q420 325 557 312"/></g>
+</svg>
+<figcaption style="font-size:13px;color:rgba(255,255,255,.45);margin-top:8px;text-align:center">A quick way to narrow the choice. It is a starting point, not a rule: many teams use both, for different kinds of work.</figcaption>
+</figure>
+<h3>Trello is a good fit when</h3>
+<ul>
+<li>The team is small and the process is a simple flow of to do, doing and done.</li>
+<li>Non-engineers, such as marketing, design or clients, need to use the board.</li>
+<li>You want something running today, with no admin.</li>
+<li>Reporting needs are light.</li>
+</ul>
+<h3>Jira is a good fit when</h3>
+<ul>
+<li>The team runs Scrum with sprints, estimates and an ordered backlog.</li>
+<li>You have several teams and need consistent workflows and cross-project reports.</li>
+<li>You need detailed permissions or integration with development tools.</li>
+<li>You expect to grow and would rather not migrate later.</li>
+</ul>
+<p>For startups, our guide to <a href="/blog/project-management-for-startups/">project management for startups</a> covers how much process to add at each stage. If you are also looking at Linear, see <a href="/blog/jira-vs-linear/">Jira vs Linear</a>.</p>
+
+<h2 id="migrating">Moving from Trello to Jira</h2>
+<p>Many teams start in Trello and move to Jira as they grow. Jira has a built-in importer for Trello boards. To make the move smooth:</p>
+<ol class="step-list">
+<li><div class="step-content"><strong>Design the workflow first</strong><span>Decide your statuses, issue types and whether you use Scrum or Kanban before importing anything.</span></div></li>
+<li><div class="step-content"><strong>Clean up the board</strong><span>Archive finished and abandoned cards. Migrate active work, not history.</span></div></li>
+<li><div class="step-content"><strong>Map lists to statuses</strong><span>Trello lists usually become Jira statuses; labels can become labels or components.</span></div></li>
+<li><div class="step-content"><strong>Run in parallel briefly</strong><span>Keep Trello read-only for a week or two so people can find old context.</span></div></li>
+</ol>
+
+<h2 id="projiq">Where Projiq fits</h2>
+<p>If Trello feels too light for your sprints but Jira feels like more configuration than you need, Projiq sits between them. It was built for engineering teams and combines sprint boards, Kanban, a backlog, epics, timelines and roadmaps in one product, with role-based access control and real-time updates. Projiq is newer than both, so it has a smaller integration library and no plugin marketplace, which is worth weighing honestly.</p>
+<p>Repository integrations with GitHub, GitLab and Bitbucket, and webhooks to Slack, Microsoft Teams or Discord, are available on the Professional plan and above.</p>
+<div class="art-cta"><h3>Sprints without the setup</h3><p>Run sprints, Kanban and roadmaps on a live board built for engineering teams, at one flat price for your whole team.</p><a href="https://app.projiq.app/register-org">Start your free trial</a></div><section class="faq-block"><h2 id="faq">Frequently asked questions</h2><details class="faq-entry"><summary>Is Trello or Jira better for software development?</summary><div class="faq-ans">For software teams that run Scrum with sprints, estimates and a structured backlog, Jira is usually the better fit because those features are built in. Trello works well for small teams with a simple Kanban flow, side projects, or mixed technical and non-technical teams who value simplicity over reporting.</div></details><details class="faq-entry"><summary>Are Trello and Jira made by the same company?</summary><div class="faq-ans">Yes. Jira was created by Atlassian and first released in 2002. Atlassian acquired Trello in 2017. The two products remain separate, with different pricing and different target users.</div></details><details class="faq-entry"><summary>How much do Trello and Jira cost?</summary><div class="faq-ans">As of December 2026, Trello's Free plan covers up to 10 collaborators per Workspace, Standard is $5 per user per month billed annually, Premium is $10, and Enterprise is $17.50. Jira Free covers up to 10 users, and Atlassian's pricing page lists Standard at $8.48 and Premium at $15.56 per user per month, with Enterprise billed annually. Check the official pricing pages, as prices change and depend on team size and billing.</div></details><details class="faq-entry"><summary>Can Trello do sprints?</summary><div class="faq-ans">Not natively in the way Jira does. Teams can model sprints in Trello with lists, labels, due dates and Power-Ups, and some add estimation through Power-Ups. But there is no built-in sprint backlog, sprint planning flow or sprint report, so it takes more manual work as the team grows.</div></details><details class="faq-entry"><summary>Can you move from Trello to Jira later?</summary><div class="faq-ans">Yes. Jira offers an importer for Trello boards, and moving is common when a team adopts Scrum or grows. Plan the move: decide your Jira workflow and issue types first, clean up old cards, and migrate active work rather than every archived card.</div></details><details class="faq-entry"><summary>Is Jira too complex for a small team?</summary><div class="faq-ans">It can be if you enable every feature. Jira works well for small teams when you start with a team-managed project, the default workflow and a simple board, and add configuration only when a real need appears. The complexity people complain about usually comes from years of accumulated customisation.</div></details></section><h2 id="sources">Sources and further reading</h2><p>Prices and plan limits were checked on the official pricing pages in December 2026. The decision guide and migration steps are Projiq's editorial guidance.</p><ul><li><a href="https://trello.com/pricing">Trello: Pricing</a></li><li><a href="https://www.atlassian.com/software/jira/pricing">Atlassian: Jira pricing</a></li><li>Atlassian: Trello acquisition announcement (January 2017)</li><li>Atlassian Support: importing data from Trello into Jira</li><li><a href="https://scrumguides.org/scrum-guide.html">Schwaber and Sutherland: The Scrum Guide (2020)</a></li></ul></article><aside class="art-sidebar"><div class="sb-card"><h4>On this page</h4><ul class="toc-list"><li><a href="#summary">The short answer</a></li><li><a href="#overview">At a glance</a></li><li><a href="#pricing">Pricing and plan limits</a></li><li><a href="#agile">Sprints and backlog</a></li><li><a href="#ease">Ease of use</a></li><li><a href="#reporting">Reporting</a></li><li><a href="#integrations">Integrations</a></li><li><a href="#permissions">Permissions and scale</a></li><li><a href="#who">Which to choose</a></li><li><a href="#migrating">Moving from Trello to Jira</a></li><li><a href="#projiq">Where Projiq fits</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></div><div class="sb-card"><h4>Related articles</h4><ul class="toc-list"><li><a href="/blog/jira-vs-linear/">Jira vs Linear</a></li><li><a href="/blog/best-project-management-software/">Best project management software</a></li><li><a href="/blog/kanban-vs-scrum/">Kanban vs Scrum</a></li></ul></div></aside></div></main>
+<footer class="b-footer">
+  <div class="b-footer-inner">
+    <div class="b-footer-grid">
+      <div class="b-footer-brand">
+        <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+        <p>Project management built for engineering organizations. Sprints, boards, timelines, and real-time collaboration — one plan for your whole org.</p>
+        <div class="b-social" style="display:flex;gap:10px;margin-top:16px"><a href="https://www.linkedin.com/company/projiqapp/" target="_blank" rel="noopener" aria-label="Projiq on LinkedIn" title="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/@ProjiQApp" target="_blank" rel="noopener" aria-label="Projiq on YouTube" title="YouTube" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/projiq.app/" target="_blank" rel="noopener" aria-label="Projiq on Instagram" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></div>
+      </div>
+      <div class="b-footer-col">
+        <h5>Product</h5>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#security">Security</a>
+        <a href="https://app.projiq.app/login">Sign In</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Blog</h5>
+        <a href="/blog/">All Articles</a>
+        <a href="/blog/ai-agents-engineering/">AI Agents 2026</a>
+        <a href="/blog/best-ai-coding-tools/">AI Coding Tools</a>
+        <a href="/blog/reduce-context-switching/">Context Switching</a>
+        <a href="/blog/dora-metrics/">DORA Metrics</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Alternatives</h5>
+        <a href="/jira-alternative/">Jira Alternative</a>
+        <a href="/linear-alternative/">Linear Alternative</a>
+        <a href="/asana-alternative/">Asana Alternative</a>
+        <a href="https://app.projiq.app/register-org">Free Trial</a>
+      </div>
+    </div>
+    <div class="b-footer-bottom">
+      <span class="b-footer-copy">© 2026 Projiq. All rights reserved.</span>
+      <a href="https://www.linkedin.com/company/porjiq-app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.38);font-size:12px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#2DD4BF'" onmouseout="this.style.color='rgba(255,255,255,.38)'"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      <span class="b-footer-copy">Built for engineering organizations.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var prog=document.getElementById('prog');
+  window.addEventListener('scroll',function(){
+    var d=document.documentElement;
+    var pct=(d.scrollTop||document.body.scrollTop)/(d.scrollHeight-d.clientHeight||1)*100;
+    prog.style.width=Math.min(pct,100)+'%';
+  },{passive:true});
+  var links=document.querySelectorAll('.art-sidebar .sb-card:first-child .toc-list a');
+  var heads=Array.from(links).map(function(l){
+    var id=l.getAttribute('href').replace('#','');
+    return document.getElementById(id);
+  }).filter(Boolean);
+  window.addEventListener('scroll',function(){
+    var top=window.scrollY+100;
+    var cur=heads[0];
+    heads.forEach(function(h){if(h&&h.offsetTop<=top)cur=h;});
+    links.forEach(function(l){l.classList.toggle('active',cur&&l.getAttribute('href')==='#'+cur.id);});
+  },{passive:true});
+})();
+</script>
+<style>.back-top{position:fixed;bottom:32px;right:32px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#14B8A6,#3B82F6);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,box-shadow .2s;z-index:500;box-shadow:0 4px 18px rgba(20,184,166,.40)}.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}.back-top:hover{box-shadow:0 6px 28px rgba(20,184,166,.60)}.back-top svg{display:block}@media(max-width:600px){.back-top{bottom:20px;right:20px;width:42px;height:42px}}</style>
+<button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4 9l5-5 5 5"/></svg></button>
+<script>var _bt=document.getElementById('back-top');window.addEventListener('scroll',function(){_bt.classList.toggle('visible',window.scrollY>320)},{passive:true});</script>
+</body>
+</html>

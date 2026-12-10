@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Build a Project Risk Register for Software Teams | Projiq Blog</title>
+<meta name="description" content="A practical guide to project risk registers for software teams: the columns you need, how to write and score risks, response strategies, a worked example and a weekly review routine.">
+<link rel="canonical" href="https://projiq.app/blog/risk-register/">
+<meta property="og:title" content="How to Build a Project Risk Register for Software Teams">
+<meta property="og:description" content="A practical guide to project risk registers for software teams: the columns you need, how to write and score risks, response strategies, a worked example and a weekly review routine.">
+<meta property="og:image" content="https://projiq.app/og.png">
+<meta property="og:url" content="https://projiq.app/blog/risk-register/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-03-09">
+<meta property="article:author" content="Projiq Team">
+<meta property="article:section" content="Project Management">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Build a Project Risk Register for Software Teams">
+<meta name="twitter:image" content="https://projiq.app/og.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Build a Project Risk Register for Software Teams","description":"A practical guide to project risk registers for software teams: the columns you need, how to write and score risks, response strategies, a worked example and a weekly review routine.","author":{"@type":"Organization","name":"Projiq Team"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2027-03-09","dateModified":"2027-03-09","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/risk-register/"},"image":"https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projiq.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://projiq.app/blog/"},{"@type":"ListItem","position":3,"name":"Project Risk Register","item":"https://projiq.app/blog/risk-register/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a risk register in software development?","acceptedAnswer":{"@type":"Answer","text":"A risk register is a shared list of things that might go wrong on a project, with how likely each one is, how much damage it would do, who owns it, and what the team is doing about it. In software teams it usually covers delivery risks such as dependencies, unclear requirements, key-person risk, security and third-party changes."}},{"@type":"Question","name":"What columns should a risk register have?","acceptedAnswer":{"@type":"Answer","text":"A practical minimum is: ID, risk statement, category, likelihood, impact, score, owner, response, trigger or early warning sign, status and date last reviewed. Add more only if someone will actually use the extra field."}},{"@type":"Question","name":"What is the difference between a risk and an issue?","acceptedAnswer":{"@type":"Answer","text":"A risk is something that might happen in the future. An issue is something that is already happening and needs action now. When a risk materialises, close or update the risk and create an issue or incident to deal with the problem."}},{"@type":"Question","name":"How often should a project risk register be reviewed?","acceptedAnswer":{"@type":"Answer","text":"Review the top risks in a short slot every week or every sprint, and do a full pass at major milestones or when scope, people or deadlines change. A register that is only opened at the kickoff and the postmortem is not doing its job."}},{"@type":"Question","name":"Who owns the risk register?","acceptedAnswer":{"@type":"Answer","text":"One person, usually the project manager, delivery lead or engineering manager, keeps the register tidy and runs the review. Each individual risk has its own owner, who is the person best placed to watch for it and carry out the response, not automatically the most senior person."}},{"@type":"Question","name":"How do you score risks without false precision?","acceptedAnswer":{"@type":"Answer","text":"Use a simple 1 to 5 scale for likelihood and impact, write down what each number means for your project, and multiply them. The score is only for sorting. Two risks scoring 12 and 15 are both serious; do not spend time debating the difference."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#030812;color:#F1F5F9;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.prog{position:fixed;top:60px;left:0;height:3px;background:linear-gradient(90deg,#14B8A6,#06B6D4,#3B82F6);width:0;z-index:300;transition:width .08s linear}
+
+.b-nav{position:sticky;top:0;z-index:200;background:rgba(3,8,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.b-nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center}
+.b-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#F1F5F9;flex-shrink:0}
+.b-logo-mark{flex-shrink:0;display:block}.b-dot-app{color:#06B6D4}
+.b-nav-links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.b-nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.55);transition:color .2s}
+.b-nav-links a:hover,.b-nav-links a.active{color:#F1F5F9}
+.b-nav-cta{background:linear-gradient(90deg,#3B82F6,#8B5CF6);color:#fff;padding:8px 20px;border-radius:9px;font-size:13px;font-weight:700;flex-shrink:0;transition:opacity .2s}
+.b-nav-cta:hover{opacity:.86}
+
+.b-crumb{max-width:1200px;margin:0 auto;padding:28px 24px 0;display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.35);flex-wrap:wrap}
+.b-crumb a{color:rgba(255,255,255,.38);transition:color .2s}
+.b-crumb a:hover{color:#14B8A6}
+.b-crumb-sep{color:rgba(255,255,255,.18)}
+
+.art-wrap{max-width:1200px;margin:0 auto;padding:32px 24px 0}
+.art-header{margin-bottom:44px}
+.art-cat{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(20,184,166,.11);border:1px solid rgba(20,184,166,.28);color:#2DD4BF;margin-bottom:18px}
+.art-header h1{font-size:clamp(30px,4.5vw,50px);font-weight:900;line-height:1.15;letter-spacing:-1px;margin-bottom:22px}
+.art-meta{display:flex;align-items:center;gap:22px;color:rgba(255,255,255,.35);font-size:13px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+
+.art-layout{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:start}
+
+.art-body{min-width:0;overflow-wrap:break-word;word-break:break-word;font-size:17px;line-height:1.80;color:rgba(255,255,255,.78);padding-bottom:60px}
+.art-body p{margin-bottom:22px}
+.art-body h2{font-size:26px;font-weight:800;color:#F1F5F9;margin:48px 0 16px;letter-spacing:-.3px;line-height:1.3}
+.art-body h3{font-size:19px;font-weight:700;color:#F1F5F9;margin:28px 0 12px;letter-spacing:-.1px}
+.art-body ul,.art-body ol{margin:0 0 22px 22px}
+.art-body li{margin-bottom:9px;color:rgba(255,255,255,.72)}
+.art-body ul li::marker{color:#14B8A6}
+.art-body ol li::marker{color:#2DD4BF;font-weight:700}
+.art-body strong{color:#F1F5F9;font-weight:700}
+.art-body a{color:#2DD4BF;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(45,212,191,.4);transition:text-decoration-color .2s}
+.art-body a:hover{text-decoration-color:#2DD4BF}
+blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,184,166,.06);border-radius:0 10px 10px 0;margin:28px 0;font-style:italic;color:rgba(255,255,255,.72);font-size:16px}
+.tip-box{background:rgba(20,184,166,.07);border:1px solid rgba(20,184,166,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.tip-box b{color:#2DD4BF;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.warn-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.warn-box b{color:#FBBF24;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.hot-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.22);border-radius:12px;padding:20px 22px;margin:28px 0}
+.hot-box b{color:#F87171;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.info-box{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.info-box b{color:#60A5FA;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+
+/* Agent type cards */
+.agent-card{background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:30px;margin:36px 0;position:relative;overflow:hidden}
+.agent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.agent-card.coding::before{background:linear-gradient(90deg,#14B8A6,#06B6D4)}
+.agent-card.testing::before{background:linear-gradient(90deg,#8B5CF6,#A78BFA)}
+.agent-card.devops::before{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.agent-card.review::before{background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+.agent-card.docs::before{background:linear-gradient(90deg,#10B981,#34D399)}
+
+.agent-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.agent-emoji{font-size:28px;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-info h3{font-size:20px;font-weight:800;color:#F1F5F9;margin:0 0 4px;letter-spacing:-.2px}
+.agent-info .agent-tagline{font-size:13px;color:rgba(255,255,255,.42)}
+.agent-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.3px;margin-left:auto;white-space:nowrap}
+.badge-mature{background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28);color:#2DD4BF}
+.badge-emerging{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#FBBF24}
+.badge-early{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.45)}
+
+.agent-body p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.72;margin-bottom:16px}
+.examples-list{background:rgba(255,255,255,.03);border-radius:10px;padding:16px 18px;margin:14px 0}
+.examples-list h5{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.30);margin-bottom:10px}
+.examples-list ul{margin:0 0 0 16px}
+.examples-list li{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:6px}
+.examples-list li::marker{color:#14B8A6}
+.tools-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tool-chip{background:rgba(20,184,166,.10);border:1px solid rgba(20,184,166,.22);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;color:#2DD4BF}
+
+/* Comparison table */
+.cmp-table-wrap{overflow-x:auto;margin:28px 0;border-radius:12px;border:1px solid rgba(255,255,255,.07)}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.cmp-table th{background:rgba(20,184,166,.10);color:#2DD4BF;padding:12px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.cmp-table th:first-child{color:rgba(255,255,255,.45);min-width:160px}
+.cmp-table td{padding:11px 14px;border-top:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.65);vertical-align:middle;line-height:1.45;font-size:13px}
+.cmp-table td:first-child{color:rgba(255,255,255,.42);font-weight:600;font-size:12px;white-space:nowrap}
+.cmp-table tr:hover td{background:rgba(255,255,255,.02)}
+.check{color:#34D399}
+.cross{color:#F87171}
+.partial{color:#FBBF24}
+
+/* Verdict grid */
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.verdict-card{background:rgba(10,22,40,.7);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px}
+.verdict-card .v-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+.verdict-card .v-title{font-size:15px;font-weight:700;color:#F1F5F9;margin-bottom:6px}
+.verdict-card .v-desc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.6}
+
+/* Steps */
+.step-list{counter-reset:steps;list-style:none;margin:0 0 22px;padding:0}
+.step-list li{counter-increment:steps;display:flex;gap:16px;margin-bottom:20px;align-items:flex-start}
+.step-list li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;border-radius:50%;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.30);color:#2DD4BF;font-size:13px;font-weight:800;margin-top:1px}
+.step-content strong{display:block;color:#F1F5F9;font-size:16px;font-weight:700;margin-bottom:5px}
+.step-content span{font-size:14px;color:rgba(255,255,255,.55);line-height:1.65}
+
+.art-cta{background:linear-gradient(135deg,rgba(20,184,166,.13),rgba(59,130,246,.08));border:1px solid rgba(20,184,166,.22);border-radius:16px;padding:36px;text-align:center;margin:44px 0}
+.art-cta h3{font-size:22px;font-weight:800;margin-bottom:10px}
+.art-cta p{color:rgba(255,255,255,.52);font-size:15px;margin-bottom:22px;line-height:1.6}
+.art-cta a{display:inline-block;background:linear-gradient(90deg,#14B8A6,#3B82F6);color:#fff;padding:12px 28px;border-radius:9px;font-size:14px;font-weight:700;transition:opacity .2s}
+.art-cta a:hover{opacity:.86;text-decoration:none}
+
+.art-sidebar{position:sticky;top:80px}
+.sb-card{background:rgba(10,22,40,.8);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px;margin-bottom:18px}
+.sb-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:16px}
+.toc-list{list-style:none;padding:0}
+.toc-list li{margin-bottom:9px}
+.toc-list a{font-size:13px;color:rgba(255,255,255,.45);display:block;padding-left:10px;border-left:1px solid rgba(255,255,255,.08);line-height:1.5;transition:color .18s,border-color .18s}
+.toc-list a:hover,.toc-list a.active{color:#2DD4BF;border-left-color:#14B8A6;text-decoration:none}
+.rel-post{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start}
+.rel-icon{width:38px;height:38px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rel-post a{font-size:13px;font-weight:600;color:rgba(255,255,255,.65);line-height:1.4;transition:color .2s;display:block;margin-bottom:3px}
+.rel-post a:hover{color:#2DD4BF;text-decoration:none}
+.rel-cat{font-size:11px;color:rgba(255,255,255,.28)}
+
+.b-footer{background:#020810;border-top:1px solid rgba(255,255,255,.07);padding:56px 24px 32px}
+.b-footer-inner{max-width:1200px;margin:0 auto}
+.b-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.b-footer-brand p{color:rgba(255,255,255,.38);font-size:13px;line-height:1.7;margin-top:14px;max-width:230px}
+.b-footer-col h5{color:#F1F5F9;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.b-footer-col a{display:block;color:rgba(255,255,255,.38);font-size:13px;margin-bottom:9px;transition:color .2s}
+.b-footer-col a:hover{color:#2DD4BF}
+.b-footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
+
+@media(max-width:900px){.art-layout{grid-template-columns:1fr}.art-sidebar{display:none}.verdict-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.b-nav-links{display:none}.b-nav-cta{margin-left:auto}.art-header h1{font-size:28px}.art-body{font-size:16px}.b-footer-grid{grid-template-columns:1fr;gap:24px}.agent-card{padding:20px}}
+
+.faq-block{margin:44px 0}
+.faq-block h2{font-size:26px;font-weight:800;color:#F1F5F9;margin-bottom:22px;letter-spacing:-.3px}
+.faq-entry{border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:10px;overflow:hidden;background:rgba(10,22,40,.6)}
+.faq-entry summary{padding:17px 22px;font-size:15px;font-weight:700;color:#F1F5F9;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.4}
+.faq-entry summary::-webkit-details-marker{display:none}
+.faq-entry summary::after{content:'+';color:#2DD4BF;font-size:18px;font-weight:400;flex-shrink:0;transition:transform .2s}
+.faq-entry[open] summary::after{transform:rotate(45deg)}
+.faq-entry[open]{border-color:rgba(20,184,166,.22)}
+.faq-ans{padding:0 22px 18px;font-size:14px;color:rgba(255,255,255,.62);line-height:1.75}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<nav class="b-nav">
+  <div class="b-nav-inner">
+    <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+    <div class="b-nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/blog/" class="active">Blog</a>
+    </div>
+    <a href="https://app.projiq.app/register-org" class="b-nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<div class="b-crumb">
+  <a href="/">Home</a><span class="b-crumb-sep">›</span>
+  <a href="/blog/">Blog</a><span class="b-crumb-sep">›</span>
+  <span>Project Risk Register</span>
+</div>
+
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Project Management</span><h1>How to Build a Project Risk Register for Software Teams</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2027-03-09">March 9, 2027</time></span><span>11 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<p>Most software projects that slip do not fail because of something nobody could have predicted. They fail because of something one person was quietly worried about in week two: the vendor API that "might" change, the migration nobody has rehearsed, the one engineer who understands billing. The worry existed. It just never made it onto a page where the team could act on it.</p>
+<p>A <strong>risk register</strong> is that page. Done well, it is a short, living list that takes ten minutes a week and turns vague unease into owned actions. Done badly, it is a spreadsheet filled in at kickoff and never opened again.</p>
+<p>This guide shows how to build the useful kind for a software team: the columns you need, how to write a risk so it can be acted on, a simple scoring scale, a worked example with four real-world risks, and a review routine that fits inside your existing sprint rhythm. All numbers in the examples are illustrative.</p>
+
+<h2 id="what">What a risk register is (and is not)</h2>
+<p>A risk register records <strong>uncertain future events</strong> that would affect your project's goals if they happened. For each one it captures how likely it is, how bad it would be, who is watching it, and what you are doing about it.</p>
+<p>It helps to be clear about what does not belong there:</p>
+<ul>
+<li><strong>Issues</strong> are problems that are already happening. The staging environment is down today: that is an issue, and it goes on the board as work, not in the register.</li>
+<li><strong>Tasks</strong> are planned work. "Write migration script" is a task. "Migration script corrupts customer records" is a risk.</li>
+<li><strong>General worries</strong> such as "the project is complex" are too vague to own. If you cannot name a response, rewrite it until you can.</li>
+</ul>
+<p>Engineering teams already manage risk informally in <a href="/blog/sprint-planning-guide/">sprint planning</a>, design reviews and standups. The register does not replace those conversations. It makes sure the important points survive past the meeting and have a named person attached.</p>
+
+<h2 id="columns">The columns you actually need</h2>
+<p>Resist the urge to build a 25-column template. Every extra field is one more thing people skip. This set covers almost every software project:</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Column</th><th>What goes in it</th></tr></thead>
+<tbody>
+<tr><td>ID</td><td>A short reference, such as R1, so people can talk about it</td></tr>
+<tr><td>Risk statement</td><td>Cause, event and effect in one sentence (see below)</td></tr>
+<tr><td>Category</td><td>Technical, dependency, people, scope, security, operational</td></tr>
+<tr><td>Likelihood (1 to 5)</td><td>How likely it is to happen before the project ends</td></tr>
+<tr><td>Impact (1 to 5)</td><td>How much damage it would do to scope, date, cost or quality</td></tr>
+<tr><td>Score</td><td>Likelihood × impact, used only for sorting</td></tr>
+<tr><td>Owner</td><td>One named person who watches the risk and drives the response</td></tr>
+<tr><td>Response</td><td>Avoid, reduce, transfer or accept, plus the concrete actions</td></tr>
+<tr><td>Trigger</td><td>The early warning sign that tells you it is starting to happen</td></tr>
+<tr><td>Status and last reviewed</td><td>Open, monitoring, closed or occurred, and a date</td></tr>
+</tbody></table></div>
+<div class="tip-box"><b>The trigger column is the one most teams skip</b>A trigger turns a risk from something you worry about into something you can watch. "No response from the vendor's support team within five working days" is a trigger. Without one, nobody knows when to act.</div>
+
+<h2 id="writing">How to write a risk statement</h2>
+<p>A useful risk statement has three parts: a <strong>cause</strong> (a fact today), an <strong>event</strong> (the uncertain thing that might happen) and an <strong>effect</strong> (what it does to the project). A simple pattern is:</p>
+<p><strong>"Because of [cause], [event] may happen, which would [effect]."</strong></p>
+<p>Compare these two versions:</p>
+<ul>
+<li><strong>Weak:</strong> "Third-party API risk."</li>
+<li><strong>Strong:</strong> "Because our payment provider has announced the end of its v1 API, our checkout may stop working before we finish migrating, which would block all new subscriptions."</li>
+</ul>
+<p>The strong version tells you what to watch (the provider's timeline), what to do (migrate early, test against v2) and why it matters (revenue). It also makes scoring much easier, because everyone is scoring the same thing.</p>
+<h3>Where software risks usually come from</h3>
+<p>If the team is staring at a blank register, walk through these categories in a 30-minute session at the start of the project:</p>
+<ul>
+<li><strong>Dependencies:</strong> other teams, vendors, APIs, open-source libraries, app store reviews, legal or security sign-off.</li>
+<li><strong>Technical unknowns:</strong> new technology, performance at scale, data migrations, integration with legacy systems.</li>
+<li><strong>People:</strong> key-person knowledge, planned leave, hiring that has not happened yet, a team split across too many projects.</li>
+<li><strong>Scope:</strong> vague requirements, stakeholders who disagree, a fixed date with growing scope.</li>
+<li><strong>Security and compliance:</strong> personal data, access control, audits, regulatory deadlines.</li>
+<li><strong>Operational:</strong> rollout and rollback plans, on-call cover at launch, monitoring that does not exist yet.</li>
+</ul>
+<p>Ask each person privately to write down the three things most likely to sink the project, then combine the lists. People share more honestly when they do not have to say it out loud first.</p>
+
+<h2 id="scoring">Scoring likelihood and impact</h2>
+<p>Use a 1 to 5 scale for both, and write down what each number means for <em>your</em> project. Without definitions, one person's 4 is another person's 2.</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Score</th><th>Likelihood</th><th>Impact (example definitions)</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Very unlikely</td><td>Minor inconvenience, absorbed within a sprint</td></tr>
+<tr><td>2</td><td>Unlikely</td><td>A few days of slip or a small scope cut</td></tr>
+<tr><td>3</td><td>Possible</td><td>One to two weeks of slip, or a visible feature cut</td></tr>
+<tr><td>4</td><td>Likely</td><td>Misses the release date or a key commitment</td></tr>
+<tr><td>5</td><td>Almost certain</td><td>Project fails, data loss, security breach or major customer impact</td></tr>
+</tbody></table></div>
+<p>Multiply the two to get a score from 1 to 25, then plot it on a heat map so the whole team can see where attention belongs.</p>
+<figure style="margin:32px 0;background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px 18px 12px">
+<svg viewBox="0 0 640 345" width="100%" role="img" aria-label="Five by five risk heat map. Likelihood from 1 to 5 runs up the vertical axis and impact from 1 to 5 along the horizontal axis. Each cell shows likelihood times impact. Scores 1 to 3 are green, low; 4 to 7 are blue, moderate; 8 to 14 are amber, high; 15 to 25 are red, critical. Example risks are plotted: R1, the payment API deprecation, at likelihood 4 and impact 4, score 16; R2, data loss in the migration, at likelihood 2 and impact 5, score 10; R3, the only engineer who knows billing leaving, at likelihood 4 and impact 3, score 12; R4, a design system delay, at likelihood 2 and impact 2, score 4.">
+<rect x="90" y="20" width="96" height="48" rx="10" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.40)"/><text x="138" y="50" fill="#60A5FA" font-size="15" font-weight="800" text-anchor="middle">5</text><rect x="194" y="20" width="96" height="48" rx="10" fill="rgba(245,158,11,.14)" stroke="rgba(245,158,11,.45)"/><text x="242" y="50" fill="#FBBF24" font-size="15" font-weight="800" text-anchor="middle">10</text><rect x="298" y="20" width="96" height="48" rx="10" fill="rgba(239,68,68,.16)" stroke="rgba(239,68,68,.45)"/><text x="346" y="50" fill="#F87171" font-size="15" font-weight="800" text-anchor="middle">15</text><rect x="402" y="20" width="96" height="48" rx="10" fill="rgba(239,68,68,.16)" stroke="rgba(239,68,68,.45)"/><text x="450" y="50" fill="#F87171" font-size="15" font-weight="800" text-anchor="middle">20</text><rect x="506" y="20" width="96" height="48" rx="10" fill="rgba(239,68,68,.16)" stroke="rgba(239,68,68,.45)"/><text x="554" y="50" fill="#F87171" font-size="15" font-weight="800" text-anchor="middle">25</text><rect x="90" y="76" width="96" height="48" rx="10" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.40)"/><text x="138" y="106" fill="#60A5FA" font-size="15" font-weight="800" text-anchor="middle">4</text><rect x="194" y="76" width="96" height="48" rx="10" fill="rgba(245,158,11,.14)" stroke="rgba(245,158,11,.45)"/><text x="242" y="106" fill="#FBBF24" font-size="15" font-weight="800" text-anchor="middle">8</text><rect x="298" y="76" width="96" height="48" rx="10" fill="rgba(245,158,11,.14)" stroke="rgba(245,158,11,.45)"/><text x="346" y="106" fill="#FBBF24" font-size="15" font-weight="800" text-anchor="middle">12</text><rect x="402" y="76" width="96" height="48" rx="10" fill="rgba(239,68,68,.16)" stroke="rgba(239,68,68,.45)"/><text x="450" y="106" fill="#F87171" font-size="15" font-weight="800" text-anchor="middle">16</text><rect x="506" y="76" width="96" height="48" rx="10" fill="rgba(239,68,68,.16)" stroke="rgba(239,68,68,.45)"/><text x="554" y="106" fill="#F87171" font-size="15" font-weight="800" text-anchor="middle">20</text><rect x="90" y="132" width="96" height="48" rx="10" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.40)"/><text x="138" y="162" fill="#34D399" font-size="15" font-weight="800" text-anchor="middle">3</text><rect x="194" y="132" width="96" height="48" rx="10" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.40)"/><text x="242" y="162" fill="#60A5FA" font-size="15" font-weight="800" text-anchor="middle">6</text><rect x="298" y="132" width="96" height="48" rx="10" fill="rgba(245,158,11,.14)" stroke="rgba(245,158,11,.45)"/><text x="346" y="162" fill="#FBBF24" font-size="15" font-weight="800" text-anchor="middle">9</text><rect x="402" y="132" width="96" height="48" rx="10" fill="rgba(245,158,11,.14)" stroke="rgba(245,158,11,.45)"/><text x="450" y="162" fill="#FBBF24" font-size="15" font-weight="800" text-anchor="middle">12</text><rect x="506" y="132" width="96" height="48" rx="10" fill="rgba(239,68,68,.16)" stroke="rgba(239,68,68,.45)"/><text x="554" y="162" fill="#F87171" font-size="15" font-weight="800" text-anchor="middle">15</text><rect x="90" y="188" width="96" height="48" rx="10" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.40)"/><text x="138" y="218" fill="#34D399" font-size="15" font-weight="800" text-anchor="middle">2</text><rect x="194" y="188" width="96" height="48" rx="10" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.40)"/><text x="242" y="218" fill="#60A5FA" font-size="15" font-weight="800" text-anchor="middle">4</text><rect x="298" y="188" width="96" height="48" rx="10" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.40)"/><text x="346" y="218" fill="#60A5FA" font-size="15" font-weight="800" text-anchor="middle">6</text><rect x="402" y="188" width="96" height="48" rx="10" fill="rgba(245,158,11,.14)" stroke="rgba(245,158,11,.45)"/><text x="450" y="218" fill="#FBBF24" font-size="15" font-weight="800" text-anchor="middle">8</text><rect x="506" y="188" width="96" height="48" rx="10" fill="rgba(245,158,11,.14)" stroke="rgba(245,158,11,.45)"/><text x="554" y="218" fill="#FBBF24" font-size="15" font-weight="800" text-anchor="middle">10</text><rect x="90" y="244" width="96" height="48" rx="10" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.40)"/><text x="138" y="274" fill="#34D399" font-size="15" font-weight="800" text-anchor="middle">1</text><rect x="194" y="244" width="96" height="48" rx="10" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.40)"/><text x="242" y="274" fill="#34D399" font-size="15" font-weight="800" text-anchor="middle">2</text><rect x="298" y="244" width="96" height="48" rx="10" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.40)"/><text x="346" y="274" fill="#34D399" font-size="15" font-weight="800" text-anchor="middle">3</text><rect x="402" y="244" width="96" height="48" rx="10" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.40)"/><text x="450" y="274" fill="#60A5FA" font-size="15" font-weight="800" text-anchor="middle">4</text><rect x="506" y="244" width="96" height="48" rx="10" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.40)"/><text x="554" y="274" fill="#60A5FA" font-size="15" font-weight="800" text-anchor="middle">5</text><circle cx="484" cy="88" r="9" fill="#0A1628" stroke="#fff" stroke-opacity=".7"/><text x="484" y="92" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">R1</text><circle cx="588" cy="200" r="9" fill="#0A1628" stroke="#fff" stroke-opacity=".7"/><text x="588" y="204" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">R2</text><circle cx="380" cy="88" r="9" fill="#0A1628" stroke="#fff" stroke-opacity=".7"/><text x="380" y="92" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">R3</text><circle cx="276" cy="200" r="9" fill="#0A1628" stroke="#fff" stroke-opacity=".7"/><text x="276" y="204" fill="#fff" font-size="10" font-weight="700" text-anchor="middle">R4</text><g text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="12"><text x="138" y="312">1</text><text x="242" y="312">2</text><text x="346" y="312">3</text><text x="450" y="312">4</text><text x="554" y="312">5</text><text x="350" y="334">Impact →</text></g><g text-anchor="end" fill="rgba(255,255,255,.5)" font-size="12"><text x="80" y="49">5</text><text x="80" y="105">4</text><text x="80" y="161">3</text><text x="80" y="217">2</text><text x="80" y="273">1</text></g><text x="30" y="160" fill="rgba(255,255,255,.5)" font-size="12" text-anchor="middle" transform="rotate(-90 30 160)">Likelihood →</text>
+</svg>
+<figcaption style="font-size:13px;color:rgba(255,255,255,.45);margin-top:8px;text-align:center">A 5 × 5 heat map: score = likelihood × impact. The four example risks from the worked register are plotted as R1 to R4.</figcaption>
+</figure>
+<p>A common rule of thumb: anything scoring 15 or above gets an active response and is discussed every week; 8 to 14 gets a response plan and a trigger; below 8 is monitored. Pick thresholds that suit your team and keep them stable.</p>
+<p>Impact 5 risks deserve attention even when likelihood is low. A score of 5 for "we lose production data in the migration" is not comparable to a score of 5 for "a minor library update breaks a test". Many teams flag any impact-5 risk for explicit review regardless of the total.</p>
+
+<h2 id="responses">Choosing a response</h2>
+<p>Standard project management guidance, including PMI's PMBOK Guide, groups responses to threats into a few strategies. In plain terms:</p>
+<ul>
+<li><strong>Avoid:</strong> change the plan so the risk cannot happen. Drop the risky feature from this release, or choose a technology the team already knows.</li>
+<li><strong>Reduce (mitigate):</strong> lower the likelihood or the impact. Spike the unknown early, rehearse the migration on a copy of production, pair a second engineer with the key person, ship behind a feature flag.</li>
+<li><strong>Transfer:</strong> move the impact to someone better placed to carry it, such as a vendor with a support contract or a managed service with an uptime commitment. The risk does not disappear; it changes hands.</li>
+<li><strong>Accept:</strong> decide consciously to live with it, usually because the response would cost more than the risk. Write down the decision and, if useful, a fallback plan.</li>
+</ul>
+<p>The response should produce real work. If the response to R1 is "start the v2 migration in sprint 3", that becomes a story on the backlog with an owner and an estimate. A response that never turns into tickets is only a hope.</p>
+<div class="info-box"><b>Spikes are the engineer's favourite risk tool</b>A time-boxed spike that answers "can we do this at all?" in two days is often the cheapest way to cut the likelihood of a technical risk. Put the riskiest unknowns in the earliest sprints, while there is still time to change course.</div>
+
+<h2 id="example">A worked example</h2>
+<p>Here is a short register for an illustrative project: moving a SaaS product to a new billing system within one quarter.</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>ID</th><th>Risk</th><th>L</th><th>I</th><th>Score</th><th>Owner</th><th>Response</th><th>Trigger</th></tr></thead>
+<tbody>
+<tr><td>R1</td><td>Because the payment provider is retiring its v1 API, checkout may break before we migrate, blocking new subscriptions</td><td>4</td><td>4</td><td>16</td><td>Priya (backend lead)</td><td>Reduce: move v2 integration to sprint 2; contract tests against v2 sandbox</td><td>Provider announces a firm shutdown date</td></tr>
+<tr><td>R2</td><td>Because invoices are being migrated in bulk, records may be lost or duplicated, causing wrong charges</td><td>2</td><td>5</td><td>10</td><td>Marco (data engineer)</td><td>Reduce: two full rehearsals on a production copy; reconciliation script; rollback plan</td><td>Rehearsal totals differ from source</td></tr>
+<tr><td>R3</td><td>Because only one engineer knows the billing code, their absence could stall the project</td><td>4</td><td>3</td><td>12</td><td>Engineering manager</td><td>Reduce: pairing on every billing change; short architecture doc</td><td>Planned leave or resignation</td></tr>
+<tr><td>R4</td><td>Because the new plan page depends on the design system update, the UI may be delayed</td><td>2</td><td>2</td><td>4</td><td>Ana (frontend)</td><td>Accept: fall back to existing components if needed</td><td>Design system release slips past sprint 4</td></tr>
+</tbody></table></div>
+<p>Notice how each response is specific enough to become backlog work, and each trigger is something someone can actually observe. R3 is a classic engineering risk that rarely appears on formal registers but causes a lot of slipped projects. Writing it down makes it acceptable to talk about.</p>
+
+<h2 id="review">Keeping the register alive</h2>
+<p>The register is only useful if it changes. A routine that fits around a normal two-week sprint:</p>
+<ol class="step-list">
+<li><div class="step-content"><strong>Weekly, ten minutes</strong><span>Review only the risks scoring 8 or more. For each: has the trigger fired, is the response on track, has the score changed? Many teams do this at the end of one <a href="/blog/how-to-run-standup/">standup</a> a week.</span></div></li>
+<li><div class="step-content"><strong>At sprint planning</strong><span>Check that response actions due this sprint are in the sprint. Risk work competes for capacity like any other work.</span></div></li>
+<li><div class="step-content"><strong>At milestones and big changes</strong><span>Do a full pass when scope, team or date changes. New risks appear exactly when the plan moves.</span></div></li>
+<li><div class="step-content"><strong>When a risk occurs</strong><span>Mark it as occurred, create an issue or incident to handle it, and note what the warning signs looked like.</span></div></li>
+<li><div class="step-content"><strong>At the end</strong><span>Bring the register to the retrospective. Which risks happened? Which surprised you? Feed that into the next project's starting list. Our <a href="/blog/incident-postmortem-template/">postmortem template</a> works well for the ones that hurt.</span></div></li>
+</ol>
+<p>Share the top three risks in your regular status update. Stakeholders tend to trust a team that names its risks early far more than one that reports green until the week before the deadline.</p>
+
+<h2 id="mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Kickoff-only registers.</strong> Filled in once, never reviewed. If the last-reviewed dates are all the same, the register is dead.</li>
+<li><strong>Vague risks.</strong> "Timeline risk" and "resource risk" cannot be owned. Use the cause, event, effect pattern.</li>
+<li><strong>Owners who cannot act.</strong> Assigning every risk to the project sponsor feels safe but means nothing happens. The owner should be the person closest to the warning signs.</li>
+<li><strong>Responses that never become work.</strong> If the mitigation is not on the backlog, it will not happen.</li>
+<li><strong>Debating the score.</strong> The difference between 12 and 15 does not matter. Agree roughly and move on to the response.</li>
+<li><strong>Hiding risks from stakeholders.</strong> A risk shared early is a planning input. A risk discovered late is a broken promise.</li>
+<li><strong>Too many risks.</strong> Fifty open risks means none get attention. Merge duplicates and close what no longer applies; 10 to 20 active risks is plenty for most projects.</li>
+</ul>
+
+<h2 id="projiq">Track risks in Projiq</h2>
+<p>Projiq includes <strong>Risk</strong> as a built-in issue type alongside Story, Task, Bug, Epic and Incident, so risks can live in the same project as the work that responds to them. Give each risk an owner and a priority, and use threaded comments and @mentions to record score changes and decisions on the issue itself.</p>
+<p>Custom workflow statuses let you model a simple risk lifecycle, such as Open, Monitoring and Closed, and filtering the backlog by issue type gives you the register view for your weekly review. When a risk occurs, log an Incident issue in the same project and link the discussion back to the risk. Epics are available on the Professional plan and above.</p>
+<div class="art-cta"><h3>Keep risks next to the work</h3><p>Track risks, owners and mitigation tasks in the same project your team already plans in.</p><a href="https://app.projiq.app/register-org">Start your free trial</a></div>
+<section class="faq-block"><h2 id="faq">Frequently asked questions</h2><details class="faq-entry"><summary>What is a risk register in software development?</summary><div class="faq-ans">A risk register is a shared list of things that might go wrong on a project, with how likely each one is, how much damage it would do, who owns it, and what the team is doing about it. In software teams it usually covers delivery risks such as dependencies, unclear requirements, key-person risk, security and third-party changes.</div></details><details class="faq-entry"><summary>What columns should a risk register have?</summary><div class="faq-ans">A practical minimum is: ID, risk statement, category, likelihood, impact, score, owner, response, trigger or early warning sign, status and date last reviewed. Add more only if someone will actually use the extra field.</div></details><details class="faq-entry"><summary>What is the difference between a risk and an issue?</summary><div class="faq-ans">A risk is something that might happen in the future. An issue is something that is already happening and needs action now. When a risk materialises, close or update the risk and create an issue or incident to deal with the problem.</div></details><details class="faq-entry"><summary>How often should a project risk register be reviewed?</summary><div class="faq-ans">Review the top risks in a short slot every week or every sprint, and do a full pass at major milestones or when scope, people or deadlines change. A register that is only opened at the kickoff and the postmortem is not doing its job.</div></details><details class="faq-entry"><summary>Who owns the risk register?</summary><div class="faq-ans">One person, usually the project manager, delivery lead or engineering manager, keeps the register tidy and runs the review. Each individual risk has its own owner, who is the person best placed to watch for it and carry out the response, not automatically the most senior person.</div></details><details class="faq-entry"><summary>How do you score risks without false precision?</summary><div class="faq-ans">Use a simple 1 to 5 scale for likelihood and impact, write down what each number means for your project, and multiply them. The score is only for sorting. Two risks scoring 12 and 15 are both serious; do not spend time debating the difference.</div></details></section><h2 id="sources">Sources and further reading</h2><p>The template, scoring definitions, worked example and review routine are Projiq's editorial guidance; all scores are illustrative.</p><ul><li>Project Management Institute: <em>A Guide to the Project Management Body of Knowledge (PMBOK Guide)</em>, risk management guidance</li><li>ISO 31000:2018, Risk management: Guidelines (International Organization for Standardization)</li><li>Tom DeMarco and Timothy Lister: <em>Waltzing with Bears: Managing Risk on Software Projects</em> (Dorset House, 2003)</li><li>Barry W. Boehm: "Software Risk Management: Principles and Practices", <em>IEEE Software</em> (1991)</li><li><a href="https://scrumguides.org/scrum-guide.html">Schwaber and Sutherland: The Scrum Guide (2020)</a></li></ul></article><aside class="art-sidebar"><div class="sb-card"><h4>On this page</h4><ul class="toc-list"><li><a href="#what">What a risk register is</a></li><li><a href="#columns">The columns you need</a></li><li><a href="#writing">Writing a risk statement</a></li><li><a href="#scoring">Scoring likelihood and impact</a></li><li><a href="#responses">Choosing a response</a></li><li><a href="#example">A worked example</a></li><li><a href="#review">Keeping it alive</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#projiq">Track risks in Projiq</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></div><div class="sb-card"><h4>Related articles</h4><ul class="toc-list"><li><a href="/blog/incident-postmortem-template/">Incident postmortem template</a></li><li><a href="/blog/sprint-planning-guide/">Sprint planning guide</a></li><li><a href="/blog/technical-debt-management/">Technical debt management</a></li></ul></div></aside></div></main>
+<footer class="b-footer">
+  <div class="b-footer-inner">
+    <div class="b-footer-grid">
+      <div class="b-footer-brand">
+        <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+        <p>Project management built for engineering organizations. Sprints, boards, timelines, and real-time collaboration — one plan for your whole org.</p>
+        <div class="b-social" style="display:flex;gap:10px;margin-top:16px"><a href="https://www.linkedin.com/company/projiqapp/" target="_blank" rel="noopener" aria-label="Projiq on LinkedIn" title="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/@ProjiQApp" target="_blank" rel="noopener" aria-label="Projiq on YouTube" title="YouTube" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/projiq.app/" target="_blank" rel="noopener" aria-label="Projiq on Instagram" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></div>
+      </div>
+      <div class="b-footer-col">
+        <h5>Product</h5>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#security">Security</a>
+        <a href="https://app.projiq.app/login">Sign In</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Blog</h5>
+        <a href="/blog/">All Articles</a>
+        <a href="/blog/ai-agents-engineering/">AI Agents 2026</a>
+        <a href="/blog/best-ai-coding-tools/">AI Coding Tools</a>
+        <a href="/blog/reduce-context-switching/">Context Switching</a>
+        <a href="/blog/dora-metrics/">DORA Metrics</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Alternatives</h5>
+        <a href="/jira-alternative/">Jira Alternative</a>
+        <a href="/linear-alternative/">Linear Alternative</a>
+        <a href="/asana-alternative/">Asana Alternative</a>
+        <a href="https://app.projiq.app/register-org">Free Trial</a>
+      </div>
+    </div>
+    <div class="b-footer-bottom">
+      <span class="b-footer-copy">© 2026 Projiq. All rights reserved.</span>
+      <a href="https://www.linkedin.com/company/porjiq-app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.38);font-size:12px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#2DD4BF'" onmouseout="this.style.color='rgba(255,255,255,.38)'"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      <span class="b-footer-copy">Built for engineering organizations.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var prog=document.getElementById('prog');
+  window.addEventListener('scroll',function(){
+    var d=document.documentElement;
+    var pct=(d.scrollTop||document.body.scrollTop)/(d.scrollHeight-d.clientHeight||1)*100;
+    prog.style.width=Math.min(pct,100)+'%';
+  },{passive:true});
+  var links=document.querySelectorAll('.art-sidebar .sb-card:first-child .toc-list a');
+  var heads=Array.from(links).map(function(l){
+    var id=l.getAttribute('href').replace('#','');
+    return document.getElementById(id);
+  }).filter(Boolean);
+  window.addEventListener('scroll',function(){
+    var top=window.scrollY+100;
+    var cur=heads[0];
+    heads.forEach(function(h){if(h&&h.offsetTop<=top)cur=h;});
+    links.forEach(function(l){l.classList.toggle('active',cur&&l.getAttribute('href')==='#'+cur.id);});
+  },{passive:true});
+})();
+</script>
+<style>.back-top{position:fixed;bottom:32px;right:32px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#14B8A6,#3B82F6);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,box-shadow .2s;z-index:500;box-shadow:0 4px 18px rgba(20,184,166,.40)}.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}.back-top:hover{box-shadow:0 6px 28px rgba(20,184,166,.60)}.back-top svg{display:block}@media(max-width:600px){.back-top{bottom:20px;right:20px;width:42px;height:42px}}</style>
+<button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4 9l5-5 5 5"/></svg></button>
+<script>var _bt=document.getElementById('back-top');window.addEventListener('scroll',function(){_bt.classList.toggle('visible',window.scrollY>320)},{passive:true});</script>
+</body>
+</html>

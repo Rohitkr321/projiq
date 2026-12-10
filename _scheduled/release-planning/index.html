@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Release Planning in Agile: How to Plan Releases Without Fixed-Scope Promises | Projiq Blog</title>
+<meta name="description" content="How to plan agile releases with honest forecasts: choose a fixed date or fixed scope, size the release, forecast with a velocity range, and update the plan every sprint.">
+<link rel="canonical" href="https://projiq.app/blog/release-planning/">
+<meta property="og:title" content="Release Planning in Agile: How to Plan Releases Without Fixed-Scope Promises">
+<meta property="og:description" content="How to plan agile releases with honest forecasts: choose a fixed date or fixed scope, size the release, forecast with a velocity range, and update the plan every sprint.">
+<meta property="og:image" content="https://projiq.app/og.png">
+<meta property="og:url" content="https://projiq.app/blog/release-planning/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-03-19">
+<meta property="article:author" content="Projiq Team">
+<meta property="article:section" content="Agile">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Release Planning in Agile: How to Plan Releases Without Fixed-Scope Promises">
+<meta name="twitter:image" content="https://projiq.app/og.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Release Planning in Agile: How to Plan Releases Without Fixed-Scope Promises","description":"How to plan agile releases with honest forecasts: choose a fixed date or fixed scope, size the release, forecast with a velocity range, and update the plan every sprint.","author":{"@type":"Organization","name":"Projiq Team"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2027-03-19","dateModified":"2027-03-19","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/release-planning/"},"image":"https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projiq.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://projiq.app/blog/"},{"@type":"ListItem","position":3,"name":"Agile Release Planning","item":"https://projiq.app/blog/release-planning/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is release planning in Agile?","acceptedAnswer":{"@type":"Answer","text":"Release planning is the practice of deciding roughly what a team will deliver over the next several sprints and when, using the ordered backlog and the team's measured pace. Unlike a fixed project plan, an agile release plan gives a range, is updated every sprint, and treats either the date or the scope as flexible."}},{"@type":"Question","name":"Is release planning part of Scrum?","acceptedAnswer":{"@type":"Answer","text":"No. The 2020 Scrum Guide does not define a release planning event; it describes Sprint Planning, the Product Goal and an ordered Product Backlog. Many Scrum teams still do release planning as a complementary practice to forecast when larger goals will be ready."}},{"@type":"Question","name":"How do you forecast a release date with velocity?","acceptedAnswer":{"@type":"Answer","text":"Total the estimated size of the work in the release, then divide it by a range of recent velocities rather than a single average. Using the slowest and fastest of your last several sprints gives a best-case and worst-case number of sprints, which you communicate as a date range."}},{"@type":"Question","name":"What is the difference between a release plan and a product roadmap?","acceptedAnswer":{"@type":"Answer","text":"A roadmap shows goals and themes over months or quarters and explains why. A release plan is shorter term and more concrete: which backlog items are likely to ship in the next few sprints, with a forecast range based on the team's actual pace."}},{"@type":"Question","name":"Should you fix the date or the scope of a release?","acceptedAnswer":{"@type":"Answer","text":"Fix one and let the other flex. Fixed-date releases suit external events such as conferences, contracts or regulations; you then decide what scope fits. Fixed-scope releases suit work that is only valuable as a whole; you then forecast when it will be done. Fixing both, with fixed team size, usually means quality pays the price."}},{"@type":"Question","name":"How often should a release plan be updated?","acceptedAnswer":{"@type":"Answer","text":"Update it at the end of every sprint, using the newly completed work and current velocity. A quick update takes minutes and keeps the forecast honest. Share the updated range with stakeholders whenever it moves meaningfully."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#030812;color:#F1F5F9;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.prog{position:fixed;top:60px;left:0;height:3px;background:linear-gradient(90deg,#14B8A6,#06B6D4,#3B82F6);width:0;z-index:300;transition:width .08s linear}
+
+.b-nav{position:sticky;top:0;z-index:200;background:rgba(3,8,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.b-nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center}
+.b-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#F1F5F9;flex-shrink:0}
+.b-logo-mark{flex-shrink:0;display:block}.b-dot-app{color:#06B6D4}
+.b-nav-links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.b-nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.55);transition:color .2s}
+.b-nav-links a:hover,.b-nav-links a.active{color:#F1F5F9}
+.b-nav-cta{background:linear-gradient(90deg,#3B82F6,#8B5CF6);color:#fff;padding:8px 20px;border-radius:9px;font-size:13px;font-weight:700;flex-shrink:0;transition:opacity .2s}
+.b-nav-cta:hover{opacity:.86}
+
+.b-crumb{max-width:1200px;margin:0 auto;padding:28px 24px 0;display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.35);flex-wrap:wrap}
+.b-crumb a{color:rgba(255,255,255,.38);transition:color .2s}
+.b-crumb a:hover{color:#14B8A6}
+.b-crumb-sep{color:rgba(255,255,255,.18)}
+
+.art-wrap{max-width:1200px;margin:0 auto;padding:32px 24px 0}
+.art-header{margin-bottom:44px}
+.art-cat{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(20,184,166,.11);border:1px solid rgba(20,184,166,.28);color:#2DD4BF;margin-bottom:18px}
+.art-header h1{font-size:clamp(30px,4.5vw,50px);font-weight:900;line-height:1.15;letter-spacing:-1px;margin-bottom:22px}
+.art-meta{display:flex;align-items:center;gap:22px;color:rgba(255,255,255,.35);font-size:13px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+
+.art-layout{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:start}
+
+.art-body{min-width:0;overflow-wrap:break-word;word-break:break-word;font-size:17px;line-height:1.80;color:rgba(255,255,255,.78);padding-bottom:60px}
+.art-body p{margin-bottom:22px}
+.art-body h2{font-size:26px;font-weight:800;color:#F1F5F9;margin:48px 0 16px;letter-spacing:-.3px;line-height:1.3}
+.art-body h3{font-size:19px;font-weight:700;color:#F1F5F9;margin:28px 0 12px;letter-spacing:-.1px}
+.art-body ul,.art-body ol{margin:0 0 22px 22px}
+.art-body li{margin-bottom:9px;color:rgba(255,255,255,.72)}
+.art-body ul li::marker{color:#14B8A6}
+.art-body ol li::marker{color:#2DD4BF;font-weight:700}
+.art-body strong{color:#F1F5F9;font-weight:700}
+.art-body a{color:#2DD4BF;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(45,212,191,.4);transition:text-decoration-color .2s}
+.art-body a:hover{text-decoration-color:#2DD4BF}
+blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,184,166,.06);border-radius:0 10px 10px 0;margin:28px 0;font-style:italic;color:rgba(255,255,255,.72);font-size:16px}
+.tip-box{background:rgba(20,184,166,.07);border:1px solid rgba(20,184,166,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.tip-box b{color:#2DD4BF;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.warn-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.warn-box b{color:#FBBF24;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.hot-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.22);border-radius:12px;padding:20px 22px;margin:28px 0}
+.hot-box b{color:#F87171;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.info-box{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.info-box b{color:#60A5FA;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+
+/* Agent type cards */
+.agent-card{background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:30px;margin:36px 0;position:relative;overflow:hidden}
+.agent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.agent-card.coding::before{background:linear-gradient(90deg,#14B8A6,#06B6D4)}
+.agent-card.testing::before{background:linear-gradient(90deg,#8B5CF6,#A78BFA)}
+.agent-card.devops::before{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.agent-card.review::before{background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+.agent-card.docs::before{background:linear-gradient(90deg,#10B981,#34D399)}
+
+.agent-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.agent-emoji{font-size:28px;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-info h3{font-size:20px;font-weight:800;color:#F1F5F9;margin:0 0 4px;letter-spacing:-.2px}
+.agent-info .agent-tagline{font-size:13px;color:rgba(255,255,255,.42)}
+.agent-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.3px;margin-left:auto;white-space:nowrap}
+.badge-mature{background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28);color:#2DD4BF}
+.badge-emerging{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#FBBF24}
+.badge-early{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.45)}
+
+.agent-body p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.72;margin-bottom:16px}
+.examples-list{background:rgba(255,255,255,.03);border-radius:10px;padding:16px 18px;margin:14px 0}
+.examples-list h5{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.30);margin-bottom:10px}
+.examples-list ul{margin:0 0 0 16px}
+.examples-list li{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:6px}
+.examples-list li::marker{color:#14B8A6}
+.tools-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tool-chip{background:rgba(20,184,166,.10);border:1px solid rgba(20,184,166,.22);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;color:#2DD4BF}
+
+/* Comparison table */
+.cmp-table-wrap{overflow-x:auto;margin:28px 0;border-radius:12px;border:1px solid rgba(255,255,255,.07)}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.cmp-table th{background:rgba(20,184,166,.10);color:#2DD4BF;padding:12px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.cmp-table th:first-child{color:rgba(255,255,255,.45);min-width:160px}
+.cmp-table td{padding:11px 14px;border-top:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.65);vertical-align:middle;line-height:1.45;font-size:13px}
+.cmp-table td:first-child{color:rgba(255,255,255,.42);font-weight:600;font-size:12px;white-space:nowrap}
+.cmp-table tr:hover td{background:rgba(255,255,255,.02)}
+.check{color:#34D399}
+.cross{color:#F87171}
+.partial{color:#FBBF24}
+
+/* Verdict grid */
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.verdict-card{background:rgba(10,22,40,.7);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px}
+.verdict-card .v-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+.verdict-card .v-title{font-size:15px;font-weight:700;color:#F1F5F9;margin-bottom:6px}
+.verdict-card .v-desc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.6}
+
+/* Steps */
+.step-list{counter-reset:steps;list-style:none;margin:0 0 22px;padding:0}
+.step-list li{counter-increment:steps;display:flex;gap:16px;margin-bottom:20px;align-items:flex-start}
+.step-list li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;border-radius:50%;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.30);color:#2DD4BF;font-size:13px;font-weight:800;margin-top:1px}
+.step-content strong{display:block;color:#F1F5F9;font-size:16px;font-weight:700;margin-bottom:5px}
+.step-content span{font-size:14px;color:rgba(255,255,255,.55);line-height:1.65}
+
+.art-cta{background:linear-gradient(135deg,rgba(20,184,166,.13),rgba(59,130,246,.08));border:1px solid rgba(20,184,166,.22);border-radius:16px;padding:36px;text-align:center;margin:44px 0}
+.art-cta h3{font-size:22px;font-weight:800;margin-bottom:10px}
+.art-cta p{color:rgba(255,255,255,.52);font-size:15px;margin-bottom:22px;line-height:1.6}
+.art-cta a{display:inline-block;background:linear-gradient(90deg,#14B8A6,#3B82F6);color:#fff;padding:12px 28px;border-radius:9px;font-size:14px;font-weight:700;transition:opacity .2s}
+.art-cta a:hover{opacity:.86;text-decoration:none}
+
+.art-sidebar{position:sticky;top:80px}
+.sb-card{background:rgba(10,22,40,.8);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px;margin-bottom:18px}
+.sb-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:16px}
+.toc-list{list-style:none;padding:0}
+.toc-list li{margin-bottom:9px}
+.toc-list a{font-size:13px;color:rgba(255,255,255,.45);display:block;padding-left:10px;border-left:1px solid rgba(255,255,255,.08);line-height:1.5;transition:color .18s,border-color .18s}
+.toc-list a:hover,.toc-list a.active{color:#2DD4BF;border-left-color:#14B8A6;text-decoration:none}
+.rel-post{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start}
+.rel-icon{width:38px;height:38px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rel-post a{font-size:13px;font-weight:600;color:rgba(255,255,255,.65);line-height:1.4;transition:color .2s;display:block;margin-bottom:3px}
+.rel-post a:hover{color:#2DD4BF;text-decoration:none}
+.rel-cat{font-size:11px;color:rgba(255,255,255,.28)}
+
+.b-footer{background:#020810;border-top:1px solid rgba(255,255,255,.07);padding:56px 24px 32px}
+.b-footer-inner{max-width:1200px;margin:0 auto}
+.b-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.b-footer-brand p{color:rgba(255,255,255,.38);font-size:13px;line-height:1.7;margin-top:14px;max-width:230px}
+.b-footer-col h5{color:#F1F5F9;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.b-footer-col a{display:block;color:rgba(255,255,255,.38);font-size:13px;margin-bottom:9px;transition:color .2s}
+.b-footer-col a:hover{color:#2DD4BF}
+.b-footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
+
+@media(max-width:900px){.art-layout{grid-template-columns:1fr}.art-sidebar{display:none}.verdict-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.b-nav-links{display:none}.b-nav-cta{margin-left:auto}.art-header h1{font-size:28px}.art-body{font-size:16px}.b-footer-grid{grid-template-columns:1fr;gap:24px}.agent-card{padding:20px}}
+
+.faq-block{margin:44px 0}
+.faq-block h2{font-size:26px;font-weight:800;color:#F1F5F9;margin-bottom:22px;letter-spacing:-.3px}
+.faq-entry{border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:10px;overflow:hidden;background:rgba(10,22,40,.6)}
+.faq-entry summary{padding:17px 22px;font-size:15px;font-weight:700;color:#F1F5F9;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.4}
+.faq-entry summary::-webkit-details-marker{display:none}
+.faq-entry summary::after{content:'+';color:#2DD4BF;font-size:18px;font-weight:400;flex-shrink:0;transition:transform .2s}
+.faq-entry[open] summary::after{transform:rotate(45deg)}
+.faq-entry[open]{border-color:rgba(20,184,166,.22)}
+.faq-ans{padding:0 22px 18px;font-size:14px;color:rgba(255,255,255,.62);line-height:1.75}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<nav class="b-nav">
+  <div class="b-nav-inner">
+    <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+    <div class="b-nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/blog/" class="active">Blog</a>
+    </div>
+    <a href="https://app.projiq.app/register-org" class="b-nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<div class="b-crumb">
+  <a href="/">Home</a><span class="b-crumb-sep">›</span>
+  <a href="/blog/">Blog</a><span class="b-crumb-sep">›</span>
+  <span>Agile Release Planning</span>
+</div>
+
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Agile</span><h1>Release Planning in Agile: How to Plan Releases Without Fixed-Scope Promises</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2027-03-19">March 19, 2027</time></span><span>9 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<p>"When will it be done?" is the question every engineering lead dreads, because the honest answer is "it depends" and the expected answer is a date. Many teams end up giving a single date with a full feature list, then spending the last month of the quarter cutting corners to hit it.</p>
+<p>Agile release planning is a better answer. Instead of a fixed promise, you give stakeholders a forecast: <strong>what will almost certainly ship, what might ship, and what will not</strong>, based on the team's real pace. The plan is updated every sprint, so surprises arrive early, when there is still time to act.</p>
+<p>This guide walks through how to do it: choosing what to fix, sizing the release, forecasting with a velocity range, communicating the plan, and keeping it current. All numbers in the examples are illustrative.</p>
+
+<h2 id="what">What release planning is for</h2>
+<p>Sprint planning answers "what will we do in the next two weeks?" A <a href="/blog/product-roadmap-guide/">product roadmap</a> answers "which goals matter over the next few quarters, and why?" Release planning sits between them. It answers: <strong>"Given our backlog and our pace, what can we deliver over the next few sprints, and roughly when?"</strong></p>
+<p>The 2020 Scrum Guide does not include a release planning event. It describes a Product Goal and an ordered Product Backlog, and leaves forecasting to the team. Release planning is a complementary practice that many Scrum and Kanban teams use to coordinate with marketing, sales, support and customers.</p>
+<p>A good release plan:</p>
+<ul>
+<li>States one clear <strong>release goal</strong>, such as "teams can invite and manage members without contacting support".</li>
+<li>Lists the backlog items in priority order, sized roughly.</li>
+<li>Gives a <strong>range</strong>, not a single point: a range of dates for fixed scope, or a range of scope for a fixed date.</li>
+<li>Is updated every sprint with real data.</li>
+</ul>
+
+<h2 id="fix">Fix the date or the scope, not both</h2>
+<p>Every release balances scope, time, people and quality. People cannot be added quickly without slowing the team down in the short term, as Fred Brooks observed in <em>The Mythical Man-Month</em>. Quality is the one you should never quietly trade. That leaves a simple choice:</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th></th><th>Fixed date, flexible scope</th><th>Fixed scope, flexible date</th></tr></thead>
+<tbody>
+<tr><td>Use when</td><td>An outside event sets the date: a conference, a contract, a regulation, a seasonal peak</td><td>The release only has value as a whole: a migration, a compliance feature, a replacement for a retiring system</td></tr>
+<tr><td>Question you answer</td><td>"How much will be ready by June 1?"</td><td>"When will all of this be ready?"</td></tr>
+<tr><td>Forecast shows</td><td>Will ship / might ship / won't ship by the date</td><td>Earliest and latest likely date</td></tr>
+<tr><td>Main risk</td><td>Stakeholders treating "might" as "will"</td><td>Scope growing quietly while the date drifts</td></tr>
+</tbody></table></div>
+<p>Most product releases work best as fixed date, flexible scope. It keeps a steady rhythm, it forces prioritization, and the team can always ship something valuable on the date.</p>
+<div class="tip-box"><b>Write the choice down</b>Put "Date is fixed; scope will flex" or the reverse at the top of the release plan. Many arguments late in a release come from people assuming different answers to this question.</div>
+
+<h2 id="size">Size the release</h2>
+<p>You need a rough size for everything that might be in the release. It does not have to be precise.</p>
+<ol class="step-list">
+<li><div class="step-content"><strong>Start from the release goal</strong><span>List the epics and stories that serve the goal. Anything that does not serve it goes to a later release.</span></div></li>
+<li><div class="step-content"><strong>Order the list</strong><span>Put the most valuable and riskiest items first. The order decides what lands in "will ship". Our guide to <a href="/blog/how-to-prioritize-backlog/">backlog prioritization</a> covers methods such as MoSCoW, which works well for fixed-date releases.</span></div></li>
+<li><div class="step-content"><strong>Estimate roughly</strong><span>Use story points, T-shirt sizes converted to points, or simple item counts. Large epics can get a single rough estimate until they are broken down.</span></div></li>
+<li><div class="step-content"><strong>Add a buffer for the unknown</strong><span>Releases always grow as you learn. Rather than padding each estimate, keep a visible allowance for discovered work, and track it.</span></div></li>
+</ol>
+
+<h2 id="forecast">Forecast with a velocity range</h2>
+<p>This is the heart of release planning, and the approach Mike Cohn describes in <em>Agile Estimating and Planning</em>. Instead of dividing by one average velocity, use a range from the team's recent history.</p>
+<h3>Worked example: fixed date</h3>
+<p>A team has six two-week sprints before a fixed launch date. Over the last eight sprints, its <a href="/blog/sprint-velocity/">velocity</a> ranged from 20 to 30 points, with most sprints in the middle.</p>
+<ul>
+<li>At the slow end: 6 sprints × 20 points = <strong>120 points</strong>.</li>
+<li>At the fast end: 6 sprints × 30 points = <strong>180 points</strong>.</li>
+</ul>
+<p>Now walk down the ordered backlog, adding up estimates. Everything within the first 120 points <strong>will ship</strong>. Items between 120 and 180 points <strong>might ship</strong>. Everything after 180 points <strong>won't ship</strong> this time.</p>
+<figure style="margin:32px 0;background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px 18px 12px">
+<svg viewBox="0 0 640 330" width="100%" role="img" aria-label="Release forecast on an ordered backlog. The backlog is a vertical stack of items, highest priority at the top. Two lines cut across it. The upper line marks how far the team gets in six sprints at its slowest recent velocity of 20 points per sprint, 120 points. The lower line marks how far it gets at its fastest recent velocity of 30 points per sprint, 180 points. Items above the upper line, in green, will ship. Items between the lines, in amber, might ship. Items below the lower line, in grey, will not ship in this release.">
+<rect x="60" y="20" width="300" height="290" rx="12" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.10)"/>
+<rect x="76" y="32" width="268" height="26" rx="8" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.45)"/>
+<rect x="76" y="64" width="268" height="26" rx="8" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.45)"/>
+<rect x="76" y="96" width="268" height="26" rx="8" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.45)"/>
+<rect x="76" y="128" width="268" height="26" rx="8" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.45)"/>
+<rect x="76" y="168" width="268" height="26" rx="8" fill="rgba(245,158,11,.10)" stroke="rgba(245,158,11,.40)"/>
+<rect x="76" y="200" width="268" height="26" rx="8" fill="rgba(245,158,11,.10)" stroke="rgba(245,158,11,.40)"/>
+<rect x="76" y="240" width="268" height="26" rx="8" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)"/>
+<rect x="76" y="272" width="268" height="26" rx="8" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)"/>
+<line x1="50" y1="161" x2="380" y2="161" stroke="#60A5FA" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="50" y1="233" x2="380" y2="233" stroke="#60A5FA" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="390" y="157" fill="#60A5FA" font-size="12" font-weight="700">Slow pace: 6 × 20 = 120 pts</text>
+<text x="390" y="229" fill="#60A5FA" font-size="12" font-weight="700">Fast pace: 6 × 30 = 180 pts</text>
+<g font-size="16" font-weight="800">
+<text x="390" y="95" fill="#34D399">Will ship</text>
+<text x="390" y="203" fill="#FBBF24">Might ship</text>
+<text x="390" y="275" fill="rgba(255,255,255,.75)">Won't ship this time</text>
+</g>
+<g font-size="12" fill="rgba(255,255,255,.55)">
+<text x="390" y="113">committed to stakeholders</text>
+<text x="390" y="219">shown as likely, not promised</text>
+<text x="390" y="291">next release or later</text>
+</g>
+<text x="210" y="325" fill="rgba(255,255,255,.5)" font-size="12" text-anchor="middle">Ordered backlog, highest priority at top</text>
+</svg>
+<figcaption style="font-size:13px;color:rgba(255,255,255,.45);margin-top:8px;text-align:center">Two velocity lines turn an ordered backlog into a three-part forecast: will ship, might ship and won't ship. Numbers are illustrative.</figcaption>
+</figure>
+<h3>Worked example: fixed scope</h3>
+<p>Another team must deliver a migration sized at 150 points, with the same velocity range.</p>
+<ul>
+<li>At 30 points per sprint: 150 ÷ 30 = <strong>5 sprints</strong>.</li>
+<li>At 20 points per sprint: 150 ÷ 20 = <strong>7.5, so 8 sprints</strong>.</li>
+</ul>
+<p>The honest forecast is "between 5 and 8 sprints from now", which becomes a date range. As sprints complete, the range narrows. Teams with good data can go further and run a simple Monte Carlo simulation over historical throughput, which gives probabilities such as "85% likely by this date". The idea is the same: forecast from real history, and show the uncertainty.</p>
+<div class="info-box"><b>Use the team's own data</b>Velocity is only meaningful for the team that produced it, on similar work. Do not borrow another team's numbers, and do not use velocity as a performance target, or the numbers stop telling you anything.</div>
+<h3>Adjust for known capacity changes</h3>
+<p>If two engineers are on leave for a sprint, or the release overlaps a holiday period, reduce that sprint's expected range. Note the assumption in the plan so everyone can see why the forecast moved.</p>
+
+<h2 id="communicate">Communicate the plan without overpromising</h2>
+<p>The forecast is only useful if stakeholders understand it. A few habits help:</p>
+<ul>
+<li><strong>Share the three groups, not a feature list.</strong> "These five items will ship. These two might. These three are next release." Most stakeholders appreciate the honesty once they see it updated regularly.</li>
+<li><strong>Commit only to the "will ship" group.</strong> Marketing announcements, customer promises and sales decks should use only what is in that group.</li>
+<li><strong>Show the date as a range for fixed-scope work.</strong> "Late April to mid-May" is more credible than "April 28", and it narrows as you go.</li>
+<li><strong>Explain changes in one line.</strong> "Range moved out one sprint because the payment API needed extra work" builds trust. Silence followed by a slipped date destroys it.</li>
+<li><strong>Use release burnup charts.</strong> A burnup chart shows completed work rising towards a total-scope line. Because scope is drawn as its own line, everyone can see whether a slip comes from slow progress or added scope.</li>
+</ul>
+
+<h2 id="update">Keep the plan current every sprint</h2>
+<p>A release plan made once and never revisited is just a fixed-scope promise with extra steps. Build the update into your existing <a href="/blog/scrum-ceremonies/">Scrum ceremonies</a>:</p>
+<ol class="step-list">
+<li><div class="step-content"><strong>After the sprint review</strong><span>Record what was completed and the new velocity. Recalculate the slow and fast lines.</span></div></li>
+<li><div class="step-content"><strong>Re-check the order</strong><span>New information from the review may change priorities. Re-order before you re-forecast.</span></div></li>
+<li><div class="step-content"><strong>Update the groups</strong><span>Move items between will, might and won't as the lines shift. Flag any item that moved out of "will ship".</span></div></li>
+<li><div class="step-content"><strong>Send a short update</strong><span>Three lines to stakeholders: what shipped, what changed in the forecast, and any decision you need from them.</span></div></li>
+</ol>
+<p>Decoupling deployment from release makes all of this easier. When finished work is deployed continuously behind feature flags, a "release" becomes a business decision about switching features on, rather than a risky big-bang deploy. Our guide to <a href="/blog/continuous-deployment-guide/">continuous deployment</a> covers the engineering side.</p>
+
+<h2 id="mistakes">Common release planning mistakes</h2>
+<ul>
+<li><strong>Single-number forecasts.</strong> One date from one average velocity hides the uncertainty that everyone will discover later.</li>
+<li><strong>Fixing date, scope and team at once.</strong> Something has to give, and it is usually quality, testing or the team's evenings.</li>
+<li><strong>Planning at full capacity.</strong> Bugs, support and incidents always take some time. Forecast from actual velocity, which already includes them, not ideal capacity.</li>
+<li><strong>Hiding scope growth.</strong> If new items join the release, show them. Otherwise the forecast looks wrong when it is really the scope that changed.</li>
+<li><strong>Promising the "might ship" group.</strong> Once sales has promised it, "might" has become "will" without the team agreeing.</li>
+<li><strong>Too much detail too early.</strong> Break down only the next sprint or two in detail. Rough sizes are enough for later items.</li>
+</ul>
+
+<h2 id="projiq">Plan releases in Projiq</h2>
+<p>In Projiq, group the work for a release under epics with start and end dates, and the epics appear on the project roadmap alongside your sprints, by week, month or quarter. Each epic's progress bar updates as its issues are completed, so you can see which parts of the release are on track.</p>
+<p>Order and estimate the work in the Backlog, move the selected issues into each sprint when you plan, and use sprint reports with story point metrics to keep your velocity range up to date. Boards update in real time, and on the Professional plan webhooks can post updates to Slack, Microsoft Teams or Discord to keep stakeholders informed. Sprints, epics and the roadmap are available on the Professional plan and above.</p>
+<div class="art-cta"><h3>Forecast releases from real progress</h3><p>Plan epics on a roadmap, run sprints and track story points in one place built for engineering teams.</p><a href="https://app.projiq.app/register-org">Start your free trial</a></div>
+<section class="faq-block"><h2 id="faq">Frequently asked questions</h2><details class="faq-entry"><summary>What is release planning in Agile?</summary><div class="faq-ans">Release planning is the practice of deciding roughly what a team will deliver over the next several sprints and when, using the ordered backlog and the team's measured pace. Unlike a fixed project plan, an agile release plan gives a range, is updated every sprint, and treats either the date or the scope as flexible.</div></details><details class="faq-entry"><summary>Is release planning part of Scrum?</summary><div class="faq-ans">No. The 2020 Scrum Guide does not define a release planning event; it describes Sprint Planning, the Product Goal and an ordered Product Backlog. Many Scrum teams still do release planning as a complementary practice to forecast when larger goals will be ready.</div></details><details class="faq-entry"><summary>How do you forecast a release date with velocity?</summary><div class="faq-ans">Total the estimated size of the work in the release, then divide it by a range of recent velocities rather than a single average. Using the slowest and fastest of your last several sprints gives a best-case and worst-case number of sprints, which you communicate as a date range.</div></details><details class="faq-entry"><summary>What is the difference between a release plan and a product roadmap?</summary><div class="faq-ans">A roadmap shows goals and themes over months or quarters and explains why. A release plan is shorter term and more concrete: which backlog items are likely to ship in the next few sprints, with a forecast range based on the team's actual pace.</div></details><details class="faq-entry"><summary>Should you fix the date or the scope of a release?</summary><div class="faq-ans">Fix one and let the other flex. Fixed-date releases suit external events such as conferences, contracts or regulations; you then decide what scope fits. Fixed-scope releases suit work that is only valuable as a whole; you then forecast when it will be done. Fixing both, with fixed team size, usually means quality pays the price.</div></details><details class="faq-entry"><summary>How often should a release plan be updated?</summary><div class="faq-ans">Update it at the end of every sprint, using the newly completed work and current velocity. A quick update takes minutes and keeps the forecast honest. Share the updated range with stakeholders whenever it moves meaningfully.</div></details></section><h2 id="sources">Sources and further reading</h2><p>The worked examples, routine and mistakes above are Projiq's editorial guidance; all velocities and estimates are illustrative.</p><ul><li>Mike Cohn: <em>Agile Estimating and Planning</em> (Prentice Hall, 2005)</li><li><a href="https://scrumguides.org/scrum-guide.html">Schwaber and Sutherland: The Scrum Guide (2020)</a></li><li>Frederick P. Brooks Jr.: <em>The Mythical Man-Month</em> (Addison-Wesley, 1975; anniversary edition 1995)</li><li>Daniel S. Vacanti: <em>When Will It Be Done?</em> (2020), on probabilistic forecasting with Monte Carlo simulation</li><li>Jez Humble and David Farley: <em>Continuous Delivery</em> (Addison-Wesley, 2010)</li></ul></article><aside class="art-sidebar"><div class="sb-card"><h4>On this page</h4><ul class="toc-list"><li><a href="#what">What release planning is for</a></li><li><a href="#fix">Fix date or scope</a></li><li><a href="#size">Size the release</a></li><li><a href="#forecast">Forecast with a velocity range</a></li><li><a href="#communicate">Communicate the plan</a></li><li><a href="#update">Keep it current</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#projiq">Plan releases in Projiq</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></div><div class="sb-card"><h4>Related articles</h4><ul class="toc-list"><li><a href="/blog/sprint-velocity/">Sprint velocity</a></li><li><a href="/blog/product-roadmap-guide/">Product roadmap guide</a></li><li><a href="/blog/sprint-planning-guide/">Sprint planning guide</a></li></ul></div></aside></div></main>
+<footer class="b-footer">
+  <div class="b-footer-inner">
+    <div class="b-footer-grid">
+      <div class="b-footer-brand">
+        <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+        <p>Project management built for engineering organizations. Sprints, boards, timelines, and real-time collaboration — one plan for your whole org.</p>
+        <div class="b-social" style="display:flex;gap:10px;margin-top:16px"><a href="https://www.linkedin.com/company/projiqapp/" target="_blank" rel="noopener" aria-label="Projiq on LinkedIn" title="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/@ProjiQApp" target="_blank" rel="noopener" aria-label="Projiq on YouTube" title="YouTube" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/projiq.app/" target="_blank" rel="noopener" aria-label="Projiq on Instagram" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></div>
+      </div>
+      <div class="b-footer-col">
+        <h5>Product</h5>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#security">Security</a>
+        <a href="https://app.projiq.app/login">Sign In</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Blog</h5>
+        <a href="/blog/">All Articles</a>
+        <a href="/blog/ai-agents-engineering/">AI Agents 2026</a>
+        <a href="/blog/best-ai-coding-tools/">AI Coding Tools</a>
+        <a href="/blog/reduce-context-switching/">Context Switching</a>
+        <a href="/blog/dora-metrics/">DORA Metrics</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Alternatives</h5>
+        <a href="/jira-alternative/">Jira Alternative</a>
+        <a href="/linear-alternative/">Linear Alternative</a>
+        <a href="/asana-alternative/">Asana Alternative</a>
+        <a href="https://app.projiq.app/register-org">Free Trial</a>
+      </div>
+    </div>
+    <div class="b-footer-bottom">
+      <span class="b-footer-copy">© 2026 Projiq. All rights reserved.</span>
+      <a href="https://www.linkedin.com/company/porjiq-app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.38);font-size:12px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#2DD4BF'" onmouseout="this.style.color='rgba(255,255,255,.38)'"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      <span class="b-footer-copy">Built for engineering organizations.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var prog=document.getElementById('prog');
+  window.addEventListener('scroll',function(){
+    var d=document.documentElement;
+    var pct=(d.scrollTop||document.body.scrollTop)/(d.scrollHeight-d.clientHeight||1)*100;
+    prog.style.width=Math.min(pct,100)+'%';
+  },{passive:true});
+  var links=document.querySelectorAll('.art-sidebar .sb-card:first-child .toc-list a');
+  var heads=Array.from(links).map(function(l){
+    var id=l.getAttribute('href').replace('#','');
+    return document.getElementById(id);
+  }).filter(Boolean);
+  window.addEventListener('scroll',function(){
+    var top=window.scrollY+100;
+    var cur=heads[0];
+    heads.forEach(function(h){if(h&&h.offsetTop<=top)cur=h;});
+    links.forEach(function(l){l.classList.toggle('active',cur&&l.getAttribute('href')==='#'+cur.id);});
+  },{passive:true});
+})();
+</script>
+<style>.back-top{position:fixed;bottom:32px;right:32px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#14B8A6,#3B82F6);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,box-shadow .2s;z-index:500;box-shadow:0 4px 18px rgba(20,184,166,.40)}.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}.back-top:hover{box-shadow:0 6px 28px rgba(20,184,166,.60)}.back-top svg{display:block}@media(max-width:600px){.back-top{bottom:20px;right:20px;width:42px;height:42px}}</style>
+<button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4 9l5-5 5 5"/></svg></button>
+<script>var _bt=document.getElementById('back-top');window.addEventListener('scroll',function(){_bt.classList.toggle('visible',window.scrollY>320)},{passive:true});</script>
+</body>
+</html>

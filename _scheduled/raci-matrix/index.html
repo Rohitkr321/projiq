@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RACI Matrix: How to Assign Clear Ownership on Software Projects | Projiq Blog</title>
+<meta name="description" content="What Responsible, Accountable, Consulted and Informed really mean, a worked RACI example for a software migration, a copyable template, and the checks and mistakes that make or break the chart.">
+<link rel="canonical" href="https://projiq.app/blog/raci-matrix/">
+<meta property="og:title" content="RACI Matrix: How to Assign Clear Ownership on Software Projects">
+<meta property="og:description" content="What Responsible, Accountable, Consulted and Informed really mean, a worked RACI example for a software migration, a copyable template, and the checks and mistakes that make or break the chart.">
+<meta property="og:image" content="https://projiq.app/og.png">
+<meta property="og:url" content="https://projiq.app/blog/raci-matrix/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-01-12">
+<meta property="article:author" content="Projiq Team">
+<meta property="article:section" content="Project Management">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RACI Matrix: How to Assign Clear Ownership on Software Projects">
+<meta name="twitter:description" content="What Responsible, Accountable, Consulted and Informed really mean, a worked RACI example for a software migration, a copyable template, and the checks and mistakes that make or break the chart.">
+<meta name="twitter:image" content="https://projiq.app/og.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"RACI Matrix: How to Assign Clear Ownership on Software Projects","description":"What Responsible, Accountable, Consulted and Informed really mean, a worked RACI example for a software migration, a copyable template, and the checks and mistakes that make or break the chart.","author":{"@type":"Organization","name":"Projiq Team"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2027-01-12","dateModified":"2027-01-12","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/raci-matrix/"},"image":"https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projiq.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://projiq.app/blog/"},{"@type":"ListItem","position":3,"name":"RACI Matrix","item":"https://projiq.app/blog/raci-matrix/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does RACI stand for?","acceptedAnswer":{"@type":"Answer","text":"RACI stands for Responsible, Accountable, Consulted and Informed. Responsible people do the work, the Accountable person owns the outcome and makes the final call, Consulted people give input before the work or decision is done, and Informed people are told about the result afterwards."}},{"@type":"Question","name":"What is the difference between Responsible and Accountable?","acceptedAnswer":{"@type":"Answer","text":"Responsible means doing the work. Accountable means owning the result: approving it, answering for it and making the final call if people disagree. Several people can be Responsible for a task, but there should be exactly one Accountable person."}},{"@type":"Question","name":"Can one person be both Responsible and Accountable?","acceptedAnswer":{"@type":"Answer","text":"Yes. On small teams the person doing the work often owns the outcome too, and the cell is simply marked A/R or A. What you should avoid is the opposite: a task with nobody marked Accountable, or with two or three people sharing the A."}},{"@type":"Question","name":"When should a software team use a RACI matrix?","acceptedAnswer":{"@type":"Answer","text":"Use one when ownership is unclear or contested: cross-team projects, platform migrations, launches that involve engineering, product, support and marketing, or incident and security processes. A single team working inside one sprint usually does not need one; the assignee on each issue is enough."}},{"@type":"Question","name":"How detailed should a RACI matrix be?","acceptedAnswer":{"@type":"Answer","text":"Keep it to the 10 to 20 decisions and deliverables where confusion would actually cost you, such as approving the API design or signing off a release. Listing every task turns the chart into a document nobody reads."}},{"@type":"Question","name":"What are alternatives to RACI?","acceptedAnswer":{"@type":"Answer","text":"Common alternatives include RASCI, which adds a Supportive role; DACI (Driver, Approver, Contributors, Informed), which is popular for single decisions; and Bain's RAPID model for larger organisational decisions. They all solve the same problem: making it clear who decides and who just needs to know."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#030812;color:#F1F5F9;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.prog{position:fixed;top:60px;left:0;height:3px;background:linear-gradient(90deg,#14B8A6,#06B6D4,#3B82F6);width:0;z-index:300;transition:width .08s linear}
+
+.b-nav{position:sticky;top:0;z-index:200;background:rgba(3,8,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.b-nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center}
+.b-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#F1F5F9;flex-shrink:0}
+.b-logo-mark{flex-shrink:0;display:block}.b-dot-app{color:#06B6D4}
+.b-nav-links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.b-nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.55);transition:color .2s}
+.b-nav-links a:hover,.b-nav-links a.active{color:#F1F5F9}
+.b-nav-cta{background:linear-gradient(90deg,#3B82F6,#8B5CF6);color:#fff;padding:8px 20px;border-radius:9px;font-size:13px;font-weight:700;flex-shrink:0;transition:opacity .2s}
+.b-nav-cta:hover{opacity:.86}
+
+.b-crumb{max-width:1200px;margin:0 auto;padding:28px 24px 0;display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.35);flex-wrap:wrap}
+.b-crumb a{color:rgba(255,255,255,.38);transition:color .2s}
+.b-crumb a:hover{color:#14B8A6}
+.b-crumb-sep{color:rgba(255,255,255,.18)}
+
+.art-wrap{max-width:1200px;margin:0 auto;padding:32px 24px 0}
+.art-header{margin-bottom:44px}
+.art-cat{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(20,184,166,.11);border:1px solid rgba(20,184,166,.28);color:#2DD4BF;margin-bottom:18px}
+.art-header h1{font-size:clamp(30px,4.5vw,50px);font-weight:900;line-height:1.15;letter-spacing:-1px;margin-bottom:22px}
+.art-meta{display:flex;align-items:center;gap:22px;color:rgba(255,255,255,.35);font-size:13px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+
+.art-layout{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:start}
+
+.art-body{min-width:0;overflow-wrap:break-word;word-break:break-word;font-size:17px;line-height:1.80;color:rgba(255,255,255,.78);padding-bottom:60px}
+.art-body p{margin-bottom:22px}
+.art-body h2{font-size:26px;font-weight:800;color:#F1F5F9;margin:48px 0 16px;letter-spacing:-.3px;line-height:1.3}
+.art-body h3{font-size:19px;font-weight:700;color:#F1F5F9;margin:28px 0 12px;letter-spacing:-.1px}
+.art-body ul,.art-body ol{margin:0 0 22px 22px}
+.art-body li{margin-bottom:9px;color:rgba(255,255,255,.72)}
+.art-body ul li::marker{color:#14B8A6}
+.art-body ol li::marker{color:#2DD4BF;font-weight:700}
+.art-body strong{color:#F1F5F9;font-weight:700}
+.art-body a{color:#2DD4BF;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(45,212,191,.4);transition:text-decoration-color .2s}
+.art-body a:hover{text-decoration-color:#2DD4BF}
+blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,184,166,.06);border-radius:0 10px 10px 0;margin:28px 0;font-style:italic;color:rgba(255,255,255,.72);font-size:16px}
+.tip-box{background:rgba(20,184,166,.07);border:1px solid rgba(20,184,166,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.tip-box b{color:#2DD4BF;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.warn-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.warn-box b{color:#FBBF24;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.hot-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.22);border-radius:12px;padding:20px 22px;margin:28px 0}
+.hot-box b{color:#F87171;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.info-box{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.info-box b{color:#60A5FA;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+
+/* Agent type cards */
+.agent-card{background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:30px;margin:36px 0;position:relative;overflow:hidden}
+.agent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.agent-card.coding::before{background:linear-gradient(90deg,#14B8A6,#06B6D4)}
+.agent-card.testing::before{background:linear-gradient(90deg,#8B5CF6,#A78BFA)}
+.agent-card.devops::before{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.agent-card.review::before{background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+.agent-card.docs::before{background:linear-gradient(90deg,#10B981,#34D399)}
+
+.agent-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.agent-emoji{font-size:28px;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-info h3{font-size:20px;font-weight:800;color:#F1F5F9;margin:0 0 4px;letter-spacing:-.2px}
+.agent-info .agent-tagline{font-size:13px;color:rgba(255,255,255,.42)}
+.agent-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.3px;margin-left:auto;white-space:nowrap}
+.badge-mature{background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28);color:#2DD4BF}
+.badge-emerging{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#FBBF24}
+.badge-early{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.45)}
+
+.agent-body p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.72;margin-bottom:16px}
+.examples-list{background:rgba(255,255,255,.03);border-radius:10px;padding:16px 18px;margin:14px 0}
+.examples-list h5{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.30);margin-bottom:10px}
+.examples-list ul{margin:0 0 0 16px}
+.examples-list li{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:6px}
+.examples-list li::marker{color:#14B8A6}
+.tools-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tool-chip{background:rgba(20,184,166,.10);border:1px solid rgba(20,184,166,.22);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;color:#2DD4BF}
+
+/* Comparison table */
+.cmp-table-wrap{overflow-x:auto;margin:28px 0;border-radius:12px;border:1px solid rgba(255,255,255,.07)}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.cmp-table th{background:rgba(20,184,166,.10);color:#2DD4BF;padding:12px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.cmp-table th:first-child{color:rgba(255,255,255,.45);min-width:160px}
+.cmp-table td{padding:11px 14px;border-top:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.65);vertical-align:middle;line-height:1.45;font-size:13px}
+.cmp-table td:first-child{color:rgba(255,255,255,.42);font-weight:600;font-size:12px;white-space:nowrap}
+.cmp-table tr:hover td{background:rgba(255,255,255,.02)}
+.check{color:#34D399}
+.cross{color:#F87171}
+.partial{color:#FBBF24}
+
+/* Verdict grid */
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.verdict-card{background:rgba(10,22,40,.7);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px}
+.verdict-card .v-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+.verdict-card .v-title{font-size:15px;font-weight:700;color:#F1F5F9;margin-bottom:6px}
+.verdict-card .v-desc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.6}
+
+/* Steps */
+.step-list{counter-reset:steps;list-style:none;margin:0 0 22px;padding:0}
+.step-list li{counter-increment:steps;display:flex;gap:16px;margin-bottom:20px;align-items:flex-start}
+.step-list li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;border-radius:50%;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.30);color:#2DD4BF;font-size:13px;font-weight:800;margin-top:1px}
+.step-content strong{display:block;color:#F1F5F9;font-size:16px;font-weight:700;margin-bottom:5px}
+.step-content span{font-size:14px;color:rgba(255,255,255,.55);line-height:1.65}
+
+.art-cta{background:linear-gradient(135deg,rgba(20,184,166,.13),rgba(59,130,246,.08));border:1px solid rgba(20,184,166,.22);border-radius:16px;padding:36px;text-align:center;margin:44px 0}
+.art-cta h3{font-size:22px;font-weight:800;margin-bottom:10px}
+.art-cta p{color:rgba(255,255,255,.52);font-size:15px;margin-bottom:22px;line-height:1.6}
+.art-cta a{display:inline-block;background:linear-gradient(90deg,#14B8A6,#3B82F6);color:#fff;padding:12px 28px;border-radius:9px;font-size:14px;font-weight:700;transition:opacity .2s}
+.art-cta a:hover{opacity:.86;text-decoration:none}
+
+.art-sidebar{position:sticky;top:80px}
+.sb-card{background:rgba(10,22,40,.8);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px;margin-bottom:18px}
+.sb-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:16px}
+.toc-list{list-style:none;padding:0}
+.toc-list li{margin-bottom:9px}
+.toc-list a{font-size:13px;color:rgba(255,255,255,.45);display:block;padding-left:10px;border-left:1px solid rgba(255,255,255,.08);line-height:1.5;transition:color .18s,border-color .18s}
+.toc-list a:hover,.toc-list a.active{color:#2DD4BF;border-left-color:#14B8A6;text-decoration:none}
+.rel-post{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start}
+.rel-icon{width:38px;height:38px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rel-post a{font-size:13px;font-weight:600;color:rgba(255,255,255,.65);line-height:1.4;transition:color .2s;display:block;margin-bottom:3px}
+.rel-post a:hover{color:#2DD4BF;text-decoration:none}
+.rel-cat{font-size:11px;color:rgba(255,255,255,.28)}
+
+.b-footer{background:#020810;border-top:1px solid rgba(255,255,255,.07);padding:56px 24px 32px}
+.b-footer-inner{max-width:1200px;margin:0 auto}
+.b-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.b-footer-brand p{color:rgba(255,255,255,.38);font-size:13px;line-height:1.7;margin-top:14px;max-width:230px}
+.b-footer-col h5{color:#F1F5F9;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.b-footer-col a{display:block;color:rgba(255,255,255,.38);font-size:13px;margin-bottom:9px;transition:color .2s}
+.b-footer-col a:hover{color:#2DD4BF}
+.b-footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
+
+@media(max-width:900px){.art-layout{grid-template-columns:1fr}.art-sidebar{display:none}.verdict-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.b-nav-links{display:none}.b-nav-cta{margin-left:auto}.art-header h1{font-size:28px}.art-body{font-size:16px}.b-footer-grid{grid-template-columns:1fr;gap:24px}.agent-card{padding:20px}}
+
+.faq-block{margin:44px 0}
+.faq-block h2{font-size:26px;font-weight:800;color:#F1F5F9;margin-bottom:22px;letter-spacing:-.3px}
+.faq-entry{border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:10px;overflow:hidden;background:rgba(10,22,40,.6)}
+.faq-entry summary{padding:17px 22px;font-size:15px;font-weight:700;color:#F1F5F9;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.4}
+.faq-entry summary::-webkit-details-marker{display:none}
+.faq-entry summary::after{content:'+';color:#2DD4BF;font-size:18px;font-weight:400;flex-shrink:0;transition:transform .2s}
+.faq-entry[open] summary::after{transform:rotate(45deg)}
+.faq-entry[open]{border-color:rgba(20,184,166,.22)}
+.faq-ans{padding:0 22px 18px;font-size:14px;color:rgba(255,255,255,.62);line-height:1.75}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<nav class="b-nav">
+  <div class="b-nav-inner">
+    <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+    <div class="b-nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/blog/" class="active">Blog</a>
+    </div>
+    <a href="https://app.projiq.app/register-org" class="b-nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<div class="b-crumb">
+  <a href="/">Home</a><span class="b-crumb-sep">›</span>
+  <a href="/blog/">Blog</a><span class="b-crumb-sep">›</span>
+  <span>RACI Matrix</span>
+</div>
+
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Project Management</span><h1>RACI Matrix: How to Assign Clear Ownership on Software Projects</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2027-01-12">January 12, 2027</time></span><span>10 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<p>The migration was "owned by the platform team". The API design was "agreed with product". The cutover was "everyone's priority". Three weeks before the deadline, nobody could say who would actually decide whether to switch traffic, and two engineers had each built half of the same rollback script.</p>
+<p>Most delivery problems on software projects are not technical. They are gaps and overlaps in ownership: work nobody picks up, decisions nobody feels able to make, and people who find out about a change from a customer. A <strong>RACI matrix</strong> is a simple table that makes ownership explicit before those gaps cost you a sprint.</p>
+<p>This guide explains the four roles, shows a worked example for an engineering project, gives a step-by-step way to build one in under an hour, and covers the mistakes that make RACI charts useless. The example project and roles are illustrative.</p>
+<h2 id="what">What a RACI matrix is</h2>
+<p>A RACI matrix, also called a responsibility assignment matrix, is a grid. Rows are tasks, deliverables or decisions. Columns are people or roles. Each cell holds one letter that says how that person relates to that row:</p>
+<ul>
+<li><strong>Responsible (R)</strong>: does the work. There can be more than one.</li>
+<li><strong>Accountable (A)</strong>: owns the outcome. Approves the work, makes the final call when people disagree, and answers for the result. There should be exactly one per row.</li>
+<li><strong>Consulted (C)</strong>: gives input <em>before</em> the work or decision is finished. Two-way communication.</li>
+<li><strong>Informed (I)</strong>: told about the result <em>after</em> it happens. One-way communication.</li>
+</ul>
+<p>The chart is listed as a tool for project resource management in PMI's <em>PMBOK Guide</em> and has been used in project management for decades. Its value is not the letters themselves. It is the conversation you have to have to fill them in, because that conversation surfaces disagreements while they are still cheap.</p>
+<div class="tip-box"><b>The one rule that matters most</b>Every row gets exactly one A. If you cannot agree who the A is, you have found the problem the chart exists to solve. Resolve it now, not on cutover night.</div>
+
+<h2 id="responsible-accountable">Responsible vs Accountable</h2>
+<p>These two cause most of the confusion. A practical test: <strong>if this goes wrong, who has to explain why?</strong> That person is Accountable. The people whose hands are on the keyboard are Responsible.</p>
+<p>On engineering teams, the split often looks like this:</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Row</th><th>Typically Accountable</th><th>Typically Responsible</th></tr></thead>
+<tbody>
+<tr><td>Technical design of a service</td><td>Tech lead</td><td>Engineers building it</td></tr>
+<tr><td>What goes into a release</td><td>Product manager or Product Owner</td><td>Engineering team</td></tr>
+<tr><td>Delivery date and staffing</td><td>Engineering manager</td><td>Tech lead and team</td></tr>
+<tr><td>Production incident response</td><td>Incident commander</td><td>On-call engineers</td></tr>
+<tr><td>Security review sign-off</td><td>Security lead</td><td>Engineer making the change</td></tr>
+</tbody></table></div>
+<p>These are defaults, not rules. In a small startup the tech lead may own the delivery date as well. If your team often argues about who owns what between managers and leads, our article on <a href="/blog/engineering-manager-vs-tech-lead/">engineering manager vs tech lead</a> covers how those two roles usually divide the work.</p>
+<p>Consulted and Informed get confused less often, but the difference matters for speed. Every C is someone whose input you must wait for. Every I is someone you only need to notify. Moving a stakeholder from C to I can remove days of waiting from a decision, as long as everyone agrees it is the right call.</p>
+
+<h2 id="example">A worked example: API migration</h2>
+<p>Imagine a team moving customers from version 1 of a public API to version 2. Five roles are involved: the engineering manager, the tech lead, a backend engineer, the product manager and the support lead. Here is part of the matrix:</p>
+<figure style="margin:32px 0;background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px 18px 12px">
+<svg viewBox="0 0 660 336" width="100%" role="img" aria-label="Example RACI matrix for an API migration. Rows are tasks, columns are roles: Engineering manager, Tech lead, Backend engineer, Product manager, Support lead. Approve API design: tech lead accountable, backend engineer responsible, product manager consulted, support lead informed. Build and test new endpoints: tech lead accountable, backend engineer responsible. Customer deprecation notice: product manager accountable and responsible, tech lead consulted, support lead consulted. Go or no-go for cutover: engineering manager accountable, tech lead responsible, product manager consulted, support lead informed.">
+<g font-size="12" fill="rgba(255,255,255,.6)" text-anchor="middle"><text x="290" y="34">Eng manager</text><text x="372" y="34">Tech lead</text><text x="454" y="34">Backend eng</text><text x="536" y="34">Product mgr</text><text x="616" y="34">Support</text></g><g font-size="13" fill="rgba(255,255,255,.85)"><text x="12" y="84">Approve API design</text><text x="12" y="146">Build and test endpoints</text><text x="12" y="208">Customer deprecation notice</text><text x="12" y="270">Go / no-go for cutover</text></g><g font-size="15" font-weight="800" text-anchor="middle"><rect x="350" y="60" width="44" height="34" rx="8" fill="rgba(59,130,246,.14)" stroke="rgba(59,130,246,.5)"/><text x="372" y="82" fill="#60A5FA">A</text><rect x="432" y="60" width="44" height="34" rx="8" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.45)"/><text x="454" y="82" fill="#34D399">R</text><rect x="514" y="60" width="44" height="34" rx="8" fill="rgba(245,158,11,.12)" stroke="rgba(245,158,11,.45)"/><text x="536" y="82" fill="#FBBF24">C</text><rect x="594" y="60" width="44" height="34" rx="8" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)"/><text x="616" y="82" fill="rgba(255,255,255,.75)">I</text><rect x="350" y="122" width="44" height="34" rx="8" fill="rgba(59,130,246,.14)" stroke="rgba(59,130,246,.5)"/><text x="372" y="144" fill="#60A5FA">A</text><rect x="432" y="122" width="44" height="34" rx="8" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.45)"/><text x="454" y="144" fill="#34D399">R</text><rect x="350" y="184" width="44" height="34" rx="8" fill="rgba(245,158,11,.12)" stroke="rgba(245,158,11,.45)"/><text x="372" y="206" fill="#FBBF24">C</text><rect x="514" y="184" width="44" height="34" rx="8" fill="rgba(59,130,246,.14)" stroke="rgba(59,130,246,.5)"/><text x="536" y="206" fill="#60A5FA" font-size="13">A/R</text><rect x="594" y="184" width="44" height="34" rx="8" fill="rgba(245,158,11,.12)" stroke="rgba(245,158,11,.45)"/><text x="616" y="206" fill="#FBBF24">C</text><rect x="268" y="246" width="44" height="34" rx="8" fill="rgba(59,130,246,.14)" stroke="rgba(59,130,246,.5)"/><text x="290" y="268" fill="#60A5FA">A</text><rect x="350" y="246" width="44" height="34" rx="8" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.45)"/><text x="372" y="268" fill="#34D399">R</text><rect x="514" y="246" width="44" height="34" rx="8" fill="rgba(245,158,11,.12)" stroke="rgba(245,158,11,.45)"/><text x="536" y="268" fill="#FBBF24">C</text><rect x="594" y="246" width="44" height="34" rx="8" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)"/><text x="616" y="268" fill="rgba(255,255,255,.75)">I</text></g><g font-size="12" text-anchor="middle"><text x="150" y="322" fill="#34D399">R = does the work</text><text x="300" y="322" fill="#60A5FA">A = owns the outcome</text><text x="450" y="322" fill="#FBBF24">C = asked before</text><text x="580" y="322" fill="rgba(255,255,255,.75)">I = told after</text></g>
+</svg>
+<figcaption style="font-size:13px;color:rgba(255,255,255,.45);margin-top:8px;text-align:center">A RACI matrix for an API migration: one row per decision or deliverable, exactly one A in every row.</figcaption>
+</figure>
+<p>A few things to notice:</p>
+<ul>
+<li><strong>Rows are outcomes, not activities.</strong> "Approve API design" and "Go / no-go for cutover" are decisions. Those are exactly where projects stall when ownership is unclear.</li>
+<li><strong>Not every cell is filled.</strong> The engineering manager has no role in the API design. Empty cells are fine, and a chart where everyone is C on everything is a warning sign.</li>
+<li><strong>The cutover decision belongs to the engineering manager</strong>, with the tech lead doing the readiness work. The team agreed this in advance, so on the night there is no debate about who says go.</li>
+<li><strong>Support is Consulted on the customer notice</strong> because they will answer the questions it creates, but only Informed about the cutover itself.</li>
+</ul>
+<p>A complete chart for this project might have 12 to 15 rows: rollout plan, rollback plan, documentation updates, monitoring and alerts, customer communication, removal of the old version, and so on.</p>
+
+<h2 id="how-to">How to build a RACI matrix in under an hour</h2>
+<ol class="step-list">
+<li><div class="step-content"><strong>List the decisions and deliverables</strong><span>Start from the project plan or the epics. Write 10 to 20 rows, favouring decisions and hand-offs over routine tasks. If a row is something one engineer does inside a sprint, it probably does not belong.</span></div></li>
+<li><div class="step-content"><strong>List roles, not just names</strong><span>Use roles as columns (tech lead, product manager, support lead) and note who fills each role underneath. When someone changes teams, the chart still works.</span></div></li>
+<li><div class="step-content"><strong>Draft the A column first</strong><span>For each row, pick the one Accountable person. Do this before anything else, because it is where disagreements appear.</span></div></li>
+<li><div class="step-content"><strong>Add R, then C and I</strong><span>Mark who does the work, then who must be asked first and who simply needs to know. Be strict with C: each one adds waiting time.</span></div></li>
+<li><div class="step-content"><strong>Review it together</strong><span>Walk through the chart with everyone named on it in a 30-minute session. Ask each person, "Is there anything here you did not expect?" Surprises now are much cheaper than surprises later.</span></div></li>
+<li><div class="step-content"><strong>Publish it where the work lives</strong><span>Put the chart next to the project's plan and link it from the kickoff notes, not in a slide deck that disappears after the first meeting.</span></div></li>
+</ol>
+<p>Here is a plain template you can copy into a doc or spreadsheet:</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Decision or deliverable</th><th>Role 1</th><th>Role 2</th><th>Role 3</th><th>Role 4</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>Scope and success criteria agreed</td><td></td><td></td><td></td><td></td><td>Link to the requirements doc</td></tr>
+<tr><td>Technical design approved</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Release plan and rollback plan</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Go / no-go decision</td><td></td><td></td><td></td><td></td><td>Criteria written in advance</td></tr>
+<tr><td>Customer and internal communication</td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Clean-up of old code and docs</td><td></td><td></td><td></td><td></td><td>Often forgotten</td></tr>
+</tbody></table></div>
+
+<h2 id="check">Check the chart: rows and columns</h2>
+<p>Once the letters are in, read the chart both ways. This takes ten minutes and catches most problems.</p>
+<h3>Reading across each row</h3>
+<ul>
+<li><strong>No A:</strong> nobody owns the outcome. Assign one before the project starts.</li>
+<li><strong>More than one A:</strong> shared ownership means no ownership. Pick one; the other can be C.</li>
+<li><strong>No R:</strong> someone owns it but nobody is doing it. Either assign the work or confirm the A is also doing it.</li>
+<li><strong>Many Cs:</strong> this row will be slow. Ask whether each person really must give input first, or could be Informed instead.</li>
+</ul>
+<h3>Reading down each column</h3>
+<ul>
+<li><strong>Lots of As for one person:</strong> they are a bottleneck. Delegate some decisions, especially to the tech lead or senior engineers.</li>
+<li><strong>Lots of Rs for one person:</strong> they are overloaded, or the project depends on them more than it should.</li>
+<li><strong>Only Cs and Is:</strong> does this role need to be on the project at all, or just on the update list?</li>
+<li><strong>Empty column:</strong> remove it.</li>
+</ul>
+<div class="warn-box"><b>Watch for the hidden A</b>If a senior leader is marked I but regularly overrules decisions, the chart is wrong. Either they are really Accountable, or they need to agree to stay Informed. Write down which, together.</div>
+
+<h2 id="agile">RACI on agile teams</h2>
+<p>Some teams worry that a RACI chart conflicts with self-organising agile teams. It does not have to. Inside a sprint, the team decides how to do the work, and the assignee on each issue is all the ownership you need. The <a href="https://scrumguides.org/scrum-guide.html" target="_blank" rel="noopener">Scrum Guide</a> already defines the key accountabilities: the Product Owner orders the Product Backlog, the Developers create the plan for the sprint and are accountable for quality, and the Scrum Master is accountable for the team's effectiveness.</p>
+<p>RACI earns its place at the edges, where a team meets other teams and stakeholders:</p>
+<ul>
+<li>Cross-team projects such as migrations, platform changes or a large launch.</li>
+<li>Shared services, where it is unclear whether the platform team or the product team owns a change. Our guide to <a href="/blog/engineering-team-structure/">engineering team structure</a> covers how these boundaries usually form.</li>
+<li>Recurring processes such as releases, on-call and incident reviews. A short chart for your <a href="/blog/incident-postmortem-template/">postmortem process</a> makes it clear who writes the review and who follows up on actions.</li>
+</ul>
+<p>Keep the chart small, use it for decisions rather than tasks, and let the team self-organise inside the boundaries it sets.</p>
+
+<h2 id="mistakes">Common RACI mistakes</h2>
+<ul>
+<li><strong>Too many rows.</strong> A 90-row chart is never read. Keep it to the decisions and hand-offs that matter.</li>
+<li><strong>Committees as the A.</strong> "The architecture group" cannot be Accountable. Name the one person who chairs it or signs off.</li>
+<li><strong>Everyone is Consulted.</strong> It feels inclusive but makes every decision slow. Inform more, consult less.</li>
+<li><strong>Made once, never updated.</strong> When people change roles or the scope shifts, update the chart, or it quietly becomes wrong.</li>
+<li><strong>Written by the manager alone.</strong> A chart nobody discussed is a list of assumptions. The review session is the point.</li>
+<li><strong>Using it to assign blame.</strong> RACI is for clarity before the work, not for finding a culprit afterwards. Blameless reviews still apply.</li>
+</ul>
+
+<h2 id="variants">RACI variants and alternatives</h2>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Model</th><th>Roles</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td>RACI</td><td>Responsible, Accountable, Consulted, Informed</td><td>Projects with several deliverables and teams</td></tr>
+<tr><td>RASCI</td><td>Adds Supportive: helps the Responsible person</td><td>Work with significant help from other teams</td></tr>
+<tr><td>DACI</td><td>Driver, Approver, Contributors, Informed</td><td>One decision at a time, such as choosing a vendor or a database</td></tr>
+<tr><td>RAPID</td><td>Recommend, Agree, Perform, Input, Decide</td><td>Large organisational decisions; developed at Bain &amp; Company</td></tr>
+</tbody></table></div>
+<p>The names differ, but the questions are the same: who decides, who does the work, who must be asked, and who just needs to know. Pick whichever your organisation already uses and apply it consistently.</p>
+<h2 id="projiq">Make ownership visible in Projiq</h2>
+<p>A RACI chart only helps if day-to-day work reflects it. In Projiq, each issue has a clear owner, so the Responsible person for a deliverable is visible on the board. Keep the chart itself in Project Docs, next to the plan and the work it describes.</p>
+<p>Use threaded comments and @mentions on the issue to ask Consulted people for input, so the decision and the reasoning stay attached to the work. Role-based access control keeps permissions aligned with responsibilities, and on the Professional plan, webhooks can post issue updates to Slack, Microsoft Teams or Discord, so the people who only need to be Informed see progress without another meeting.</p>
+<div class="art-cta"><h3>Give every piece of work a clear owner</h3><p>Assign issues, discuss decisions in context and keep the whole team updated in real time, at one flat price.</p><a href="https://app.projiq.app/register-org">Start your free trial</a></div><section class="faq-block"><h2 id="faq">Frequently asked questions</h2><details class="faq-entry"><summary>What does RACI stand for?</summary><div class="faq-ans">RACI stands for Responsible, Accountable, Consulted and Informed. Responsible people do the work, the Accountable person owns the outcome and makes the final call, Consulted people give input before the work or decision is done, and Informed people are told about the result afterwards.</div></details><details class="faq-entry"><summary>What is the difference between Responsible and Accountable?</summary><div class="faq-ans">Responsible means doing the work. Accountable means owning the result: approving it, answering for it and making the final call if people disagree. Several people can be Responsible for a task, but there should be exactly one Accountable person.</div></details><details class="faq-entry"><summary>Can one person be both Responsible and Accountable?</summary><div class="faq-ans">Yes. On small teams the person doing the work often owns the outcome too, and the cell is simply marked A/R or A. What you should avoid is the opposite: a task with nobody marked Accountable, or with two or three people sharing the A.</div></details><details class="faq-entry"><summary>When should a software team use a RACI matrix?</summary><div class="faq-ans">Use one when ownership is unclear or contested: cross-team projects, platform migrations, launches that involve engineering, product, support and marketing, or incident and security processes. A single team working inside one sprint usually does not need one; the assignee on each issue is enough.</div></details><details class="faq-entry"><summary>How detailed should a RACI matrix be?</summary><div class="faq-ans">Keep it to the 10 to 20 decisions and deliverables where confusion would actually cost you, such as approving the API design or signing off a release. Listing every task turns the chart into a document nobody reads.</div></details><details class="faq-entry"><summary>What are alternatives to RACI?</summary><div class="faq-ans">Common alternatives include RASCI, which adds a Supportive role; DACI (Driver, Approver, Contributors, Informed), which is popular for single decisions; and Bain's RAPID model for larger organisational decisions. They all solve the same problem: making it clear who decides and who just needs to know.</div></details></section><h2 id="sources">Sources and further reading</h2><p>The example project, template and checks above are Projiq's editorial guidance.</p><ul><li>Project Management Institute: <em>A Guide to the Project Management Body of Knowledge (PMBOK Guide)</em>, sixth edition (2017), responsibility assignment matrix</li><li><a href="https://scrumguides.org/scrum-guide.html">Schwaber and Sutherland: The Scrum Guide (2020)</a></li><li>Paul Rogers and Marcia Blenko: "Who Has the D? How Clear Decision Roles Enhance Organizational Performance", <em>Harvard Business Review</em> (January 2006)</li><li>Atlassian Team Playbook: DACI decision-making framework</li></ul></article><aside class="art-sidebar"><div class="sb-card"><h4>On this page</h4><ul class="toc-list"><li><a href="#what">What a RACI matrix is</a></li><li><a href="#responsible-accountable">Responsible vs Accountable</a></li><li><a href="#example">Worked example</a></li><li><a href="#how-to">How to build one</a></li><li><a href="#check">Check rows and columns</a></li><li><a href="#agile">RACI on agile teams</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#variants">Variants and alternatives</a></li><li><a href="#projiq">Ownership in Projiq</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></div><div class="sb-card"><h4>Related articles</h4><ul class="toc-list"><li><a href="/blog/engineering-manager-vs-tech-lead/">Engineering manager vs tech lead</a></li><li><a href="/blog/engineering-team-structure/">Engineering team structure</a></li><li><a href="/blog/incident-postmortem-template/">Incident postmortem template</a></li></ul></div></aside></div></main>
+<footer class="b-footer">
+  <div class="b-footer-inner">
+    <div class="b-footer-grid">
+      <div class="b-footer-brand">
+        <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+        <p>Project management built for engineering organizations. Sprints, boards, timelines, and real-time collaboration — one plan for your whole org.</p>
+        <div class="b-social" style="display:flex;gap:10px;margin-top:16px"><a href="https://www.linkedin.com/company/projiqapp/" target="_blank" rel="noopener" aria-label="Projiq on LinkedIn" title="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/@ProjiQApp" target="_blank" rel="noopener" aria-label="Projiq on YouTube" title="YouTube" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/projiq.app/" target="_blank" rel="noopener" aria-label="Projiq on Instagram" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></div>
+      </div>
+      <div class="b-footer-col">
+        <h5>Product</h5>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#security">Security</a>
+        <a href="https://app.projiq.app/login">Sign In</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Blog</h5>
+        <a href="/blog/">All Articles</a>
+        <a href="/blog/ai-agents-engineering/">AI Agents 2026</a>
+        <a href="/blog/best-ai-coding-tools/">AI Coding Tools</a>
+        <a href="/blog/reduce-context-switching/">Context Switching</a>
+        <a href="/blog/dora-metrics/">DORA Metrics</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Alternatives</h5>
+        <a href="/jira-alternative/">Jira Alternative</a>
+        <a href="/linear-alternative/">Linear Alternative</a>
+        <a href="/asana-alternative/">Asana Alternative</a>
+        <a href="https://app.projiq.app/register-org">Free Trial</a>
+      </div>
+    </div>
+    <div class="b-footer-bottom">
+      <span class="b-footer-copy">© 2026 Projiq. All rights reserved.</span>
+      <a href="https://www.linkedin.com/company/porjiq-app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.38);font-size:12px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#2DD4BF'" onmouseout="this.style.color='rgba(255,255,255,.38)'"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      <span class="b-footer-copy">Built for engineering organizations.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var prog=document.getElementById('prog');
+  window.addEventListener('scroll',function(){
+    var d=document.documentElement;
+    var pct=(d.scrollTop||document.body.scrollTop)/(d.scrollHeight-d.clientHeight||1)*100;
+    prog.style.width=Math.min(pct,100)+'%';
+  },{passive:true});
+  var links=document.querySelectorAll('.art-sidebar .sb-card:first-child .toc-list a');
+  var heads=Array.from(links).map(function(l){
+    var id=l.getAttribute('href').replace('#','');
+    return document.getElementById(id);
+  }).filter(Boolean);
+  window.addEventListener('scroll',function(){
+    var top=window.scrollY+100;
+    var cur=heads[0];
+    heads.forEach(function(h){if(h&&h.offsetTop<=top)cur=h;});
+    links.forEach(function(l){l.classList.toggle('active',cur&&l.getAttribute('href')==='#'+cur.id);});
+  },{passive:true});
+})();
+</script>
+<style>.back-top{position:fixed;bottom:32px;right:32px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#14B8A6,#3B82F6);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,box-shadow .2s;z-index:500;box-shadow:0 4px 18px rgba(20,184,166,.40)}.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}.back-top:hover{box-shadow:0 6px 28px rgba(20,184,166,.60)}.back-top svg{display:block}@media(max-width:600px){.back-top{bottom:20px;right:20px;width:42px;height:42px}}</style>
+<button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4 9l5-5 5 5"/></svg></button>
+<script>var _bt=document.getElementById('back-top');window.addEventListener('scroll',function(){_bt.classList.toggle('visible',window.scrollY>320)},{passive:true});</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "slug": "on-call-best-practices",
+  "date": "2027-03-02",
+  "category": "Engineering",
+  "title": "On-Call Best Practices: How to Run a Rotation That Doesn't Burn Out Your Team",
+  "excerpt": "Rotation design, alert hygiene, runbooks, escalation, weekly handoffs and the metrics that keep on-call fair and sustainable.",
+  "minutes": 10,
+  "icon": "&#128223;"
+}

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Long Should a Sprint Be? 1 vs 2 vs 4 Weeks Compared | Projiq Blog</title>
+<meta name="description" content="One-, two- and four-week sprints compared: what the Scrum Guide allows, pros and cons of each, the real cost of ceremonies, five questions to choose a length, and how to change it safely.">
+<link rel="canonical" href="https://projiq.app/blog/sprint-length/">
+<meta property="og:title" content="How Long Should a Sprint Be? 1 vs 2 vs 4 Weeks Compared">
+<meta property="og:description" content="One-, two- and four-week sprints compared: what the Scrum Guide allows, pros and cons of each, the real cost of ceremonies, five questions to choose a length, and how to change it safely.">
+<meta property="og:image" content="https://projiq.app/og.png">
+<meta property="og:url" content="https://projiq.app/blog/sprint-length/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-03-05">
+<meta property="article:author" content="Projiq Team">
+<meta property="article:section" content="Scrum">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Long Should a Sprint Be? 1 vs 2 vs 4 Weeks Compared">
+<meta name="twitter:image" content="https://projiq.app/og.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How Long Should a Sprint Be? 1 vs 2 vs 4 Weeks Compared","description":"One-, two- and four-week sprints compared: what the Scrum Guide allows, pros and cons of each, the real cost of ceremonies, five questions to choose a length, and how to change it safely.","author":{"@type":"Organization","name":"Projiq Team"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2027-03-05","dateModified":"2027-03-05","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/sprint-length/"},"image":"https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projiq.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://projiq.app/blog/"},{"@type":"ListItem","position":3,"name":"How Long Should a Sprint Be?","item":"https://projiq.app/blog/sprint-length/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the most common sprint length?","acceptedAnswer":{"@type":"Answer","text":"Two weeks is the most widely used sprint length for software teams. It balances fast feedback with enough time to finish meaningful, tested work. It is a sensible default if you have no strong reason to choose another length."}},{"@type":"Question","name":"What is the maximum sprint length in Scrum?","acceptedAnswer":{"@type":"Answer","text":"The Scrum Guide says sprints are fixed-length events of one month or less. Anything longer is not a Scrum sprint. One, two, three and four-week sprints are all valid."}},{"@type":"Question","name":"Are one-week sprints a good idea?","acceptedAnswer":{"@type":"Answer","text":"They can be, especially for early-stage products, fast-changing priorities and teams that are new to Scrum. They give fast feedback and easy planning, but require very small stories and a higher share of time in events."}},{"@type":"Question","name":"Can you change sprint length?","acceptedAnswer":{"@type":"Answer","text":"Yes, but change it at a sprint boundary, agree it as a team, and keep the new length for at least four sprints before judging it. Expect to rebuild your velocity baseline after the change."}},{"@type":"Question","name":"Should sprint length ever vary from sprint to sprint?","acceptedAnswer":{"@type":"Answer","text":"No. The Scrum Guide describes sprints as fixed-length events, and a consistent length gives the team a predictable rhythm and comparable planning data. Holidays can reduce capacity, but keep the length and plan less work instead."}},{"@type":"Question","name":"Do longer sprints mean less time in meetings?","acceptedAnswer":{"@type":"Answer","text":"Less often, but not necessarily less in total. If events are scaled to sprint length, the time spent over a month is similar. Longer sprints mainly reduce how often the team switches into planning mode, at the cost of slower feedback."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#030812;color:#F1F5F9;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.prog{position:fixed;top:60px;left:0;height:3px;background:linear-gradient(90deg,#14B8A6,#06B6D4,#3B82F6);width:0;z-index:300;transition:width .08s linear}
+
+.b-nav{position:sticky;top:0;z-index:200;background:rgba(3,8,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.b-nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center}
+.b-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#F1F5F9;flex-shrink:0}
+.b-logo-mark{flex-shrink:0;display:block}.b-dot-app{color:#06B6D4}
+.b-nav-links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.b-nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.55);transition:color .2s}
+.b-nav-links a:hover,.b-nav-links a.active{color:#F1F5F9}
+.b-nav-cta{background:linear-gradient(90deg,#3B82F6,#8B5CF6);color:#fff;padding:8px 20px;border-radius:9px;font-size:13px;font-weight:700;flex-shrink:0;transition:opacity .2s}
+.b-nav-cta:hover{opacity:.86}
+
+.b-crumb{max-width:1200px;margin:0 auto;padding:28px 24px 0;display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.35);flex-wrap:wrap}
+.b-crumb a{color:rgba(255,255,255,.38);transition:color .2s}
+.b-crumb a:hover{color:#14B8A6}
+.b-crumb-sep{color:rgba(255,255,255,.18)}
+
+.art-wrap{max-width:1200px;margin:0 auto;padding:32px 24px 0}
+.art-header{margin-bottom:44px}
+.art-cat{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(20,184,166,.11);border:1px solid rgba(20,184,166,.28);color:#2DD4BF;margin-bottom:18px}
+.art-header h1{font-size:clamp(30px,4.5vw,50px);font-weight:900;line-height:1.15;letter-spacing:-1px;margin-bottom:22px}
+.art-meta{display:flex;align-items:center;gap:22px;color:rgba(255,255,255,.35);font-size:13px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+
+.art-layout{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:start}
+
+.art-body{min-width:0;overflow-wrap:break-word;word-break:break-word;font-size:17px;line-height:1.80;color:rgba(255,255,255,.78);padding-bottom:60px}
+.art-body p{margin-bottom:22px}
+.art-body h2{font-size:26px;font-weight:800;color:#F1F5F9;margin:48px 0 16px;letter-spacing:-.3px;line-height:1.3}
+.art-body h3{font-size:19px;font-weight:700;color:#F1F5F9;margin:28px 0 12px;letter-spacing:-.1px}
+.art-body ul,.art-body ol{margin:0 0 22px 22px}
+.art-body li{margin-bottom:9px;color:rgba(255,255,255,.72)}
+.art-body ul li::marker{color:#14B8A6}
+.art-body ol li::marker{color:#2DD4BF;font-weight:700}
+.art-body strong{color:#F1F5F9;font-weight:700}
+.art-body a{color:#2DD4BF;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(45,212,191,.4);transition:text-decoration-color .2s}
+.art-body a:hover{text-decoration-color:#2DD4BF}
+blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,184,166,.06);border-radius:0 10px 10px 0;margin:28px 0;font-style:italic;color:rgba(255,255,255,.72);font-size:16px}
+.tip-box{background:rgba(20,184,166,.07);border:1px solid rgba(20,184,166,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.tip-box b{color:#2DD4BF;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.warn-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.warn-box b{color:#FBBF24;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.hot-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.22);border-radius:12px;padding:20px 22px;margin:28px 0}
+.hot-box b{color:#F87171;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.info-box{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.info-box b{color:#60A5FA;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+
+/* Agent type cards */
+.agent-card{background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:30px;margin:36px 0;position:relative;overflow:hidden}
+.agent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.agent-card.coding::before{background:linear-gradient(90deg,#14B8A6,#06B6D4)}
+.agent-card.testing::before{background:linear-gradient(90deg,#8B5CF6,#A78BFA)}
+.agent-card.devops::before{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.agent-card.review::before{background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+.agent-card.docs::before{background:linear-gradient(90deg,#10B981,#34D399)}
+
+.agent-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.agent-emoji{font-size:28px;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-info h3{font-size:20px;font-weight:800;color:#F1F5F9;margin:0 0 4px;letter-spacing:-.2px}
+.agent-info .agent-tagline{font-size:13px;color:rgba(255,255,255,.42)}
+.agent-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.3px;margin-left:auto;white-space:nowrap}
+.badge-mature{background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28);color:#2DD4BF}
+.badge-emerging{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#FBBF24}
+.badge-early{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.45)}
+
+.agent-body p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.72;margin-bottom:16px}
+.examples-list{background:rgba(255,255,255,.03);border-radius:10px;padding:16px 18px;margin:14px 0}
+.examples-list h5{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.30);margin-bottom:10px}
+.examples-list ul{margin:0 0 0 16px}
+.examples-list li{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:6px}
+.examples-list li::marker{color:#14B8A6}
+.tools-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tool-chip{background:rgba(20,184,166,.10);border:1px solid rgba(20,184,166,.22);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;color:#2DD4BF}
+
+/* Comparison table */
+.cmp-table-wrap{overflow-x:auto;margin:28px 0;border-radius:12px;border:1px solid rgba(255,255,255,.07)}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.cmp-table th{background:rgba(20,184,166,.10);color:#2DD4BF;padding:12px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.cmp-table th:first-child{color:rgba(255,255,255,.45);min-width:160px}
+.cmp-table td{padding:11px 14px;border-top:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.65);vertical-align:middle;line-height:1.45;font-size:13px}
+.cmp-table td:first-child{color:rgba(255,255,255,.42);font-weight:600;font-size:12px;white-space:nowrap}
+.cmp-table tr:hover td{background:rgba(255,255,255,.02)}
+.check{color:#34D399}
+.cross{color:#F87171}
+.partial{color:#FBBF24}
+
+/* Verdict grid */
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.verdict-card{background:rgba(10,22,40,.7);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px}
+.verdict-card .v-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+.verdict-card .v-title{font-size:15px;font-weight:700;color:#F1F5F9;margin-bottom:6px}
+.verdict-card .v-desc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.6}
+
+/* Steps */
+.step-list{counter-reset:steps;list-style:none;margin:0 0 22px;padding:0}
+.step-list li{counter-increment:steps;display:flex;gap:16px;margin-bottom:20px;align-items:flex-start}
+.step-list li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;border-radius:50%;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.30);color:#2DD4BF;font-size:13px;font-weight:800;margin-top:1px}
+.step-content strong{display:block;color:#F1F5F9;font-size:16px;font-weight:700;margin-bottom:5px}
+.step-content span{font-size:14px;color:rgba(255,255,255,.55);line-height:1.65}
+
+.art-cta{background:linear-gradient(135deg,rgba(20,184,166,.13),rgba(59,130,246,.08));border:1px solid rgba(20,184,166,.22);border-radius:16px;padding:36px;text-align:center;margin:44px 0}
+.art-cta h3{font-size:22px;font-weight:800;margin-bottom:10px}
+.art-cta p{color:rgba(255,255,255,.52);font-size:15px;margin-bottom:22px;line-height:1.6}
+.art-cta a{display:inline-block;background:linear-gradient(90deg,#14B8A6,#3B82F6);color:#fff;padding:12px 28px;border-radius:9px;font-size:14px;font-weight:700;transition:opacity .2s}
+.art-cta a:hover{opacity:.86;text-decoration:none}
+
+.art-sidebar{position:sticky;top:80px}
+.sb-card{background:rgba(10,22,40,.8);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px;margin-bottom:18px}
+.sb-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:16px}
+.toc-list{list-style:none;padding:0}
+.toc-list li{margin-bottom:9px}
+.toc-list a{font-size:13px;color:rgba(255,255,255,.45);display:block;padding-left:10px;border-left:1px solid rgba(255,255,255,.08);line-height:1.5;transition:color .18s,border-color .18s}
+.toc-list a:hover,.toc-list a.active{color:#2DD4BF;border-left-color:#14B8A6;text-decoration:none}
+.rel-post{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start}
+.rel-icon{width:38px;height:38px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rel-post a{font-size:13px;font-weight:600;color:rgba(255,255,255,.65);line-height:1.4;transition:color .2s;display:block;margin-bottom:3px}
+.rel-post a:hover{color:#2DD4BF;text-decoration:none}
+.rel-cat{font-size:11px;color:rgba(255,255,255,.28)}
+
+.b-footer{background:#020810;border-top:1px solid rgba(255,255,255,.07);padding:56px 24px 32px}
+.b-footer-inner{max-width:1200px;margin:0 auto}
+.b-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.b-footer-brand p{color:rgba(255,255,255,.38);font-size:13px;line-height:1.7;margin-top:14px;max-width:230px}
+.b-footer-col h5{color:#F1F5F9;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.b-footer-col a{display:block;color:rgba(255,255,255,.38);font-size:13px;margin-bottom:9px;transition:color .2s}
+.b-footer-col a:hover{color:#2DD4BF}
+.b-footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
+
+@media(max-width:900px){.art-layout{grid-template-columns:1fr}.art-sidebar{display:none}.verdict-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.b-nav-links{display:none}.b-nav-cta{margin-left:auto}.art-header h1{font-size:28px}.art-body{font-size:16px}.b-footer-grid{grid-template-columns:1fr;gap:24px}.agent-card{padding:20px}}
+
+.faq-block{margin:44px 0}
+.faq-block h2{font-size:26px;font-weight:800;color:#F1F5F9;margin-bottom:22px;letter-spacing:-.3px}
+.faq-entry{border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:10px;overflow:hidden;background:rgba(10,22,40,.6)}
+.faq-entry summary{padding:17px 22px;font-size:15px;font-weight:700;color:#F1F5F9;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.4}
+.faq-entry summary::-webkit-details-marker{display:none}
+.faq-entry summary::after{content:'+';color:#2DD4BF;font-size:18px;font-weight:400;flex-shrink:0;transition:transform .2s}
+.faq-entry[open] summary::after{transform:rotate(45deg)}
+.faq-entry[open]{border-color:rgba(20,184,166,.22)}
+.faq-ans{padding:0 22px 18px;font-size:14px;color:rgba(255,255,255,.62);line-height:1.75}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<nav class="b-nav">
+  <div class="b-nav-inner">
+    <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+    <div class="b-nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/blog/" class="active">Blog</a>
+    </div>
+    <a href="https://app.projiq.app/register-org" class="b-nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<div class="b-crumb">
+  <a href="/">Home</a><span class="b-crumb-sep">›</span>
+  <a href="/blog/">Blog</a><span class="b-crumb-sep">›</span>
+  <span>How Long Should a Sprint Be?</span>
+</div>
+
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Scrum</span><h1>How Long Should a Sprint Be? 1 vs 2 vs 4 Weeks Compared</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2027-03-05">March 5, 2027</time></span><span>9 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<p>Two-week sprints are so common that many teams never question them. Yet the <a href="https://scrumguides.org/scrum-guide.html" target="_blank" rel="noopener">Scrum Guide</a> only says that Sprints are "fixed length events of one month or less". One, two, three and four weeks are all valid. The right choice depends on how quickly your priorities change, how big your work items are, and how much ceremony overhead your team can absorb.</p>
+<p>This guide compares one-, two- and four-week sprints side by side, shows the trade-offs with a worked example, gives you a set of questions to pick a length, and explains how to change length without breaking your planning data.</p>
+
+<h2 id="rules">What the Scrum Guide actually says</h2>
+<p>The 2020 Scrum Guide sets a few rules that matter here:</p>
+<ul>
+<li><strong>One month or less.</strong> Longer sprints risk the sprint goal becoming invalid, complexity growing and risk increasing.</li>
+<li><strong>Fixed length.</strong> A new sprint starts immediately after the previous one ends. Length should be consistent, so the team builds a reliable rhythm.</li>
+<li><strong>Events are scaled to the sprint.</strong> Sprint Planning is timeboxed to a maximum of eight hours for a one-month sprint, the Sprint Review to four hours and the Retrospective to three. For shorter sprints, these events are usually shorter.</li>
+</ul>
+<p>The guide also notes that shorter sprints can be used to generate more learning cycles and limit the risk of cost and effort to a smaller time frame. It does not name a "correct" length. That choice belongs to the Scrum Team. For an overview of every event, see our guide to <a href="/blog/scrum-ceremonies/">Scrum ceremonies</a>.</p>
+
+<h2 id="compare">1 vs 2 vs 4 weeks compared</h2>
+<figure style="margin:32px 0;background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px 18px 12px">
+<svg viewBox="0 0 640 320" width="100%" role="img" aria-label="The same four weeks split three ways. With one-week sprints the team has four sprint boundaries, and so four chances to review working software with stakeholders and adjust the plan. With two-week sprints there are two. With four-week sprints there is one, at the very end. Shorter sprints give more feedback points but spend a larger share of time on planning and review.">
+<text x="20" y="66" fill="#34D399" font-size="14" font-weight="800">1 week</text><rect x="123" y="40" width="114" height="40" rx="10" fill="rgba(16,185,129,.12)" stroke="#34D399" stroke-opacity=".6"/><text x="180" y="65" fill="rgba(255,255,255,.7)" font-size="12" text-anchor="middle">Sprint 1</text><path d="M237 86 l7 7 l-7 7 l-7 -7 z" fill="#34D399"/><rect x="243" y="40" width="114" height="40" rx="10" fill="rgba(16,185,129,.12)" stroke="#34D399" stroke-opacity=".6"/><text x="300" y="65" fill="rgba(255,255,255,.7)" font-size="12" text-anchor="middle">Sprint 2</text><path d="M357 86 l7 7 l-7 7 l-7 -7 z" fill="#34D399"/><rect x="363" y="40" width="114" height="40" rx="10" fill="rgba(16,185,129,.12)" stroke="#34D399" stroke-opacity=".6"/><text x="420" y="65" fill="rgba(255,255,255,.7)" font-size="12" text-anchor="middle">Sprint 3</text><path d="M477 86 l7 7 l-7 7 l-7 -7 z" fill="#34D399"/><rect x="483" y="40" width="114" height="40" rx="10" fill="rgba(16,185,129,.12)" stroke="#34D399" stroke-opacity=".6"/><text x="540" y="65" fill="rgba(255,255,255,.7)" font-size="12" text-anchor="middle">Sprint 4</text><path d="M597 86 l7 7 l-7 7 l-7 -7 z" fill="#34D399"/>
+<text x="20" y="146" fill="#60A5FA" font-size="14" font-weight="800">2 weeks</text><rect x="123" y="120" width="234" height="40" rx="10" fill="rgba(59,130,246,.12)" stroke="#60A5FA" stroke-opacity=".6"/><text x="240" y="145" fill="rgba(255,255,255,.7)" font-size="12" text-anchor="middle">Sprint 1</text><path d="M357 166 l7 7 l-7 7 l-7 -7 z" fill="#60A5FA"/><rect x="363" y="120" width="234" height="40" rx="10" fill="rgba(59,130,246,.12)" stroke="#60A5FA" stroke-opacity=".6"/><text x="480" y="145" fill="rgba(255,255,255,.7)" font-size="12" text-anchor="middle">Sprint 2</text><path d="M597 166 l7 7 l-7 7 l-7 -7 z" fill="#60A5FA"/>
+<text x="20" y="226" fill="#FBBF24" font-size="14" font-weight="800">4 weeks</text><rect x="123" y="200" width="474" height="40" rx="10" fill="rgba(245,158,11,.12)" stroke="#FBBF24" stroke-opacity=".6"/><text x="360" y="225" fill="rgba(255,255,255,.7)" font-size="12" text-anchor="middle">Sprint 1</text><path d="M597 246 l7 7 l-7 7 l-7 -7 z" fill="#FBBF24"/>
+<g fill="rgba(255,255,255,.5)" font-size="11" text-anchor="middle">
+<text x="180" y="290">Week 1</text><text x="300" y="290">Week 2</text><text x="420" y="290">Week 3</text><text x="540" y="290">Week 4</text>
+<text x="360" y="22">◆ = review and replan point: 4, 2 or 1 in the same four weeks</text>
+</g>
+</svg>
+<figcaption style="font-size:13px;color:rgba(255,255,255,.45);margin-top:8px;text-align:center">Shorter sprints give you more chances to inspect and adapt; longer sprints give you more uninterrupted build time between them.</figcaption>
+</figure>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th></th><th>1 week</th><th>2 weeks</th><th>4 weeks</th></tr></thead>
+<tbody>
+<tr><td>Feedback loop</td><td>Very fast: stakeholders see progress weekly</td><td>Fast, and enough time for meaningful increments</td><td>Slow: a wrong direction can cost a month</td></tr>
+<tr><td>Share of time in events</td><td>Highest</td><td>Moderate</td><td>Lowest</td></tr>
+<tr><td>Size of work that fits</td><td>Small stories only; needs strong splitting</td><td>Most well-split stories</td><td>Larger, more complex items</td></tr>
+<tr><td>Planning accuracy</td><td>High; short horizon is easy to predict</td><td>Good</td><td>Lower; more surprises in a month</td></tr>
+<tr><td>Response to change</td><td>Can re-prioritize every week</td><td>Every two weeks</td><td>Pressure to break the sprint when priorities shift</td></tr>
+<tr><td>Typical fit</td><td>Early-stage products, fast-moving markets, maintenance teams</td><td>Most product teams</td><td>Hardware, regulated environments, heavy external dependencies</td></tr>
+</tbody></table></div>
+
+<h2 id="one-week">One-week sprints</h2>
+<p><strong>Pros.</strong> Priorities can change every week without breaking a sprint. Plans are easy to get right because the horizon is short. Problems surface quickly: if a story is stuck on Tuesday, everybody notices. Teams that are new to Scrum also learn faster, because they get four retrospectives a month instead of one.</p>
+<p><strong>Cons.</strong> Planning, review and retrospective take a bigger share of the week. Stories must be split very small, which is good discipline but hard for some kinds of work. Anything that needs a few days of uninterrupted research can feel squeezed, and a single sick day or production incident can wipe out a large part of the sprint.</p>
+<p><strong>Choose it when</strong> you are an early-stage product still searching for fit, your priorities change weekly, or your team handles a lot of small, independent items.</p>
+
+<h2 id="two-week">Two-week sprints</h2>
+<p><strong>Pros.</strong> Enough time to finish meaningful, tested increments, but short enough to react to change. Ceremony overhead is moderate. Because it is the most common choice, it is the easiest to align with other teams, and most tools and templates assume it.</p>
+<p><strong>Cons.</strong> It can become a default that nobody chose on purpose. Some teams find the first week relaxed and the second week a scramble. If priorities change weekly, two weeks can still feel too long.</p>
+<p><strong>Choose it when</strong> you have no strong reason for another length. It is a sensible starting point for most software product teams, and you can adjust after a few sprints of evidence.</p>
+
+<h2 id="four-week">Four-week sprints</h2>
+<p><strong>Pros.</strong> Lowest ceremony overhead. Room for larger items, longer research spikes and work with external parties, such as hardware suppliers or compliance reviews, that cannot move faster than a few weeks.</p>
+<p><strong>Cons.</strong> Feedback is slow, so a misunderstanding can cost a month. Plans for four weeks are harder to get right, and mid-sprint changes become tempting, which undermines the sprint goal. Many teams also find that work drifts: with a month to go, there is little urgency in week one.</p>
+<p><strong>Choose it when</strong> your work genuinely cannot be split into smaller valuable increments, your stakeholders can only meet monthly, or you work in a regulated or hardware environment with long lead times.</p>
+<div class="info-box"><b>What about three weeks?</b>Three-week sprints are perfectly valid and a reasonable middle ground when two weeks feels rushed and four feels slow. The main drawback is practical: they do not line up neatly with calendar months or with other teams on two-week cycles.</div>
+
+<h2 id="overhead">A worked example: the cost of ceremonies</h2>
+<p>Here is an illustrative comparison for a team of six, assuming events scaled roughly in proportion to the Scrum Guide's maximum timeboxes. Your numbers will differ, but the pattern is typical.</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Event (per sprint)</th><th>1-week sprint</th><th>2-week sprint</th><th>4-week sprint</th></tr></thead>
+<tbody>
+<tr><td>Sprint Planning</td><td>1.5 h</td><td>3 h</td><td>6 h</td></tr>
+<tr><td>Sprint Review</td><td>45 min</td><td>1.5 h</td><td>3 h</td></tr>
+<tr><td>Retrospective</td><td>45 min</td><td>1.5 h</td><td>2.5 h</td></tr>
+<tr><td>Backlog refinement</td><td>1 h</td><td>2 h</td><td>4 h</td></tr>
+<tr><td><strong>Total per four weeks</strong></td><td><strong>16 h</strong></td><td><strong>16 h</strong></td><td><strong>15.5 h</strong></td></tr>
+</tbody></table></div>
+<p>The surprise: if you scale events with sprint length, the total time in events over a month is roughly the same. What changes is <em>how often</em> you switch into planning mode, and how much fixed overhead each event has (getting people in the room, context switching, setup). In practice, short events rarely shrink in exact proportion, so one-week sprints do cost somewhat more. But the difference is smaller than many teams assume, and it buys four feedback loops instead of one.</p>
+<p>If events are taking far longer than this, the sprint length is probably not the problem. Our guide to <a href="/blog/sprint-planning-guide/">sprint planning</a> covers how to keep planning focused.</p>
+
+<h2 id="choose">How to choose: five questions</h2>
+<ol class="step-list">
+<li><div class="step-content"><strong>How often do priorities really change?</strong><span>If urgent new work arrives weekly and disrupts plans, a shorter sprint absorbs it at the boundary instead of breaking the sprint.</span></div></li>
+<li><div class="step-content"><strong>Can you finish a valuable, tested increment in the time?</strong><span>If your typical story takes eight working days, a one-week sprint will not work until you get better at splitting. Our guide to <a href="/blog/how-to-write-user-stories/">writing user stories</a> helps.</span></div></li>
+<li><div class="step-content"><strong>How often can stakeholders give feedback?</strong><span>A sprint review with nobody from outside the team loses much of its value. Match length to a review cadence stakeholders will actually attend.</span></div></li>
+<li><div class="step-content"><strong>How mature is the team?</strong><span>New teams benefit from shorter sprints because they learn faster from more retrospectives. Experienced teams can choose based on the work.</span></div></li>
+<li><div class="step-content"><strong>What are your external constraints?</strong><span>Release trains, other teams' cadences, compliance reviews or supplier lead times can make one length clearly better than the others.</span></div></li>
+</ol>
+<div class="tip-box"><b>If you are unsure, start with two weeks</b>Run at least four or five sprints before judging. Then use your retrospectives to ask whether the length is helping or hurting, and change it deliberately if needed.</div>
+
+<h2 id="changing">Changing your sprint length</h2>
+<p>Changing length is fine, but do it rarely and on purpose. Some practical rules:</p>
+<ul>
+<li><strong>Change at a sprint boundary</strong>, never mid-sprint, and agree it in a retrospective.</li>
+<li><strong>Reset expectations on velocity.</strong> Velocity from two-week sprints cannot simply be halved for one-week sprints; there are fewer interruptions to share across a longer sprint and more fixed overhead in a short one. Use the first two or three sprints at the new length to build a fresh baseline. Our guide to <a href="/blog/sprint-velocity/">sprint velocity</a> explains why.</li>
+<li><strong>Keep it for a while.</strong> Give a new length at least four sprints before judging it. Flipping back and forth destroys the rhythm that makes sprints useful.</li>
+<li><strong>Do not stretch a sprint to fit unfinished work.</strong> Extending this sprint by "just two days" hides the real problem, which is usually too much work or work that is too big.</li>
+</ul>
+<p>If your team keeps fighting the sprint boundary because work arrives continuously and unpredictably, sprints may not be the right model at all. A flow-based approach can fit better; see <a href="/blog/kanban-vs-scrum/">Kanban vs Scrum</a>.</p>
+
+<h2 id="mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Varying the length sprint by sprint.</strong> A two-week sprint, then three, then one makes planning data meaningless.</li>
+<li><strong>Choosing length to hide problems.</strong> Moving to four weeks because work keeps spilling over usually means stories are too big, not that sprints are too short.</li>
+<li><strong>Skipping events in short sprints.</strong> One-week sprints still need a review and a retrospective, just shorter ones.</li>
+<li><strong>Treating the sprint as a deadline for everything.</strong> The sprint goal is the commitment. Not every item in the sprint backlog is a promise.</li>
+<li><strong>Ignoring what the team says.</strong> If retrospectives keep raising the same complaint about pace, take it seriously and test a change.</li>
+</ul>
+
+<h2 id="projiq">Run sprints of any rhythm in Projiq</h2>
+<p>In Projiq, you plan a sprint from the Backlog: filter by priority or issue type, select the issues you want, and move them into the sprint. Give each sprint a goal so the team knows what the commitment really is. Sprints also appear on the project roadmap next to your epics, which helps when you are lining up sprint boundaries with larger deliverables.</p>
+<p>Each sprint report shows story point metrics and a breakdown of issues by status, so after a change in sprint length you can compare a few sprints and see whether the new rhythm is working. Because boards update in real time, the picture is current without anyone updating a spreadsheet. Sprints and sprint reports are available on the Professional plan and above.</p>
+<div class="art-cta"><h3>Find the rhythm that fits your team</h3><p>Plan sprints from a prioritized backlog, set a goal and compare sprint reports on a live board.</p><a href="https://app.projiq.app/register-org">Start your free trial</a></div><section class="faq-block"><h2 id="faq">Frequently asked questions</h2><details class="faq-entry"><summary>What is the most common sprint length?</summary><div class="faq-ans">Two weeks is the most widely used sprint length for software teams. It balances fast feedback with enough time to finish meaningful, tested work. It is a sensible default if you have no strong reason to choose another length.</div></details><details class="faq-entry"><summary>What is the maximum sprint length in Scrum?</summary><div class="faq-ans">The Scrum Guide says sprints are fixed-length events of one month or less. Anything longer is not a Scrum sprint. One, two, three and four-week sprints are all valid.</div></details><details class="faq-entry"><summary>Are one-week sprints a good idea?</summary><div class="faq-ans">They can be, especially for early-stage products, fast-changing priorities and teams that are new to Scrum. They give fast feedback and easy planning, but require very small stories and a higher share of time in events.</div></details><details class="faq-entry"><summary>Can you change sprint length?</summary><div class="faq-ans">Yes, but change it at a sprint boundary, agree it as a team, and keep the new length for at least four sprints before judging it. Expect to rebuild your velocity baseline after the change.</div></details><details class="faq-entry"><summary>Should sprint length ever vary from sprint to sprint?</summary><div class="faq-ans">No. The Scrum Guide describes sprints as fixed-length events, and a consistent length gives the team a predictable rhythm and comparable planning data. Holidays can reduce capacity, but keep the length and plan less work instead.</div></details><details class="faq-entry"><summary>Do longer sprints mean less time in meetings?</summary><div class="faq-ans">Less often, but not necessarily less in total. If events are scaled to sprint length, the time spent over a month is similar. Longer sprints mainly reduce how often the team switches into planning mode, at the cost of slower feedback.</div></details></section><h2 id="sources">Sources and further reading</h2><p>The comparison, worked example and recommendations above are Projiq's editorial guidance; event durations in the example are illustrative.</p><ul><li><a href="https://scrumguides.org/scrum-guide.html">Ken Schwaber and Jeff Sutherland: The Scrum Guide (2020)</a></li><li>Mike Cohn: <em>Succeeding with Agile: Software Development Using Scrum</em> (Addison-Wesley, 2009)</li><li>Mike Cohn: <em>Agile Estimating and Planning</em> (Prentice Hall, 2005)</li><li>Jeff Sutherland: <em>Scrum: The Art of Doing Twice the Work in Half the Time</em> (Crown Business, 2014)</li><li><a href="https://www.atlassian.com/agile/scrum/sprints">Atlassian: Sprints (Agile Coach)</a></li></ul></article><aside class="art-sidebar"><div class="sb-card"><h4>On this page</h4><ul class="toc-list"><li><a href="#rules">What the Scrum Guide says</a></li><li><a href="#compare">1 vs 2 vs 4 weeks</a></li><li><a href="#one-week">One-week sprints</a></li><li><a href="#two-week">Two-week sprints</a></li><li><a href="#four-week">Four-week sprints</a></li><li><a href="#overhead">The cost of ceremonies</a></li><li><a href="#choose">How to choose</a></li><li><a href="#changing">Changing sprint length</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#projiq">Sprints in Projiq</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></div><div class="sb-card"><h4>Related articles</h4><ul class="toc-list"><li><a href="/blog/sprint-planning-guide/">Sprint planning guide</a></li><li><a href="/blog/sprint-velocity/">Sprint velocity</a></li><li><a href="/blog/scrum-ceremonies/">Scrum ceremonies</a></li></ul></div></aside></div></main>
+<footer class="b-footer">
+  <div class="b-footer-inner">
+    <div class="b-footer-grid">
+      <div class="b-footer-brand">
+        <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+        <p>Project management built for engineering organizations. Sprints, boards, timelines, and real-time collaboration — one plan for your whole org.</p>
+        <div class="b-social" style="display:flex;gap:10px;margin-top:16px"><a href="https://www.linkedin.com/company/projiqapp/" target="_blank" rel="noopener" aria-label="Projiq on LinkedIn" title="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/@ProjiQApp" target="_blank" rel="noopener" aria-label="Projiq on YouTube" title="YouTube" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/projiq.app/" target="_blank" rel="noopener" aria-label="Projiq on Instagram" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></div>
+      </div>
+      <div class="b-footer-col">
+        <h5>Product</h5>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#security">Security</a>
+        <a href="https://app.projiq.app/login">Sign In</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Blog</h5>
+        <a href="/blog/">All Articles</a>
+        <a href="/blog/ai-agents-engineering/">AI Agents 2026</a>
+        <a href="/blog/best-ai-coding-tools/">AI Coding Tools</a>
+        <a href="/blog/reduce-context-switching/">Context Switching</a>
+        <a href="/blog/dora-metrics/">DORA Metrics</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Alternatives</h5>
+        <a href="/jira-alternative/">Jira Alternative</a>
+        <a href="/linear-alternative/">Linear Alternative</a>
+        <a href="/asana-alternative/">Asana Alternative</a>
+        <a href="https://app.projiq.app/register-org">Free Trial</a>
+      </div>
+    </div>
+    <div class="b-footer-bottom">
+      <span class="b-footer-copy">© 2026 Projiq. All rights reserved.</span>
+      <a href="https://www.linkedin.com/company/porjiq-app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.38);font-size:12px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#2DD4BF'" onmouseout="this.style.color='rgba(255,255,255,.38)'"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      <span class="b-footer-copy">Built for engineering organizations.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var prog=document.getElementById('prog');
+  window.addEventListener('scroll',function(){
+    var d=document.documentElement;
+    var pct=(d.scrollTop||document.body.scrollTop)/(d.scrollHeight-d.clientHeight||1)*100;
+    prog.style.width=Math.min(pct,100)+'%';
+  },{passive:true});
+  var links=document.querySelectorAll('.art-sidebar .sb-card:first-child .toc-list a');
+  var heads=Array.from(links).map(function(l){
+    var id=l.getAttribute('href').replace('#','');
+    return document.getElementById(id);
+  }).filter(Boolean);
+  window.addEventListener('scroll',function(){
+    var top=window.scrollY+100;
+    var cur=heads[0];
+    heads.forEach(function(h){if(h&&h.offsetTop<=top)cur=h;});
+    links.forEach(function(l){l.classList.toggle('active',cur&&l.getAttribute('href')==='#'+cur.id);});
+  },{passive:true});
+})();
+</script>
+<style>.back-top{position:fixed;bottom:32px;right:32px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#14B8A6,#3B82F6);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,box-shadow .2s;z-index:500;box-shadow:0 4px 18px rgba(20,184,166,.40)}.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}.back-top:hover{box-shadow:0 6px 28px rgba(20,184,166,.60)}.back-top svg{display:block}@media(max-width:600px){.back-top{bottom:20px;right:20px;width:42px;height:42px}}</style>
+<button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4 9l5-5 5 5"/></svg></button>
+<script>var _bt=document.getElementById('back-top');window.addEventListener('scroll',function(){_bt.classList.toggle('visible',window.scrollY>320)},{passive:true});</script>
+</body>
+</html>

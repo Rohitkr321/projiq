@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Manager vs Project Manager: Roles, Skills and Who Does What | Projiq Blog</title>
+<meta name="description" content="What a product manager and a project manager each own, the skills they need, a side-by-side comparison, how they split a real engineering project, and what to do when you only have one.">
+<link rel="canonical" href="https://projiq.app/blog/product-manager-vs-project-manager/">
+<meta property="og:title" content="Product Manager vs Project Manager: Roles, Skills and Who Does What">
+<meta property="og:description" content="What a product manager and a project manager each own, the skills they need, a side-by-side comparison, how they split a real engineering project, and what to do when you only have one.">
+<meta property="og:image" content="https://projiq.app/og.png">
+<meta property="og:url" content="https://projiq.app/blog/product-manager-vs-project-manager/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-02-26">
+<meta property="article:author" content="Projiq Team">
+<meta property="article:section" content="Product Management">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Product Manager vs Project Manager: Roles, Skills and Who Does What">
+<meta name="twitter:image" content="https://projiq.app/og.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Product Manager vs Project Manager: Roles, Skills and Who Does What","description":"What a product manager and a project manager each own, the skills they need, a side-by-side comparison, how they split a real engineering project, and what to do when you only have one.","author":{"@type":"Organization","name":"Projiq Team"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2027-02-26","dateModified":"2027-02-26","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/product-manager-vs-project-manager/"},"image":"https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projiq.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://projiq.app/blog/"},{"@type":"ListItem","position":3,"name":"Product Manager vs Project Manager","item":"https://projiq.app/blog/product-manager-vs-project-manager/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the main difference between a product manager and a project manager?","acceptedAnswer":{"@type":"Answer","text":"A product manager decides what to build and why, and is measured on product outcomes over the life of the product. A project manager plans and coordinates the delivery of a specific project, and is measured on delivering the agreed scope on time and within budget."}},{"@type":"Question","name":"Is a product manager higher than a project manager?","acceptedAnswer":{"@type":"Answer","text":"No. They are different roles with different accountabilities, not levels in the same ladder. Both have junior and senior versions, and on a healthy team they work as partners."}},{"@type":"Question","name":"Can one person be both product manager and project manager?","acceptedAnswer":{"@type":"Answer","text":"Yes, especially in small companies, but it is hard to do both well for long. Delivery work is urgent and tends to crowd out customer research and strategy. If one person holds both roles, protect time for product discovery."}},{"@type":"Question","name":"Is a Scrum Product Owner the same as a product manager?","acceptedAnswer":{"@type":"Answer","text":"They overlap heavily. The Scrum Guide makes the Product Owner accountable for maximising product value and ordering the Product Backlog. Some companies give both titles to one person; others have a product manager focused on strategy and a product owner working day to day with a team."}},{"@type":"Question","name":"Does Scrum have a project manager?","acceptedAnswer":{"@type":"Answer","text":"No. Scrum defines three accountabilities: Product Owner, Scrum Master and Developers. Planning and coordination within a team are shared. Project or programme managers often still exist outside the team, coordinating work across several teams or with outside parties."}},{"@type":"Question","name":"Which certifications help for each role?","acceptedAnswer":{"@type":"Answer","text":"For project managers, PMI's PMP and PRINCE2 are widely recognised, along with agile delivery certificates. Product management has no single standard credential; Scrum product owner certificates such as CSPO or PSPO are common, but experience and results usually matter more."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#030812;color:#F1F5F9;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.prog{position:fixed;top:60px;left:0;height:3px;background:linear-gradient(90deg,#14B8A6,#06B6D4,#3B82F6);width:0;z-index:300;transition:width .08s linear}
+
+.b-nav{position:sticky;top:0;z-index:200;background:rgba(3,8,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.b-nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center}
+.b-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#F1F5F9;flex-shrink:0}
+.b-logo-mark{flex-shrink:0;display:block}.b-dot-app{color:#06B6D4}
+.b-nav-links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.b-nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.55);transition:color .2s}
+.b-nav-links a:hover,.b-nav-links a.active{color:#F1F5F9}
+.b-nav-cta{background:linear-gradient(90deg,#3B82F6,#8B5CF6);color:#fff;padding:8px 20px;border-radius:9px;font-size:13px;font-weight:700;flex-shrink:0;transition:opacity .2s}
+.b-nav-cta:hover{opacity:.86}
+
+.b-crumb{max-width:1200px;margin:0 auto;padding:28px 24px 0;display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.35);flex-wrap:wrap}
+.b-crumb a{color:rgba(255,255,255,.38);transition:color .2s}
+.b-crumb a:hover{color:#14B8A6}
+.b-crumb-sep{color:rgba(255,255,255,.18)}
+
+.art-wrap{max-width:1200px;margin:0 auto;padding:32px 24px 0}
+.art-header{margin-bottom:44px}
+.art-cat{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(20,184,166,.11);border:1px solid rgba(20,184,166,.28);color:#2DD4BF;margin-bottom:18px}
+.art-header h1{font-size:clamp(30px,4.5vw,50px);font-weight:900;line-height:1.15;letter-spacing:-1px;margin-bottom:22px}
+.art-meta{display:flex;align-items:center;gap:22px;color:rgba(255,255,255,.35);font-size:13px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+
+.art-layout{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:start}
+
+.art-body{min-width:0;overflow-wrap:break-word;word-break:break-word;font-size:17px;line-height:1.80;color:rgba(255,255,255,.78);padding-bottom:60px}
+.art-body p{margin-bottom:22px}
+.art-body h2{font-size:26px;font-weight:800;color:#F1F5F9;margin:48px 0 16px;letter-spacing:-.3px;line-height:1.3}
+.art-body h3{font-size:19px;font-weight:700;color:#F1F5F9;margin:28px 0 12px;letter-spacing:-.1px}
+.art-body ul,.art-body ol{margin:0 0 22px 22px}
+.art-body li{margin-bottom:9px;color:rgba(255,255,255,.72)}
+.art-body ul li::marker{color:#14B8A6}
+.art-body ol li::marker{color:#2DD4BF;font-weight:700}
+.art-body strong{color:#F1F5F9;font-weight:700}
+.art-body a{color:#2DD4BF;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(45,212,191,.4);transition:text-decoration-color .2s}
+.art-body a:hover{text-decoration-color:#2DD4BF}
+blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,184,166,.06);border-radius:0 10px 10px 0;margin:28px 0;font-style:italic;color:rgba(255,255,255,.72);font-size:16px}
+.tip-box{background:rgba(20,184,166,.07);border:1px solid rgba(20,184,166,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.tip-box b{color:#2DD4BF;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.warn-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.warn-box b{color:#FBBF24;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.hot-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.22);border-radius:12px;padding:20px 22px;margin:28px 0}
+.hot-box b{color:#F87171;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.info-box{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.info-box b{color:#60A5FA;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+
+/* Agent type cards */
+.agent-card{background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:30px;margin:36px 0;position:relative;overflow:hidden}
+.agent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.agent-card.coding::before{background:linear-gradient(90deg,#14B8A6,#06B6D4)}
+.agent-card.testing::before{background:linear-gradient(90deg,#8B5CF6,#A78BFA)}
+.agent-card.devops::before{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.agent-card.review::before{background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+.agent-card.docs::before{background:linear-gradient(90deg,#10B981,#34D399)}
+
+.agent-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.agent-emoji{font-size:28px;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-info h3{font-size:20px;font-weight:800;color:#F1F5F9;margin:0 0 4px;letter-spacing:-.2px}
+.agent-info .agent-tagline{font-size:13px;color:rgba(255,255,255,.42)}
+.agent-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.3px;margin-left:auto;white-space:nowrap}
+.badge-mature{background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28);color:#2DD4BF}
+.badge-emerging{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#FBBF24}
+.badge-early{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.45)}
+
+.agent-body p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.72;margin-bottom:16px}
+.examples-list{background:rgba(255,255,255,.03);border-radius:10px;padding:16px 18px;margin:14px 0}
+.examples-list h5{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.30);margin-bottom:10px}
+.examples-list ul{margin:0 0 0 16px}
+.examples-list li{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:6px}
+.examples-list li::marker{color:#14B8A6}
+.tools-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tool-chip{background:rgba(20,184,166,.10);border:1px solid rgba(20,184,166,.22);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;color:#2DD4BF}
+
+/* Comparison table */
+.cmp-table-wrap{overflow-x:auto;margin:28px 0;border-radius:12px;border:1px solid rgba(255,255,255,.07)}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.cmp-table th{background:rgba(20,184,166,.10);color:#2DD4BF;padding:12px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.cmp-table th:first-child{color:rgba(255,255,255,.45);min-width:160px}
+.cmp-table td{padding:11px 14px;border-top:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.65);vertical-align:middle;line-height:1.45;font-size:13px}
+.cmp-table td:first-child{color:rgba(255,255,255,.42);font-weight:600;font-size:12px;white-space:nowrap}
+.cmp-table tr:hover td{background:rgba(255,255,255,.02)}
+.check{color:#34D399}
+.cross{color:#F87171}
+.partial{color:#FBBF24}
+
+/* Verdict grid */
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.verdict-card{background:rgba(10,22,40,.7);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px}
+.verdict-card .v-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+.verdict-card .v-title{font-size:15px;font-weight:700;color:#F1F5F9;margin-bottom:6px}
+.verdict-card .v-desc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.6}
+
+/* Steps */
+.step-list{counter-reset:steps;list-style:none;margin:0 0 22px;padding:0}
+.step-list li{counter-increment:steps;display:flex;gap:16px;margin-bottom:20px;align-items:flex-start}
+.step-list li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;border-radius:50%;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.30);color:#2DD4BF;font-size:13px;font-weight:800;margin-top:1px}
+.step-content strong{display:block;color:#F1F5F9;font-size:16px;font-weight:700;margin-bottom:5px}
+.step-content span{font-size:14px;color:rgba(255,255,255,.55);line-height:1.65}
+
+.art-cta{background:linear-gradient(135deg,rgba(20,184,166,.13),rgba(59,130,246,.08));border:1px solid rgba(20,184,166,.22);border-radius:16px;padding:36px;text-align:center;margin:44px 0}
+.art-cta h3{font-size:22px;font-weight:800;margin-bottom:10px}
+.art-cta p{color:rgba(255,255,255,.52);font-size:15px;margin-bottom:22px;line-height:1.6}
+.art-cta a{display:inline-block;background:linear-gradient(90deg,#14B8A6,#3B82F6);color:#fff;padding:12px 28px;border-radius:9px;font-size:14px;font-weight:700;transition:opacity .2s}
+.art-cta a:hover{opacity:.86;text-decoration:none}
+
+.art-sidebar{position:sticky;top:80px}
+.sb-card{background:rgba(10,22,40,.8);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px;margin-bottom:18px}
+.sb-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:16px}
+.toc-list{list-style:none;padding:0}
+.toc-list li{margin-bottom:9px}
+.toc-list a{font-size:13px;color:rgba(255,255,255,.45);display:block;padding-left:10px;border-left:1px solid rgba(255,255,255,.08);line-height:1.5;transition:color .18s,border-color .18s}
+.toc-list a:hover,.toc-list a.active{color:#2DD4BF;border-left-color:#14B8A6;text-decoration:none}
+.rel-post{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start}
+.rel-icon{width:38px;height:38px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rel-post a{font-size:13px;font-weight:600;color:rgba(255,255,255,.65);line-height:1.4;transition:color .2s;display:block;margin-bottom:3px}
+.rel-post a:hover{color:#2DD4BF;text-decoration:none}
+.rel-cat{font-size:11px;color:rgba(255,255,255,.28)}
+
+.b-footer{background:#020810;border-top:1px solid rgba(255,255,255,.07);padding:56px 24px 32px}
+.b-footer-inner{max-width:1200px;margin:0 auto}
+.b-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.b-footer-brand p{color:rgba(255,255,255,.38);font-size:13px;line-height:1.7;margin-top:14px;max-width:230px}
+.b-footer-col h5{color:#F1F5F9;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.b-footer-col a{display:block;color:rgba(255,255,255,.38);font-size:13px;margin-bottom:9px;transition:color .2s}
+.b-footer-col a:hover{color:#2DD4BF}
+.b-footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
+
+@media(max-width:900px){.art-layout{grid-template-columns:1fr}.art-sidebar{display:none}.verdict-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.b-nav-links{display:none}.b-nav-cta{margin-left:auto}.art-header h1{font-size:28px}.art-body{font-size:16px}.b-footer-grid{grid-template-columns:1fr;gap:24px}.agent-card{padding:20px}}
+
+.faq-block{margin:44px 0}
+.faq-block h2{font-size:26px;font-weight:800;color:#F1F5F9;margin-bottom:22px;letter-spacing:-.3px}
+.faq-entry{border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:10px;overflow:hidden;background:rgba(10,22,40,.6)}
+.faq-entry summary{padding:17px 22px;font-size:15px;font-weight:700;color:#F1F5F9;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.4}
+.faq-entry summary::-webkit-details-marker{display:none}
+.faq-entry summary::after{content:'+';color:#2DD4BF;font-size:18px;font-weight:400;flex-shrink:0;transition:transform .2s}
+.faq-entry[open] summary::after{transform:rotate(45deg)}
+.faq-entry[open]{border-color:rgba(20,184,166,.22)}
+.faq-ans{padding:0 22px 18px;font-size:14px;color:rgba(255,255,255,.62);line-height:1.75}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<nav class="b-nav">
+  <div class="b-nav-inner">
+    <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+    <div class="b-nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/blog/" class="active">Blog</a>
+    </div>
+    <a href="https://app.projiq.app/register-org" class="b-nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<div class="b-crumb">
+  <a href="/">Home</a><span class="b-crumb-sep">›</span>
+  <a href="/blog/">Blog</a><span class="b-crumb-sep">›</span>
+  <span>Product Manager vs Project Manager</span>
+</div>
+
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Product Management</span><h1>Product Manager vs Project Manager: Roles, Skills and Who Does What</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2027-02-26">February 26, 2027</time></span><span>9 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<p>The titles differ by one word, and in many job adverts the duties blur together. But a product manager and a project manager are answering different questions. The product manager asks <em>"Are we building the right thing?"</em> The project manager asks <em>"Are we building it the right way, on time and within budget?"</em></p>
+<p>Confusing the two causes real problems: a product manager buried in status reports with no time for customers, or a project manager asked to decide product strategy without the context to do it. This guide explains what each role owns, the skills each needs, how they work together on an engineering project, and what to do when your company has only one of them.</p>
+
+<h2 id="short">The short answer</h2>
+<p>A <strong>product manager</strong> owns the product and its outcomes over time. They decide which problems to solve, for whom, and in what order, and they are judged by whether the product succeeds: adoption, retention, revenue or whatever metric matters for the business.</p>
+<p>A <strong>project manager</strong> owns the delivery of a specific project with a start and an end. They plan scope, schedule, budget and resources, manage risks and dependencies, and are judged by whether the project delivers what was agreed, when it was agreed, at the agreed cost.</p>
+<figure style="margin:32px 0;background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px 18px 12px">
+<svg viewBox="0 0 640 320" width="100%" role="img" aria-label="Two overlapping areas of responsibility. Product manager, on the left, owns why and what: customer problems, product strategy, roadmap priorities, success metrics. Project manager, on the right, owns how and when: scope, schedule, budget, risks and dependencies, stakeholder updates. Shared in the middle: communication with stakeholders, trade-offs between scope and time, and keeping the team unblocked.">
+<rect x="20" y="30" width="250" height="250" rx="14" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.45)"/>
+<rect x="370" y="30" width="250" height="250" rx="14" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.45)"/>
+<rect x="230" y="80" width="180" height="150" rx="14" fill="rgba(245,158,11,.12)" stroke="rgba(245,158,11,.45)"/>
+<g text-anchor="middle">
+<text x="122" y="62" fill="#60A5FA" font-size="17" font-weight="800">Product manager</text>
+<text x="122" y="84" fill="#60A5FA" font-size="12" font-weight="700">Why and what</text>
+<text x="122" y="124" fill="rgba(255,255,255,.65)" font-size="12">customer problems</text>
+<text x="122" y="148" fill="rgba(255,255,255,.65)" font-size="12">product strategy</text>
+<text x="122" y="172" fill="rgba(255,255,255,.65)" font-size="12">roadmap priorities</text>
+<text x="122" y="196" fill="rgba(255,255,255,.65)" font-size="12">success metrics</text>
+<text x="518" y="62" fill="#34D399" font-size="17" font-weight="800">Project manager</text>
+<text x="518" y="84" fill="#34D399" font-size="12" font-weight="700">How and when</text>
+<text x="518" y="124" fill="rgba(255,255,255,.65)" font-size="12">scope and schedule</text>
+<text x="518" y="148" fill="rgba(255,255,255,.65)" font-size="12">budget and resources</text>
+<text x="518" y="172" fill="rgba(255,255,255,.65)" font-size="12">risks, dependencies</text>
+<text x="518" y="196" fill="rgba(255,255,255,.65)" font-size="12">status reporting</text>
+<text x="320" y="112" fill="#FBBF24" font-size="15" font-weight="800">Shared</text>
+<text x="320" y="140" fill="rgba(255,255,255,.7)" font-size="12">stakeholder communication</text>
+<text x="320" y="162" fill="rgba(255,255,255,.7)" font-size="12">scope vs time trade-offs</text>
+<text x="320" y="184" fill="rgba(255,255,255,.7)" font-size="12">unblocking the team</text>
+<text x="320" y="308" fill="rgba(255,255,255,.5)" font-size="12">Outcome: the right product → delivered on time and within constraints</text>
+</g>
+</svg>
+<figcaption style="font-size:13px;color:rgba(255,255,255,.45);margin-top:8px;text-align:center">The product manager decides what is worth building; the project manager makes sure it gets delivered. The overlap is where they must work closely.</figcaption>
+</figure>
+<p>Put simply: a product lives as long as customers use it, so product management never finishes. A project ends, so project management has a clear finish line. One product will usually go through many projects during its life.</p>
+
+<h2 id="compare">Side-by-side comparison</h2>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th></th><th>Product manager</th><th>Project manager</th></tr></thead>
+<tbody>
+<tr><td>Core question</td><td>What should we build, and why?</td><td>How and when will we deliver it?</td></tr>
+<tr><td>Time horizon</td><td>Ongoing, for the life of the product</td><td>A defined project with a start and end</td></tr>
+<tr><td>Measured by</td><td>Product outcomes: usage, retention, revenue, customer satisfaction</td><td>Delivery: on time, on budget, agreed scope and quality</td></tr>
+<tr><td>Key artefacts</td><td>Product strategy, roadmap, prioritized backlog, requirements</td><td>Project plan, schedule, risk register, status reports</td></tr>
+<tr><td>Spends time with</td><td>Customers, sales, support, design, engineering leads</td><td>Delivery teams, vendors, finance, sponsors</td></tr>
+<tr><td>Typical background</td><td>Engineering, design, analytics, customer-facing roles</td><td>Operations, engineering, consulting, programme offices</td></tr>
+<tr><td>Common certifications</td><td>Optional; for example CSPO or PSPO for Scrum teams</td><td>Often valued: PMP, PRINCE2, or agile delivery certificates</td></tr>
+</tbody></table></div>
+<p>Neither role is senior to the other. They have different accountabilities, and in a healthy team they treat each other as partners.</p>
+
+<h2 id="product-manager">What a product manager does</h2>
+<p>Marty Cagan, in <em>Inspired</em>, describes the product manager's job as discovering a product that is valuable, usable and feasible, and which works for the business. In day-to-day terms, that looks like this:</p>
+<ul>
+<li><strong>Understanding customers.</strong> Interviews, support tickets, usage data and sales calls, turned into a clear picture of the problems worth solving.</li>
+<li><strong>Setting direction.</strong> A product strategy and a roadmap that explains which outcomes come first. Our <a href="/blog/product-roadmap-guide/">product roadmap guide</a> covers how to build one.</li>
+<li><strong>Prioritizing.</strong> Deciding the order of the backlog and saying no to good ideas that do not fit. See <a href="/blog/how-to-prioritize-backlog/">how to prioritize a product backlog</a> for frameworks.</li>
+<li><strong>Defining the problem for engineering.</strong> Writing the context, user stories and acceptance criteria the team needs, then working with engineers and designers on the solution rather than handing over a fixed spec.</li>
+<li><strong>Measuring results.</strong> Checking whether what shipped actually moved the metric, and changing course if it did not.</li>
+</ul>
+<h3>Key skills</h3>
+<p>Customer empathy, clear writing, comfort with data, enough technical understanding to discuss trade-offs with engineers, and the confidence to make decisions with incomplete information. A good product manager is also a good negotiator, because every roadmap disappoints someone.</p>
+
+<h2 id="project-manager">What a project manager does</h2>
+<p>PMI's <em>PMBOK Guide</em> treats project management as applying knowledge, skills and methods to deliver a defined result. On an engineering project, that usually means:</p>
+<ul>
+<li><strong>Planning.</strong> Breaking the project into phases and milestones, estimating with the team, and building a schedule that accounts for dependencies.</li>
+<li><strong>Coordinating.</strong> Lining up work across teams, vendors and functions, such as making sure the security review, legal sign-off and marketing launch happen when they are needed.</li>
+<li><strong>Managing risk.</strong> Keeping a list of what could go wrong, who owns each risk, and what the plan is if it happens.</li>
+<li><strong>Tracking and reporting.</strong> Knowing where the project stands, raising problems early, and giving sponsors an honest status.</li>
+<li><strong>Controlling change.</strong> When someone asks to add scope, making the cost in time or money visible so the decision is deliberate.</li>
+</ul>
+<h3>Key skills</h3>
+<p>Organisation, structured planning, risk thinking, calm communication under pressure, and the ability to influence people they do not manage. Strong project managers are good at spotting the dependency nobody has mentioned yet.</p>
+
+<h2 id="together">How they work together on a real project</h2>
+<p>Imagine a company launching a new mobile app for an existing web product. Here is a typical split of responsibilities.</p>
+<ol class="step-list">
+<li><div class="step-content"><strong>Discovery</strong><span>The product manager researches which customers need mobile access and which tasks matter most. Output: a goal (for example, "let field staff log work from their phones") and a first-release scope.</span></div></li>
+<li><div class="step-content"><strong>Planning</strong><span>The project manager turns that scope into a plan with the engineering lead: milestones, app store review time, a beta period, and dependencies such as the new authentication API.</span></div></li>
+<li><div class="step-content"><strong>Build</strong><span>The product manager answers questions about behaviour and refines the backlog each sprint. The project manager tracks progress against milestones, chases the API team, and manages the risk that app store review takes longer than expected.</span></div></li>
+<li><div class="step-content"><strong>Trade-off</strong><span>Two weeks before launch, offline mode is behind. The project manager lays out the options and their costs; the product manager decides whether offline mode is essential for launch or can follow in the next release.</span></div></li>
+<li><div class="step-content"><strong>Launch and after</strong><span>The project manager closes the project and runs the lessons-learned session. The product manager keeps going: watching adoption, collecting feedback and planning the next release.</span></div></li>
+</ol>
+<div class="tip-box"><b>Write down who decides what</b>Most friction between the roles comes from unclear decision rights. Agree early: the product manager decides scope and priority, the project manager owns the plan and how risks are raised, and the engineering lead owns technical approach and estimates.</div>
+
+<h2 id="agile">Where agile and Scrum fit</h2>
+<p>The <a href="https://scrumguides.org/scrum-guide.html" target="_blank" rel="noopener">Scrum Guide</a> defines three accountabilities: Product Owner, Scrum Master and Developers. There is no "project manager" in Scrum. The Product Owner is accountable for maximising the value of the product and ordering the Product Backlog, which is close to the product manager's job. Planning and coordination are shared by the team through sprint planning and daily work.</p>
+<p>That does not mean project managers disappear in agile organisations. They often work across teams, coordinating releases that involve several Scrum teams, external vendors or regulatory deadlines. Many take titles such as delivery manager or programme manager. If your teams use Scrum, our comparison of <a href="/blog/agile-vs-scrum/">agile vs Scrum</a> explains how the framework fits into the wider agile approach.</p>
+<p>A related point of confusion is the <strong>product owner vs product manager</strong> question. In many companies they are the same person. In others, the product manager focuses on strategy and customers while a product owner works closely with one team on the backlog. Either model can work if decision rights are clear.</p>
+
+<h2 id="one-role">When you only have one of them</h2>
+<p>Startups and small teams rarely have both roles. Common patterns, and how to cover the gaps:</p>
+<ul>
+<li><strong>Only a product manager.</strong> Delivery tracking falls to the engineering manager or tech lead. Keep it light: a visible board, clear owners, and a short weekly check on risks and dates.</li>
+<li><strong>Only a project manager.</strong> Product decisions drift to whoever is loudest, often sales or the founder. Make someone explicitly accountable for priorities, even if it is part of a founder's job.</li>
+<li><strong>Neither.</strong> The founder or engineering lead does both. This works for a while; the warning signs are that customer research stops and deadlines start slipping without anyone noticing until late.</li>
+</ul>
+<p>As a rough guide, companies tend to add a dedicated product manager once there are more ideas than engineering capacity and nobody has time to talk to customers. They add project or programme managers when work regularly spans several teams, vendors or hard external deadlines.</p>
+
+<h2 id="career">Switching between the roles</h2>
+<p>People move in both directions. Project managers who move into product usually need to build customer research and prioritisation skills, and get used to being judged on outcomes instead of delivery. Product managers who move into project or programme management need stronger planning, risk management and reporting discipline. Engineers move into both, often via a tech lead role, bringing credibility on technical trade-offs.</p>
+
+<h2 id="projiq">Give both roles one view of the work in Projiq</h2>
+<p>Product and project managers work best from the same source of truth. In Projiq, the product manager can order the Backlog with priorities from Highest to Lowest and group work under epics. Epics with start and end dates appear on the project roadmap alongside your sprints, by week, month or quarter, which gives the project manager a timeline to plan against.</p>
+<p>Boards update in real time, and Project Docs give plans and weekly updates a home next to the work, so neither role has to chase status in meetings. Sprints, epics and the roadmap are available on the Professional plan and above.</p>
+<div class="art-cta"><h3>One shared view for product and delivery</h3><p>Order the backlog, plan epics on a roadmap and track sprints on a live board, all in one place.</p><a href="https://app.projiq.app/register-org">Start your free trial</a></div><section class="faq-block"><h2 id="faq">Frequently asked questions</h2><details class="faq-entry"><summary>What is the main difference between a product manager and a project manager?</summary><div class="faq-ans">A product manager decides what to build and why, and is measured on product outcomes over the life of the product. A project manager plans and coordinates the delivery of a specific project, and is measured on delivering the agreed scope on time and within budget.</div></details><details class="faq-entry"><summary>Is a product manager higher than a project manager?</summary><div class="faq-ans">No. They are different roles with different accountabilities, not levels in the same ladder. Both have junior and senior versions, and on a healthy team they work as partners.</div></details><details class="faq-entry"><summary>Can one person be both product manager and project manager?</summary><div class="faq-ans">Yes, especially in small companies, but it is hard to do both well for long. Delivery work is urgent and tends to crowd out customer research and strategy. If one person holds both roles, protect time for product discovery.</div></details><details class="faq-entry"><summary>Is a Scrum Product Owner the same as a product manager?</summary><div class="faq-ans">They overlap heavily. The Scrum Guide makes the Product Owner accountable for maximising product value and ordering the Product Backlog. Some companies give both titles to one person; others have a product manager focused on strategy and a product owner working day to day with a team.</div></details><details class="faq-entry"><summary>Does Scrum have a project manager?</summary><div class="faq-ans">No. Scrum defines three accountabilities: Product Owner, Scrum Master and Developers. Planning and coordination within a team are shared. Project or programme managers often still exist outside the team, coordinating work across several teams or with outside parties.</div></details><details class="faq-entry"><summary>Which certifications help for each role?</summary><div class="faq-ans">For project managers, PMI's PMP and PRINCE2 are widely recognised, along with agile delivery certificates. Product management has no single standard credential; Scrum product owner certificates such as CSPO or PSPO are common, but experience and results usually matter more.</div></details></section><h2 id="sources">Sources and further reading</h2><p>The comparison, project example and recommendations above are Projiq's editorial guidance. Facts about PMI and the PMBOK Guide were checked as of December 2026.</p><ul><li><a href="https://scrumguides.org/scrum-guide.html">Ken Schwaber and Jeff Sutherland: The Scrum Guide (2020)</a></li><li><a href="https://www.pmi.org/standards/pmbok">Project Management Institute: A Guide to the Project Management Body of Knowledge (PMBOK Guide), Eighth Edition (2025)</a></li><li>Marty Cagan: <em>Inspired: How to Create Tech Products Customers Love</em>, 2nd edition (Wiley, 2018)</li><li>Ben Horowitz: "Good Product Manager / Bad Product Manager" (originally written at Netscape in the 1990s; republished on the a16z blog)</li><li>Melissa Perri: <em>Escaping the Build Trap</em> (O'Reilly, 2018)</li></ul></article><aside class="art-sidebar"><div class="sb-card"><h4>On this page</h4><ul class="toc-list"><li><a href="#short">The short answer</a></li><li><a href="#compare">Side-by-side comparison</a></li><li><a href="#product-manager">What a product manager does</a></li><li><a href="#project-manager">What a project manager does</a></li><li><a href="#together">How they work together</a></li><li><a href="#agile">Where agile and Scrum fit</a></li><li><a href="#one-role">When you only have one</a></li><li><a href="#career">Switching roles</a></li><li><a href="#projiq">Both roles in Projiq</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></div><div class="sb-card"><h4>Related articles</h4><ul class="toc-list"><li><a href="/blog/product-roadmap-guide/">Product roadmap guide</a></li><li><a href="/blog/how-to-prioritize-backlog/">How to prioritize a backlog</a></li><li><a href="/blog/engineering-manager-vs-tech-lead/">Engineering manager vs tech lead</a></li></ul></div></aside></div></main>
+<footer class="b-footer">
+  <div class="b-footer-inner">
+    <div class="b-footer-grid">
+      <div class="b-footer-brand">
+        <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+        <p>Project management built for engineering organizations. Sprints, boards, timelines, and real-time collaboration — one plan for your whole org.</p>
+        <div class="b-social" style="display:flex;gap:10px;margin-top:16px"><a href="https://www.linkedin.com/company/projiqapp/" target="_blank" rel="noopener" aria-label="Projiq on LinkedIn" title="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/@ProjiQApp" target="_blank" rel="noopener" aria-label="Projiq on YouTube" title="YouTube" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/projiq.app/" target="_blank" rel="noopener" aria-label="Projiq on Instagram" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></div>
+      </div>
+      <div class="b-footer-col">
+        <h5>Product</h5>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#security">Security</a>
+        <a href="https://app.projiq.app/login">Sign In</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Blog</h5>
+        <a href="/blog/">All Articles</a>
+        <a href="/blog/ai-agents-engineering/">AI Agents 2026</a>
+        <a href="/blog/best-ai-coding-tools/">AI Coding Tools</a>
+        <a href="/blog/reduce-context-switching/">Context Switching</a>
+        <a href="/blog/dora-metrics/">DORA Metrics</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Alternatives</h5>
+        <a href="/jira-alternative/">Jira Alternative</a>
+        <a href="/linear-alternative/">Linear Alternative</a>
+        <a href="/asana-alternative/">Asana Alternative</a>
+        <a href="https://app.projiq.app/register-org">Free Trial</a>
+      </div>
+    </div>
+    <div class="b-footer-bottom">
+      <span class="b-footer-copy">© 2026 Projiq. All rights reserved.</span>
+      <a href="https://www.linkedin.com/company/porjiq-app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.38);font-size:12px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#2DD4BF'" onmouseout="this.style.color='rgba(255,255,255,.38)'"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      <span class="b-footer-copy">Built for engineering organizations.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var prog=document.getElementById('prog');
+  window.addEventListener('scroll',function(){
+    var d=document.documentElement;
+    var pct=(d.scrollTop||document.body.scrollTop)/(d.scrollHeight-d.clientHeight||1)*100;
+    prog.style.width=Math.min(pct,100)+'%';
+  },{passive:true});
+  var links=document.querySelectorAll('.art-sidebar .sb-card:first-child .toc-list a');
+  var heads=Array.from(links).map(function(l){
+    var id=l.getAttribute('href').replace('#','');
+    return document.getElementById(id);
+  }).filter(Boolean);
+  window.addEventListener('scroll',function(){
+    var top=window.scrollY+100;
+    var cur=heads[0];
+    heads.forEach(function(h){if(h&&h.offsetTop<=top)cur=h;});
+    links.forEach(function(l){l.classList.toggle('active',cur&&l.getAttribute('href')==='#'+cur.id);});
+  },{passive:true});
+})();
+</script>
+<style>.back-top{position:fixed;bottom:32px;right:32px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#14B8A6,#3B82F6);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,box-shadow .2s;z-index:500;box-shadow:0 4px 18px rgba(20,184,166,.40)}.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}.back-top:hover{box-shadow:0 6px 28px rgba(20,184,166,.60)}.back-top svg{display:block}@media(max-width:600px){.back-top{bottom:20px;right:20px;width:42px;height:42px}}</style>
+<button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4 9l5-5 5 5"/></svg></button>
+<script>var _bt=document.getElementById('back-top');window.addEventListener('scroll',function(){_bt.classList.toggle('visible',window.scrollY>320)},{passive:true});</script>
+</body>
+</html>

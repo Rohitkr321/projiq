@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Read a Cumulative Flow Diagram (With Examples) | Projiq Blog</title>
+<meta name="description" content="Learn to read a cumulative flow diagram: WIP, cycle time and throughput, five common patterns and what to do about each, plus a worked example of finding a review bottleneck.">
+<link rel="canonical" href="https://projiq.app/blog/cumulative-flow-diagram/">
+<meta property="og:title" content="How to Read a Cumulative Flow Diagram (With Examples)">
+<meta property="og:description" content="Learn to read a cumulative flow diagram: WIP, cycle time and throughput, five common patterns and what to do about each, plus a worked example of finding a review bottleneck.">
+<meta property="og:image" content="https://projiq.app/og.png">
+<meta property="og:url" content="https://projiq.app/blog/cumulative-flow-diagram/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-01-29">
+<meta property="article:author" content="Projiq Team">
+<meta property="article:section" content="Agile">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Read a Cumulative Flow Diagram (With Examples)">
+<meta name="twitter:image" content="https://projiq.app/og.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Read a Cumulative Flow Diagram (With Examples)","description":"Learn to read a cumulative flow diagram: WIP, cycle time and throughput, five common patterns and what to do about each, plus a worked example of finding a review bottleneck.","author":{"@type":"Organization","name":"Projiq Team"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2027-01-29","dateModified":"2027-01-29","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/cumulative-flow-diagram/"},"image":"https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projiq.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://projiq.app/blog/"},{"@type":"ListItem","position":3,"name":"How to Read a Cumulative Flow Diagram","item":"https://projiq.app/blog/cumulative-flow-diagram/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a cumulative flow diagram show?","acceptedAnswer":{"@type":"Answer","text":"A cumulative flow diagram (CFD) shows, for each day, how many work items have reached each stage of your workflow, stacked as coloured bands. The thickness of a band is the amount of work in that stage, the slope of the Done line is your delivery rate, and the horizontal gap between lines approximates how long items take."}},{"@type":"Question","name":"What does a good cumulative flow diagram look like?","acceptedAnswer":{"@type":"Answer","text":"In a healthy system the bands rise smoothly and stay roughly parallel. That means work enters and leaves each stage at about the same rate, so work in progress and cycle time are stable. The Done band should rise steadily rather than in big steps."}},{"@type":"Question","name":"What does a widening band mean on a CFD?","acceptedAnswer":{"@type":"Answer","text":"A band that gets thicker over time means work is entering that stage faster than it leaves. Items are piling up, so cycle time will increase. A widening review or QA band is one of the most common bottlenecks in software teams."}},{"@type":"Question","name":"How do you calculate cycle time from a cumulative flow diagram?","acceptedAnswer":{"@type":"Answer","text":"Pick a point on the line where work starts, such as the top of In progress, and draw a horizontal line across to the Done line. The horizontal distance is the approximate average time items took to go from started to done in that period. For exact numbers, use cycle time data per item."}},{"@type":"Question","name":"Is a cumulative flow diagram only for Kanban teams?","acceptedAnswer":{"@type":"Answer","text":"No. CFDs are most associated with Kanban because they focus on flow, but Scrum teams can use them too, either within a sprint or across several sprints, to spot bottlenecks such as work waiting for review or testing."}},{"@type":"Question","name":"What is Little's Law and how does it relate to a CFD?","acceptedAnswer":{"@type":"Answer","text":"Little's Law, proven by John Little in 1961, says that in a stable system average items in the system equal average arrival rate times average time in the system. Rearranged for teams: average cycle time equals average work in progress divided by average throughput. A CFD shows all three, which is why reducing WIP shortens cycle time."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#030812;color:#F1F5F9;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.prog{position:fixed;top:60px;left:0;height:3px;background:linear-gradient(90deg,#14B8A6,#06B6D4,#3B82F6);width:0;z-index:300;transition:width .08s linear}
+
+.b-nav{position:sticky;top:0;z-index:200;background:rgba(3,8,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.b-nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center}
+.b-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#F1F5F9;flex-shrink:0}
+.b-logo-mark{flex-shrink:0;display:block}.b-dot-app{color:#06B6D4}
+.b-nav-links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.b-nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.55);transition:color .2s}
+.b-nav-links a:hover,.b-nav-links a.active{color:#F1F5F9}
+.b-nav-cta{background:linear-gradient(90deg,#3B82F6,#8B5CF6);color:#fff;padding:8px 20px;border-radius:9px;font-size:13px;font-weight:700;flex-shrink:0;transition:opacity .2s}
+.b-nav-cta:hover{opacity:.86}
+
+.b-crumb{max-width:1200px;margin:0 auto;padding:28px 24px 0;display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.35);flex-wrap:wrap}
+.b-crumb a{color:rgba(255,255,255,.38);transition:color .2s}
+.b-crumb a:hover{color:#14B8A6}
+.b-crumb-sep{color:rgba(255,255,255,.18)}
+
+.art-wrap{max-width:1200px;margin:0 auto;padding:32px 24px 0}
+.art-header{margin-bottom:44px}
+.art-cat{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(20,184,166,.11);border:1px solid rgba(20,184,166,.28);color:#2DD4BF;margin-bottom:18px}
+.art-header h1{font-size:clamp(30px,4.5vw,50px);font-weight:900;line-height:1.15;letter-spacing:-1px;margin-bottom:22px}
+.art-meta{display:flex;align-items:center;gap:22px;color:rgba(255,255,255,.35);font-size:13px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+
+.art-layout{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:start}
+
+.art-body{min-width:0;overflow-wrap:break-word;word-break:break-word;font-size:17px;line-height:1.80;color:rgba(255,255,255,.78);padding-bottom:60px}
+.art-body p{margin-bottom:22px}
+.art-body h2{font-size:26px;font-weight:800;color:#F1F5F9;margin:48px 0 16px;letter-spacing:-.3px;line-height:1.3}
+.art-body h3{font-size:19px;font-weight:700;color:#F1F5F9;margin:28px 0 12px;letter-spacing:-.1px}
+.art-body ul,.art-body ol{margin:0 0 22px 22px}
+.art-body li{margin-bottom:9px;color:rgba(255,255,255,.72)}
+.art-body ul li::marker{color:#14B8A6}
+.art-body ol li::marker{color:#2DD4BF;font-weight:700}
+.art-body strong{color:#F1F5F9;font-weight:700}
+.art-body a{color:#2DD4BF;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(45,212,191,.4);transition:text-decoration-color .2s}
+.art-body a:hover{text-decoration-color:#2DD4BF}
+blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,184,166,.06);border-radius:0 10px 10px 0;margin:28px 0;font-style:italic;color:rgba(255,255,255,.72);font-size:16px}
+.tip-box{background:rgba(20,184,166,.07);border:1px solid rgba(20,184,166,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.tip-box b{color:#2DD4BF;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.warn-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.warn-box b{color:#FBBF24;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.hot-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.22);border-radius:12px;padding:20px 22px;margin:28px 0}
+.hot-box b{color:#F87171;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.info-box{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.info-box b{color:#60A5FA;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+
+/* Agent type cards */
+.agent-card{background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:30px;margin:36px 0;position:relative;overflow:hidden}
+.agent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.agent-card.coding::before{background:linear-gradient(90deg,#14B8A6,#06B6D4)}
+.agent-card.testing::before{background:linear-gradient(90deg,#8B5CF6,#A78BFA)}
+.agent-card.devops::before{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.agent-card.review::before{background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+.agent-card.docs::before{background:linear-gradient(90deg,#10B981,#34D399)}
+
+.agent-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.agent-emoji{font-size:28px;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-info h3{font-size:20px;font-weight:800;color:#F1F5F9;margin:0 0 4px;letter-spacing:-.2px}
+.agent-info .agent-tagline{font-size:13px;color:rgba(255,255,255,.42)}
+.agent-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.3px;margin-left:auto;white-space:nowrap}
+.badge-mature{background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28);color:#2DD4BF}
+.badge-emerging{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#FBBF24}
+.badge-early{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.45)}
+
+.agent-body p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.72;margin-bottom:16px}
+.examples-list{background:rgba(255,255,255,.03);border-radius:10px;padding:16px 18px;margin:14px 0}
+.examples-list h5{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.30);margin-bottom:10px}
+.examples-list ul{margin:0 0 0 16px}
+.examples-list li{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:6px}
+.examples-list li::marker{color:#14B8A6}
+.tools-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tool-chip{background:rgba(20,184,166,.10);border:1px solid rgba(20,184,166,.22);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;color:#2DD4BF}
+
+/* Comparison table */
+.cmp-table-wrap{overflow-x:auto;margin:28px 0;border-radius:12px;border:1px solid rgba(255,255,255,.07)}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.cmp-table th{background:rgba(20,184,166,.10);color:#2DD4BF;padding:12px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.cmp-table th:first-child{color:rgba(255,255,255,.45);min-width:160px}
+.cmp-table td{padding:11px 14px;border-top:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.65);vertical-align:middle;line-height:1.45;font-size:13px}
+.cmp-table td:first-child{color:rgba(255,255,255,.42);font-weight:600;font-size:12px;white-space:nowrap}
+.cmp-table tr:hover td{background:rgba(255,255,255,.02)}
+.check{color:#34D399}
+.cross{color:#F87171}
+.partial{color:#FBBF24}
+
+/* Verdict grid */
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.verdict-card{background:rgba(10,22,40,.7);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px}
+.verdict-card .v-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+.verdict-card .v-title{font-size:15px;font-weight:700;color:#F1F5F9;margin-bottom:6px}
+.verdict-card .v-desc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.6}
+
+/* Steps */
+.step-list{counter-reset:steps;list-style:none;margin:0 0 22px;padding:0}
+.step-list li{counter-increment:steps;display:flex;gap:16px;margin-bottom:20px;align-items:flex-start}
+.step-list li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;border-radius:50%;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.30);color:#2DD4BF;font-size:13px;font-weight:800;margin-top:1px}
+.step-content strong{display:block;color:#F1F5F9;font-size:16px;font-weight:700;margin-bottom:5px}
+.step-content span{font-size:14px;color:rgba(255,255,255,.55);line-height:1.65}
+
+.art-cta{background:linear-gradient(135deg,rgba(20,184,166,.13),rgba(59,130,246,.08));border:1px solid rgba(20,184,166,.22);border-radius:16px;padding:36px;text-align:center;margin:44px 0}
+.art-cta h3{font-size:22px;font-weight:800;margin-bottom:10px}
+.art-cta p{color:rgba(255,255,255,.52);font-size:15px;margin-bottom:22px;line-height:1.6}
+.art-cta a{display:inline-block;background:linear-gradient(90deg,#14B8A6,#3B82F6);color:#fff;padding:12px 28px;border-radius:9px;font-size:14px;font-weight:700;transition:opacity .2s}
+.art-cta a:hover{opacity:.86;text-decoration:none}
+
+.art-sidebar{position:sticky;top:80px}
+.sb-card{background:rgba(10,22,40,.8);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px;margin-bottom:18px}
+.sb-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:16px}
+.toc-list{list-style:none;padding:0}
+.toc-list li{margin-bottom:9px}
+.toc-list a{font-size:13px;color:rgba(255,255,255,.45);display:block;padding-left:10px;border-left:1px solid rgba(255,255,255,.08);line-height:1.5;transition:color .18s,border-color .18s}
+.toc-list a:hover,.toc-list a.active{color:#2DD4BF;border-left-color:#14B8A6;text-decoration:none}
+.rel-post{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start}
+.rel-icon{width:38px;height:38px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rel-post a{font-size:13px;font-weight:600;color:rgba(255,255,255,.65);line-height:1.4;transition:color .2s;display:block;margin-bottom:3px}
+.rel-post a:hover{color:#2DD4BF;text-decoration:none}
+.rel-cat{font-size:11px;color:rgba(255,255,255,.28)}
+
+.b-footer{background:#020810;border-top:1px solid rgba(255,255,255,.07);padding:56px 24px 32px}
+.b-footer-inner{max-width:1200px;margin:0 auto}
+.b-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.b-footer-brand p{color:rgba(255,255,255,.38);font-size:13px;line-height:1.7;margin-top:14px;max-width:230px}
+.b-footer-col h5{color:#F1F5F9;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.b-footer-col a{display:block;color:rgba(255,255,255,.38);font-size:13px;margin-bottom:9px;transition:color .2s}
+.b-footer-col a:hover{color:#2DD4BF}
+.b-footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
+
+@media(max-width:900px){.art-layout{grid-template-columns:1fr}.art-sidebar{display:none}.verdict-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.b-nav-links{display:none}.b-nav-cta{margin-left:auto}.art-header h1{font-size:28px}.art-body{font-size:16px}.b-footer-grid{grid-template-columns:1fr;gap:24px}.agent-card{padding:20px}}
+
+.faq-block{margin:44px 0}
+.faq-block h2{font-size:26px;font-weight:800;color:#F1F5F9;margin-bottom:22px;letter-spacing:-.3px}
+.faq-entry{border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:10px;overflow:hidden;background:rgba(10,22,40,.6)}
+.faq-entry summary{padding:17px 22px;font-size:15px;font-weight:700;color:#F1F5F9;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.4}
+.faq-entry summary::-webkit-details-marker{display:none}
+.faq-entry summary::after{content:'+';color:#2DD4BF;font-size:18px;font-weight:400;flex-shrink:0;transition:transform .2s}
+.faq-entry[open] summary::after{transform:rotate(45deg)}
+.faq-entry[open]{border-color:rgba(20,184,166,.22)}
+.faq-ans{padding:0 22px 18px;font-size:14px;color:rgba(255,255,255,.62);line-height:1.75}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<nav class="b-nav">
+  <div class="b-nav-inner">
+    <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+    <div class="b-nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/blog/" class="active">Blog</a>
+    </div>
+    <a href="https://app.projiq.app/register-org" class="b-nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<div class="b-crumb">
+  <a href="/">Home</a><span class="b-crumb-sep">›</span>
+  <a href="/blog/">Blog</a><span class="b-crumb-sep">›</span>
+  <span>How to Read a Cumulative Flow Diagram</span>
+</div>
+
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Agile</span><h1>How to Read a Cumulative Flow Diagram (With Examples)</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2027-01-29">January 29, 2027</time></span><span>10 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<p>Your team looks busy. Everyone has three or four cards in progress, standups are full of updates, and yet features seem to take longer to ship every month. A sprint chart or a velocity number will not tell you why. A <strong>cumulative flow diagram</strong> often will, in about thirty seconds, once you know how to read it.</p>
+<p>This guide explains what a cumulative flow diagram (CFD) is, how to read its three key measures, the five patterns you will see most often and what to do about each, and how to set up your board so the chart tells the truth. All numbers in the examples are illustrative.</p>
+
+<h2 id="what">What a cumulative flow diagram is</h2>
+<p>A CFD is a stacked area chart. The horizontal axis is time, usually days. The vertical axis is the number of work items. Each coloured band is one stage of your workflow, such as To do, In progress, In review and Done.</p>
+<p>The word <strong>cumulative</strong> matters. Each line shows the total number of items that have <em>ever reached</em> that stage or a later one, as of that day. Lines never go down (unless items are deleted or moved backwards), so the chart only grows. Done is at the bottom and rises as work is finished; the top line rises as new work is added.</p>
+<figure style="margin:32px 0;background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px 18px 12px">
+<svg viewBox="0 0 640 330" width="100%" role="img" aria-label="Illustrative cumulative flow diagram over ten days with four stacked bands. From top to bottom: To do in grey, In progress in blue, In review in amber, and Done in green. All bands rise steadily and stay roughly parallel, which shows stable flow. A vertical arrow on day 6 measures work in progress: the distance between the top of In progress and the top of Done. A horizontal arrow measures approximate cycle time: the horizontal distance between the In progress line and the Done line at the same height, about three days.">
+<path d="M70 195 L124 180 L178 165 L232 150 L286 135 L340 120 L394 105 L448 90 L502 75 L556 60 L610 45 L610 90 L556 105 L502 120 L448 135 L394 150 L340 165 L286 180 L232 195 L178 210 L124 225 L70 240 Z" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.25)"/>
+<path d="M70 240 L124 225 L178 210 L232 195 L286 180 L340 165 L394 150 L448 135 L502 120 L556 105 L610 90 L610 112.5 L556 127.5 L502 142.5 L448 157.5 L394 172.5 L340 187.5 L286 202.5 L232 217.5 L178 232.5 L124 247.5 L70 255 Z" fill="rgba(59,130,246,.18)" stroke="rgba(59,130,246,.55)"/>
+<path d="M70 255 L124 247.5 L178 232.5 L232 217.5 L286 202.5 L340 187.5 L394 172.5 L448 157.5 L502 142.5 L556 127.5 L610 112.5 L610 135 L556 150 L502 165 L448 180 L394 195 L340 210 L286 225 L232 240 L178 255 L124 262.5 L70 270 Z" fill="rgba(245,158,11,.16)" stroke="rgba(245,158,11,.50)"/>
+<path d="M70 270 L124 262.5 L178 255 L232 240 L286 225 L340 210 L394 195 L448 180 L502 165 L556 150 L610 135 L610 270 L556 270 L502 270 L448 270 L394 270 L340 270 L286 270 L232 270 L178 270 L124 270 L70 270 Z" fill="rgba(16,185,129,.16)" stroke="rgba(16,185,129,.50)"/>
+<g stroke="rgba(255,255,255,.2)"><path d="M70 270 L620 270"/><path d="M70 270 L70 30"/></g>
+<g stroke="#fff" stroke-width="2" fill="none"><path d="M394 154 L394 191"/><path d="M290 180 L444 180"/></g>
+<g font-size="12" fill="#fff" font-weight="700"><text x="402" y="172.5">WIP</text><text x="292" y="172">cycle time</text></g>
+<g font-size="12" font-weight="700">
+<text x="502" y="79" fill="rgba(255,255,255,.75)">To do</text>
+<text x="502" y="127.75" fill="#60A5FA">In progress</text>
+<text x="502" y="157.75" fill="#FBBF24">In review</text>
+<text x="502" y="221.5" fill="#34D399">Done</text>
+</g>
+<g text-anchor="middle" fill="rgba(255,255,255,.5)" font-size="12"><text x="345" y="300">Days →</text></g>
+<text x="30" y="150" fill="rgba(255,255,255,.5)" font-size="12" text-anchor="middle" transform="rotate(-90 30 150)">Number of items →</text>
+</svg>
+<figcaption style="font-size:13px;color:rgba(255,255,255,.45);margin-top:8px;text-align:center">An illustrative cumulative flow diagram. Vertical distance between two lines is work in that stage; horizontal distance is roughly how long items take to cross it.</figcaption>
+</figure>
+<p>Because each line is cumulative, the distances between lines carry the information:</p>
+<ul>
+<li><strong>Vertical distance</strong> between two lines on a given day is the number of items currently in the stages between them.</li>
+<li><strong>Horizontal distance</strong> between two lines at the same height is roughly how long items took to move between those stages.</li>
+<li><strong>Slope</strong> of a line is the rate at which items reach that stage.</li>
+</ul>
+
+<h2 id="three-measures">The three measures you can read from a CFD</h2>
+<h3>1. Work in progress (WIP)</h3>
+<p>Measure the vertical gap between the top of your first active stage (In progress) and the top of Done. In the chart above, on day 6 that is 16 started minus 10 done, so 6 items are in progress or in review. Read individual bands the same way: the In review band on day 6 is 11 minus 10, so one item is waiting for review.</p>
+<h3>2. Cycle time (approximate)</h3>
+<p>Pick a height on the In progress line, then follow it horizontally until it meets the Done line. In the example, the 12th item started on day 4 and the 12th item was finished on day 7, so items are taking roughly three days from start to finish. This is an average for the period, not the time for any single item, and it assumes items finish in roughly the order they started.</p>
+<h3>3. Throughput</h3>
+<p>The slope of the Done line is your delivery rate. In the example, Done rises by 2 items per day after day 2. Compare it with the slope of the top line: if work arrives faster than it leaves, the backlog grows, and no amount of effort in standups will change that.</p>
+<div class="info-box"><b>Little's Law ties them together</b>In a stable system, average cycle time equals average WIP divided by average throughput. With 6 items in progress and 2 finished per day, cycle time is about 3 days, which matches what the chart shows. Halve the WIP at the same throughput and cycle time roughly halves too.</div>
+<p>These flow measures complement the delivery metrics in our guides to <a href="/blog/dora-metrics/">DORA metrics</a> and <a href="/blog/engineering-kpis/">engineering KPIs</a>: a CFD shows where work waits before it ships, while DORA metrics show what happens once it is in the pipeline.</p>
+
+<h2 id="patterns">Five patterns and what they mean</h2>
+<p>You do not need to measure every gap. Most of the value comes from recognising a few shapes.</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Pattern</th><th>What it usually means</th><th>First thing to try</th></tr></thead>
+<tbody>
+<tr><td>Parallel bands, steady rise</td><td>Stable flow</td><td>Keep going; look for small WIP reductions</td></tr>
+<tr><td>One band widening</td><td>Bottleneck in that stage</td><td>Limit WIP before it; swarm on the stuck stage</td></tr>
+<tr><td>Flat Done line</td><td>Nothing is finishing</td><td>Check for blockers and big items</td></tr>
+<tr><td>Top line rising much faster than Done</td><td>More work arriving than leaving</td><td>Stop starting; prune and prioritize the backlog</td></tr>
+<tr><td>Done rising in big steps</td><td>Work finishes in batches</td><td>Smaller items; release more often</td></tr>
+</tbody></table></div>
+
+<h3>Pattern 1: parallel bands</h3>
+<p>This is what you want. Work enters and leaves each stage at about the same rate, so WIP and cycle time are stable and forecasts are reliable. It does not mean the system is fast, only that it is predictable. From here, small reductions in WIP limits usually shorten cycle time further.</p>
+
+<h3>Pattern 2: a widening band</h3>
+<p>A band that grows thicker over time is a queue. The most common one in software teams is <strong>In review</strong>: developers keep starting new work while pull requests wait for reviewers. The band for the stage <em>after</em> the bottleneck often gets thinner at the same time, because work is not reaching it.</p>
+<p>Fixes, in rough order of effort: agree that finishing reviews comes before starting new work, set a WIP limit on the column before the bottleneck, and pair or swarm on the stuck stage. Our <a href="/blog/code-review-best-practices/">code review best practices</a> cover how to keep reviews moving.</p>
+
+<h3>Pattern 3: a flat Done line</h3>
+<p>If the Done line goes flat for several days while other bands rise, nothing is being finished. Common causes are an external blocker (a dependency on another team, an environment outage), items that are too large, or a release freeze. Look at the oldest cards on the board first.</p>
+
+<h3>Pattern 4: a fast-rising top line</h3>
+<p>When the top of the chart climbs much faster than Done, the backlog is growing faster than the team can deliver. This is not a team performance problem; it is a demand problem. The answer is to stop adding unrefined work, close items that will never be done, and order what remains. See our guide on <a href="/blog/how-to-prioritize-backlog/">prioritizing a backlog</a>.</p>
+
+<h3>Pattern 5: stair steps</h3>
+<p>Done rising in large jumps every week or two means work is finished in batches, often because items only count as done after a release or a QA cycle. Batches hide problems and lengthen feedback loops. Splitting work into smaller items and releasing more frequently smooths the steps.</p>
+<div class="warn-box"><b>Watch for falling lines</b>A line on a CFD should never go down. If one does, items were deleted or moved backwards, for example from Done to In progress after a failed test. A few are normal; frequent drops point to unclear acceptance criteria or a weak definition of done.</div>
+
+<h2 id="example">Worked example: finding a review bottleneck</h2>
+<p>A team of five engineers notices that features feel slower over a month. Their CFD for the period shows:</p>
+<ul>
+<li>The In progress band is steady at about 5 items.</li>
+<li>The In review band grows from 2 items to 9 items over four weeks.</li>
+<li>The Done line's slope drops from about 2 items per day to just over 1.</li>
+</ul>
+<p>Reading it: development is not the constraint, review is. Using Little's Law, cycle time has gone from roughly (5 + 2) ÷ 2 = 3.5 days to (5 + 9) ÷ 1.2, or nearly 12 days, even though everyone is working just as hard.</p>
+<p>The team agrees on two changes: a WIP limit of 3 on In review, and a rule that anyone who finishes a task checks the review column before starting something new. Two weeks later the review band is back to 2 or 3 items and the Done slope recovers. The chart made the problem visible and showed whether the fix worked.</p>
+
+<h2 id="setup">Setting up your board for a useful CFD</h2>
+<p>A CFD is only as good as the workflow behind it. A few setup choices make the difference:</p>
+<ol class="step-list">
+<li><div class="step-content"><strong>Model real waiting stages</strong><span>If work waits for review, testing or deployment, give each its own status. A single "In progress" column hides every queue.</span></div></li>
+<li><div class="step-content"><strong>Keep statuses few</strong><span>Four to six stages is usually enough. Too many thin bands make the chart hard to read.</span></div></li>
+<li><div class="step-content"><strong>Move cards when work moves</strong><span>The chart reflects board updates, not reality. Stale cards create false bottlenecks.</span></div></li>
+<li><div class="step-content"><strong>Use similar-sized items</strong><span>CFDs count items, not effort. If one card is a day and another is a month, split the big ones.</span></div></li>
+<li><div class="step-content"><strong>Pick a sensible time window</strong><span>Two to eight weeks shows trends without hiding recent change.</span></div></li>
+</ol>
+
+<h2 id="scrum-kanban">CFDs in Kanban and Scrum</h2>
+<p>CFDs are a standard tool in Kanban, where the focus is continuous flow and WIP limits. David J. Anderson's book <em>Kanban</em> popularised their use in software teams. Scrum teams can use them too: within a sprint, a CFD shows whether work is stuck in review late in the sprint; across sprints, it shows whether the team is starting too much at once.</p>
+<p>If you are deciding which approach suits your team, see our comparison of <a href="/blog/kanban-vs-scrum/">Kanban vs Scrum</a>. For sprint-level forecasting, sprint velocity answers a different question: how much the team finishes per sprint, rather than where work waits.</p>
+
+<h2 id="mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Reading it as a performance score.</strong> A CFD describes the system, not individuals. Using it to judge people encourages card gaming.</li>
+<li><strong>Ignoring the top band.</strong> A huge To do band is not harmless; it shows how much demand is waiting and how long new requests will sit.</li>
+<li><strong>Too many statuses.</strong> Ten narrow bands are hard to read. Merge stages nobody acts on.</li>
+<li><strong>Trusting exact numbers.</strong> Horizontal cycle time is an approximation. Use it to spot trends, and per-item data for precise figures.</li>
+<li><strong>Looking without acting.</strong> Review the chart in your retrospective, pick one change, and check the chart again two weeks later.</li>
+</ul>
+
+<h2 id="projiq">Make flow visible in Projiq</h2>
+<p>A flow chart is only as accurate as the board behind it. In Projiq, custom workflow statuses let you separate active work from waiting stages such as review and QA, and Kanban boards support work-in-progress limits so a growing queue is capped before it becomes a bottleneck. Boards update in real time, so cards move as work moves rather than when someone remembers.</p>
+<p>Group the board into swimlanes by priority or epic to see which work is waiting, and use sprint reports for story point metrics and a breakdown of issues by status. Sprint reports are available on the Professional plan and above.</p>
+<div class="art-cta"><h3>See where work waits</h3><p>Model your real workflow with custom statuses and WIP limits on a live board, at one flat price for your whole team.</p><a href="https://app.projiq.app/register-org">Start your free trial</a></div><section class="faq-block"><h2 id="faq">Frequently asked questions</h2><details class="faq-entry"><summary>What does a cumulative flow diagram show?</summary><div class="faq-ans">A cumulative flow diagram (CFD) shows, for each day, how many work items have reached each stage of your workflow, stacked as coloured bands. The thickness of a band is the amount of work in that stage, the slope of the Done line is your delivery rate, and the horizontal gap between lines approximates how long items take.</div></details><details class="faq-entry"><summary>What does a good cumulative flow diagram look like?</summary><div class="faq-ans">In a healthy system the bands rise smoothly and stay roughly parallel. That means work enters and leaves each stage at about the same rate, so work in progress and cycle time are stable. The Done band should rise steadily rather than in big steps.</div></details><details class="faq-entry"><summary>What does a widening band mean on a CFD?</summary><div class="faq-ans">A band that gets thicker over time means work is entering that stage faster than it leaves. Items are piling up, so cycle time will increase. A widening review or QA band is one of the most common bottlenecks in software teams.</div></details><details class="faq-entry"><summary>How do you calculate cycle time from a cumulative flow diagram?</summary><div class="faq-ans">Pick a point on the line where work starts, such as the top of In progress, and draw a horizontal line across to the Done line. The horizontal distance is the approximate average time items took to go from started to done in that period. For exact numbers, use cycle time data per item.</div></details><details class="faq-entry"><summary>Is a cumulative flow diagram only for Kanban teams?</summary><div class="faq-ans">No. CFDs are most associated with Kanban because they focus on flow, but Scrum teams can use them too, either within a sprint or across several sprints, to spot bottlenecks such as work waiting for review or testing.</div></details><details class="faq-entry"><summary>What is Little's Law and how does it relate to a CFD?</summary><div class="faq-ans">Little's Law, proven by John Little in 1961, says that in a stable system average items in the system equal average arrival rate times average time in the system. Rearranged for teams: average cycle time equals average work in progress divided by average throughput. A CFD shows all three, which is why reducing WIP shortens cycle time.</div></details></section><h2 id="sources">Sources and further reading</h2><p>The patterns, worked example and setup advice above are Projiq's editorial guidance; all numbers in the examples are illustrative.</p><ul><li>John D. C. Little: "A Proof for the Queuing Formula: L = λW", <em>Operations Research</em> 9(3), 1961</li><li>David J. Anderson: <em>Kanban: Successful Evolutionary Change for Your Technology Business</em> (Blue Hole Press, 2010)</li><li>Daniel S. Vacanti: <em>Actionable Agile Metrics for Predictability</em> (2015)</li><li>Donald G. Reinertsen: <em>The Principles of Product Development Flow</em> (Celeritas, 2009)</li><li><a href="https://scrumguides.org/scrum-guide.html">Schwaber and Sutherland: The Scrum Guide (2020)</a></li></ul></article><aside class="art-sidebar"><div class="sb-card"><h4>On this page</h4><ul class="toc-list"><li><a href="#what">What a CFD is</a></li><li><a href="#three-measures">The three measures</a></li><li><a href="#patterns">Five patterns</a></li><li><a href="#example">Worked example</a></li><li><a href="#setup">Setting up your board</a></li><li><a href="#scrum-kanban">CFDs in Kanban and Scrum</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#projiq">Make flow visible in Projiq</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></div><div class="sb-card"><h4>Related articles</h4><ul class="toc-list"><li><a href="/blog/kanban-vs-scrum/">Kanban vs Scrum</a></li><li><a href="/blog/engineering-kpis/">Engineering KPIs</a></li><li><a href="/blog/sprint-velocity/">Sprint velocity</a></li></ul></div></aside></div></main>
+<footer class="b-footer">
+  <div class="b-footer-inner">
+    <div class="b-footer-grid">
+      <div class="b-footer-brand">
+        <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+        <p>Project management built for engineering organizations. Sprints, boards, timelines, and real-time collaboration — one plan for your whole org.</p>
+        <div class="b-social" style="display:flex;gap:10px;margin-top:16px"><a href="https://www.linkedin.com/company/projiqapp/" target="_blank" rel="noopener" aria-label="Projiq on LinkedIn" title="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/@ProjiQApp" target="_blank" rel="noopener" aria-label="Projiq on YouTube" title="YouTube" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/projiq.app/" target="_blank" rel="noopener" aria-label="Projiq on Instagram" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></div>
+      </div>
+      <div class="b-footer-col">
+        <h5>Product</h5>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#security">Security</a>
+        <a href="https://app.projiq.app/login">Sign In</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Blog</h5>
+        <a href="/blog/">All Articles</a>
+        <a href="/blog/ai-agents-engineering/">AI Agents 2026</a>
+        <a href="/blog/best-ai-coding-tools/">AI Coding Tools</a>
+        <a href="/blog/reduce-context-switching/">Context Switching</a>
+        <a href="/blog/dora-metrics/">DORA Metrics</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Alternatives</h5>
+        <a href="/jira-alternative/">Jira Alternative</a>
+        <a href="/linear-alternative/">Linear Alternative</a>
+        <a href="/asana-alternative/">Asana Alternative</a>
+        <a href="https://app.projiq.app/register-org">Free Trial</a>
+      </div>
+    </div>
+    <div class="b-footer-bottom">
+      <span class="b-footer-copy">© 2026 Projiq. All rights reserved.</span>
+      <a href="https://www.linkedin.com/company/porjiq-app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.38);font-size:12px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#2DD4BF'" onmouseout="this.style.color='rgba(255,255,255,.38)'"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      <span class="b-footer-copy">Built for engineering organizations.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var prog=document.getElementById('prog');
+  window.addEventListener('scroll',function(){
+    var d=document.documentElement;
+    var pct=(d.scrollTop||document.body.scrollTop)/(d.scrollHeight-d.clientHeight||1)*100;
+    prog.style.width=Math.min(pct,100)+'%';
+  },{passive:true});
+  var links=document.querySelectorAll('.art-sidebar .sb-card:first-child .toc-list a');
+  var heads=Array.from(links).map(function(l){
+    var id=l.getAttribute('href').replace('#','');
+    return document.getElementById(id);
+  }).filter(Boolean);
+  window.addEventListener('scroll',function(){
+    var top=window.scrollY+100;
+    var cur=heads[0];
+    heads.forEach(function(h){if(h&&h.offsetTop<=top)cur=h;});
+    links.forEach(function(l){l.classList.toggle('active',cur&&l.getAttribute('href')==='#'+cur.id);});
+  },{passive:true});
+})();
+</script>
+<style>.back-top{position:fixed;bottom:32px;right:32px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#14B8A6,#3B82F6);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,box-shadow .2s;z-index:500;box-shadow:0 4px 18px rgba(20,184,166,.40)}.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}.back-top:hover{box-shadow:0 6px 28px rgba(20,184,166,.60)}.back-top svg{display:block}@media(max-width:600px){.back-top{bottom:20px;right:20px;width:42px;height:42px}}</style>
+<button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4 9l5-5 5 5"/></svg></button>
+<script>var _bt=document.getElementById('back-top');window.addEventListener('scroll',function(){_bt.classList.toggle('visible',window.scrollY>320)},{passive:true});</script>
+</body>
+</html>

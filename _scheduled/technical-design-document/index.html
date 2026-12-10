@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Write a Technical Design Document (Template and Example) | Projiq Blog</title>
+<meta name="description" content="When to write a technical design doc, a ten-section template you can copy, a worked example, and a review process that ends in a decision instead of a stalled comment thread.">
+<link rel="canonical" href="https://projiq.app/blog/technical-design-document/">
+<meta property="og:title" content="How to Write a Technical Design Document (Template and Example)">
+<meta property="og:description" content="When to write a technical design doc, a ten-section template you can copy, a worked example, and a review process that ends in a decision instead of a stalled comment thread.">
+<meta property="og:image" content="https://projiq.app/og.png">
+<meta property="og:url" content="https://projiq.app/blog/technical-design-document/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-02-23">
+<meta property="article:author" content="Projiq Team">
+<meta property="article:section" content="Engineering">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Write a Technical Design Document (Template and Example)">
+<meta name="twitter:image" content="https://projiq.app/og.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Write a Technical Design Document (Template and Example)","description":"When to write a technical design doc, a ten-section template you can copy, a worked example, and a review process that ends in a decision instead of a stalled comment thread.","author":{"@type":"Organization","name":"Projiq Team"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2027-02-23","dateModified":"2027-02-23","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/technical-design-document/"},"image":"https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projiq.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://projiq.app/blog/"},{"@type":"ListItem","position":3,"name":"Technical Design Document","item":"https://projiq.app/blog/technical-design-document/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a technical design document?","acceptedAnswer":{"@type":"Answer","text":"A technical design document is a short written proposal that explains a technical problem, the planned solution, the alternatives considered and the trade-offs. It is shared for review before the code is written, so the team can agree on the approach while changes are still cheap."}},{"@type":"Question","name":"How long should a design doc be?","acceptedAnswer":{"@type":"Answer","text":"Long enough to explain the decision and no longer. Many good design docs are two to six pages. If a doc grows much beyond ten pages, the project can often be split into smaller pieces with separate decisions."}},{"@type":"Question","name":"What is the difference between a design doc and an RFC?","acceptedAnswer":{"@type":"Answer","text":"Mostly the name. Some companies and open-source projects call their design proposals RFCs (requests for comments) and use them for changes that affect many teams. The structure is similar: problem, proposal, alternatives and open questions."}},{"@type":"Question","name":"What is the difference between a design doc and an ADR?","acceptedAnswer":{"@type":"Answer","text":"An architecture decision record (ADR) is a very short note that records one decision, its context and its consequences. A design doc covers a whole project and may lead to several decisions. Teams often write ADRs for small choices and design docs for larger projects."}},{"@type":"Question","name":"Who should review a technical design document?","acceptedAnswer":{"@type":"Answer","text":"Two to four people with a clear reason to be there: the owner of any affected system, someone with security or reliability expertise when relevant, and a senior engineer who can challenge the approach. The tech lead for the area usually gives final approval."}},{"@type":"Question","name":"Should design docs be updated after the project ships?","acceptedAnswer":{"@type":"Answer","text":"Update the status and add a short note on what changed during the build. You do not need to keep rewriting it forever, but the doc should not mislead the next person who reads it."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#030812;color:#F1F5F9;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.prog{position:fixed;top:60px;left:0;height:3px;background:linear-gradient(90deg,#14B8A6,#06B6D4,#3B82F6);width:0;z-index:300;transition:width .08s linear}
+
+.b-nav{position:sticky;top:0;z-index:200;background:rgba(3,8,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.b-nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center}
+.b-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#F1F5F9;flex-shrink:0}
+.b-logo-mark{flex-shrink:0;display:block}.b-dot-app{color:#06B6D4}
+.b-nav-links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.b-nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.55);transition:color .2s}
+.b-nav-links a:hover,.b-nav-links a.active{color:#F1F5F9}
+.b-nav-cta{background:linear-gradient(90deg,#3B82F6,#8B5CF6);color:#fff;padding:8px 20px;border-radius:9px;font-size:13px;font-weight:700;flex-shrink:0;transition:opacity .2s}
+.b-nav-cta:hover{opacity:.86}
+
+.b-crumb{max-width:1200px;margin:0 auto;padding:28px 24px 0;display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.35);flex-wrap:wrap}
+.b-crumb a{color:rgba(255,255,255,.38);transition:color .2s}
+.b-crumb a:hover{color:#14B8A6}
+.b-crumb-sep{color:rgba(255,255,255,.18)}
+
+.art-wrap{max-width:1200px;margin:0 auto;padding:32px 24px 0}
+.art-header{margin-bottom:44px}
+.art-cat{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(20,184,166,.11);border:1px solid rgba(20,184,166,.28);color:#2DD4BF;margin-bottom:18px}
+.art-header h1{font-size:clamp(30px,4.5vw,50px);font-weight:900;line-height:1.15;letter-spacing:-1px;margin-bottom:22px}
+.art-meta{display:flex;align-items:center;gap:22px;color:rgba(255,255,255,.35);font-size:13px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+
+.art-layout{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:start}
+
+.art-body{min-width:0;overflow-wrap:break-word;word-break:break-word;font-size:17px;line-height:1.80;color:rgba(255,255,255,.78);padding-bottom:60px}
+.art-body p{margin-bottom:22px}
+.art-body h2{font-size:26px;font-weight:800;color:#F1F5F9;margin:48px 0 16px;letter-spacing:-.3px;line-height:1.3}
+.art-body h3{font-size:19px;font-weight:700;color:#F1F5F9;margin:28px 0 12px;letter-spacing:-.1px}
+.art-body ul,.art-body ol{margin:0 0 22px 22px}
+.art-body li{margin-bottom:9px;color:rgba(255,255,255,.72)}
+.art-body ul li::marker{color:#14B8A6}
+.art-body ol li::marker{color:#2DD4BF;font-weight:700}
+.art-body strong{color:#F1F5F9;font-weight:700}
+.art-body a{color:#2DD4BF;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(45,212,191,.4);transition:text-decoration-color .2s}
+.art-body a:hover{text-decoration-color:#2DD4BF}
+blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,184,166,.06);border-radius:0 10px 10px 0;margin:28px 0;font-style:italic;color:rgba(255,255,255,.72);font-size:16px}
+.tip-box{background:rgba(20,184,166,.07);border:1px solid rgba(20,184,166,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.tip-box b{color:#2DD4BF;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.warn-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.warn-box b{color:#FBBF24;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.hot-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.22);border-radius:12px;padding:20px 22px;margin:28px 0}
+.hot-box b{color:#F87171;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.info-box{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.info-box b{color:#60A5FA;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+
+/* Agent type cards */
+.agent-card{background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:30px;margin:36px 0;position:relative;overflow:hidden}
+.agent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.agent-card.coding::before{background:linear-gradient(90deg,#14B8A6,#06B6D4)}
+.agent-card.testing::before{background:linear-gradient(90deg,#8B5CF6,#A78BFA)}
+.agent-card.devops::before{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.agent-card.review::before{background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+.agent-card.docs::before{background:linear-gradient(90deg,#10B981,#34D399)}
+
+.agent-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.agent-emoji{font-size:28px;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-info h3{font-size:20px;font-weight:800;color:#F1F5F9;margin:0 0 4px;letter-spacing:-.2px}
+.agent-info .agent-tagline{font-size:13px;color:rgba(255,255,255,.42)}
+.agent-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.3px;margin-left:auto;white-space:nowrap}
+.badge-mature{background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28);color:#2DD4BF}
+.badge-emerging{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#FBBF24}
+.badge-early{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.45)}
+
+.agent-body p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.72;margin-bottom:16px}
+.examples-list{background:rgba(255,255,255,.03);border-radius:10px;padding:16px 18px;margin:14px 0}
+.examples-list h5{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.30);margin-bottom:10px}
+.examples-list ul{margin:0 0 0 16px}
+.examples-list li{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:6px}
+.examples-list li::marker{color:#14B8A6}
+.tools-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tool-chip{background:rgba(20,184,166,.10);border:1px solid rgba(20,184,166,.22);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;color:#2DD4BF}
+
+/* Comparison table */
+.cmp-table-wrap{overflow-x:auto;margin:28px 0;border-radius:12px;border:1px solid rgba(255,255,255,.07)}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.cmp-table th{background:rgba(20,184,166,.10);color:#2DD4BF;padding:12px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.cmp-table th:first-child{color:rgba(255,255,255,.45);min-width:160px}
+.cmp-table td{padding:11px 14px;border-top:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.65);vertical-align:middle;line-height:1.45;font-size:13px}
+.cmp-table td:first-child{color:rgba(255,255,255,.42);font-weight:600;font-size:12px;white-space:nowrap}
+.cmp-table tr:hover td{background:rgba(255,255,255,.02)}
+.check{color:#34D399}
+.cross{color:#F87171}
+.partial{color:#FBBF24}
+
+/* Verdict grid */
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.verdict-card{background:rgba(10,22,40,.7);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px}
+.verdict-card .v-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+.verdict-card .v-title{font-size:15px;font-weight:700;color:#F1F5F9;margin-bottom:6px}
+.verdict-card .v-desc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.6}
+
+/* Steps */
+.step-list{counter-reset:steps;list-style:none;margin:0 0 22px;padding:0}
+.step-list li{counter-increment:steps;display:flex;gap:16px;margin-bottom:20px;align-items:flex-start}
+.step-list li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;border-radius:50%;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.30);color:#2DD4BF;font-size:13px;font-weight:800;margin-top:1px}
+.step-content strong{display:block;color:#F1F5F9;font-size:16px;font-weight:700;margin-bottom:5px}
+.step-content span{font-size:14px;color:rgba(255,255,255,.55);line-height:1.65}
+
+.art-cta{background:linear-gradient(135deg,rgba(20,184,166,.13),rgba(59,130,246,.08));border:1px solid rgba(20,184,166,.22);border-radius:16px;padding:36px;text-align:center;margin:44px 0}
+.art-cta h3{font-size:22px;font-weight:800;margin-bottom:10px}
+.art-cta p{color:rgba(255,255,255,.52);font-size:15px;margin-bottom:22px;line-height:1.6}
+.art-cta a{display:inline-block;background:linear-gradient(90deg,#14B8A6,#3B82F6);color:#fff;padding:12px 28px;border-radius:9px;font-size:14px;font-weight:700;transition:opacity .2s}
+.art-cta a:hover{opacity:.86;text-decoration:none}
+
+.art-sidebar{position:sticky;top:80px}
+.sb-card{background:rgba(10,22,40,.8);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px;margin-bottom:18px}
+.sb-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:16px}
+.toc-list{list-style:none;padding:0}
+.toc-list li{margin-bottom:9px}
+.toc-list a{font-size:13px;color:rgba(255,255,255,.45);display:block;padding-left:10px;border-left:1px solid rgba(255,255,255,.08);line-height:1.5;transition:color .18s,border-color .18s}
+.toc-list a:hover,.toc-list a.active{color:#2DD4BF;border-left-color:#14B8A6;text-decoration:none}
+.rel-post{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start}
+.rel-icon{width:38px;height:38px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rel-post a{font-size:13px;font-weight:600;color:rgba(255,255,255,.65);line-height:1.4;transition:color .2s;display:block;margin-bottom:3px}
+.rel-post a:hover{color:#2DD4BF;text-decoration:none}
+.rel-cat{font-size:11px;color:rgba(255,255,255,.28)}
+
+.b-footer{background:#020810;border-top:1px solid rgba(255,255,255,.07);padding:56px 24px 32px}
+.b-footer-inner{max-width:1200px;margin:0 auto}
+.b-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.b-footer-brand p{color:rgba(255,255,255,.38);font-size:13px;line-height:1.7;margin-top:14px;max-width:230px}
+.b-footer-col h5{color:#F1F5F9;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.b-footer-col a{display:block;color:rgba(255,255,255,.38);font-size:13px;margin-bottom:9px;transition:color .2s}
+.b-footer-col a:hover{color:#2DD4BF}
+.b-footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
+
+@media(max-width:900px){.art-layout{grid-template-columns:1fr}.art-sidebar{display:none}.verdict-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.b-nav-links{display:none}.b-nav-cta{margin-left:auto}.art-header h1{font-size:28px}.art-body{font-size:16px}.b-footer-grid{grid-template-columns:1fr;gap:24px}.agent-card{padding:20px}}
+
+.faq-block{margin:44px 0}
+.faq-block h2{font-size:26px;font-weight:800;color:#F1F5F9;margin-bottom:22px;letter-spacing:-.3px}
+.faq-entry{border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:10px;overflow:hidden;background:rgba(10,22,40,.6)}
+.faq-entry summary{padding:17px 22px;font-size:15px;font-weight:700;color:#F1F5F9;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.4}
+.faq-entry summary::-webkit-details-marker{display:none}
+.faq-entry summary::after{content:'+';color:#2DD4BF;font-size:18px;font-weight:400;flex-shrink:0;transition:transform .2s}
+.faq-entry[open] summary::after{transform:rotate(45deg)}
+.faq-entry[open]{border-color:rgba(20,184,166,.22)}
+.faq-ans{padding:0 22px 18px;font-size:14px;color:rgba(255,255,255,.62);line-height:1.75}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<nav class="b-nav">
+  <div class="b-nav-inner">
+    <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+    <div class="b-nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/blog/" class="active">Blog</a>
+    </div>
+    <a href="https://app.projiq.app/register-org" class="b-nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<div class="b-crumb">
+  <a href="/">Home</a><span class="b-crumb-sep">›</span>
+  <a href="/blog/">Blog</a><span class="b-crumb-sep">›</span>
+  <span>Technical Design Document</span>
+</div>
+
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Engineering</span><h1>How to Write a Technical Design Document (Template and Example)</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2027-02-23">February 23, 2027</time></span><span>10 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<p>A senior engineer spends two weeks building a new caching layer. In code review, someone points out that the team already agreed to move that service to a managed cache next quarter. The work is not wrong, but most of it gets thrown away. Nobody was careless; the decision just never got written down where people would see it in time.</p>
+<p>A <strong>technical design document</strong> (often called a design doc, tech spec or RFC) fixes this. It is a short written proposal that explains a problem, the planned solution and the trade-offs, shared for review <em>before</em> the code is written. Feedback on a document costs minutes. The same feedback in code review costs days.</p>
+<p>This guide explains when a design doc is worth writing, gives you a template you can copy, walks through a filled-in example, and covers how to run the review so it leads to a decision instead of an endless comment thread.</p>
+
+<h2 id="what">What a design doc is (and is not)</h2>
+<p>A design doc answers three questions for people who were not in your head while you thought about the problem:</p>
+<ul>
+<li><strong>Why</strong> are we doing this, and what does success look like?</li>
+<li><strong>What</strong> are we going to build, at the level of components, data and interfaces?</li>
+<li><strong>Why this way</strong>, and what else did we consider?</li>
+</ul>
+<p>It is <strong>not</strong> a product requirements document. The PRD, if you have one, explains what users need and why the business cares. The design doc takes that as input and explains how engineering will deliver it. It is also not documentation of finished code: it is written before the build, and its main job is to help the team decide.</p>
+<p>Google's engineering culture made the practice widely known, and many companies have published their own versions. The names differ (RFCs at many companies and open-source projects such as Rust, "design docs" at Google, architecture decision records for smaller choices), but the idea is the same: write it down, get eyes on it early, and keep a record of why.</p>
+
+<h2 id="when">When to write one</h2>
+<p>Design docs have a cost. A good one takes a day or two to write and several hours of reviewers' time. Writing one for every ticket would slow the team down. A useful rule: write a design doc when a mistake would be expensive to undo.</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Write a design doc when…</th><th>Skip it when…</th></tr></thead>
+<tbody>
+<tr><td>The work will take more than about two engineer-weeks</td><td>The change fits in a single pull request</td></tr>
+<tr><td>It changes a public API, data model or storage schema</td><td>The approach is obvious and nobody would disagree</td></tr>
+<tr><td>Several teams or services are affected</td><td>Only one person's code is touched</td></tr>
+<tr><td>There are real alternatives with different trade-offs</td><td>It is a prototype you plan to throw away</td></tr>
+<tr><td>It touches security, privacy, billing or reliability</td><td>It is a well-understood bug fix</td></tr>
+</tbody></table></div>
+<p>For small decisions that still deserve a record, such as choosing a library, a one-page <strong>architecture decision record</strong> (ADR) is enough: context, decision, consequences. Michael Nygard's original ADR format fits on a single screen.</p>
+<div class="tip-box"><b>Size the doc to the risk</b>A two-page doc for a medium change is better than a fifteen-page doc nobody finishes. If you find yourself writing a long doc, ask whether the project should be split into smaller pieces, each with its own decision.</div>
+
+<h2 id="template">A design doc template you can copy</h2>
+<p>This template works for most engineering teams. Keep the headings, delete the sections that do not apply, and write in plain sentences.</p>
+<ol class="step-list">
+<li><div class="step-content"><strong>Header</strong><span>Title, author, reviewers, status (Draft, In review, Approved, Implemented, Abandoned), last updated date and links to related tickets or epics.</span></div></li>
+<li><div class="step-content"><strong>Summary</strong><span>Three to five sentences. What are you proposing and why? A busy reader who stops here should still understand the decision.</span></div></li>
+<li><div class="step-content"><strong>Context and problem</strong><span>What is happening today, why it is a problem, and who is affected. Include data if you have it, such as error rates, latency or support tickets.</span></div></li>
+<li><div class="step-content"><strong>Goals and non-goals</strong><span>A short bulleted list of what this design must achieve, and an equally important list of what it deliberately will not do.</span></div></li>
+<li><div class="step-content"><strong>Proposed design</strong><span>The heart of the doc: architecture diagram, components, data model changes, API contracts, and how data flows through the system. Describe the end state, then how you get there.</span></div></li>
+<li><div class="step-content"><strong>Alternatives considered</strong><span>Two or three other approaches and why you did not choose them. This section saves reviewers from proposing ideas you already rejected.</span></div></li>
+<li><div class="step-content"><strong>Cross-cutting concerns</strong><span>Security, privacy, performance, cost, observability, accessibility and backwards compatibility. One or two lines each is fine.</span></div></li>
+<li><div class="step-content"><strong>Rollout and testing plan</strong><span>Migration steps, feature flags, how you will test, how you will roll back, and how you will know it worked.</span></div></li>
+<li><div class="step-content"><strong>Milestones</strong><span>The work broken into deliverable chunks with rough sizes. These usually become the epic and stories on your board.</span></div></li>
+<li><div class="step-content"><strong>Open questions</strong><span>Things you have not decided yet. Listing them invites focused feedback instead of scattered comments.</span></div></li>
+</ol>
+<p>The two sections teams most often skip are <strong>non-goals</strong> and <strong>alternatives considered</strong>, and they are the two that prevent the most arguments. Non-goals stop scope creep during review. Alternatives show reviewers that you did the thinking, which makes them far more willing to trust the recommendation.</p>
+
+<h2 id="example">A worked example</h2>
+<p>Here is a shortened example for a common project. The numbers are illustrative.</p>
+<div class="info-box"><b>Design doc: Move email sending to a background queue</b><strong>Status:</strong> In review. <strong>Author:</strong> Priya. <strong>Reviewers:</strong> Sam (backend), Lee (SRE).<br><br>
+<strong>Summary.</strong> Today the API sends emails inside the web request. When the email provider is slow, sign-up requests time out. We propose writing an "email requested" job to a queue and sending it from a worker, so the request returns at once and failed sends are retried.<br><br>
+<strong>Context.</strong> In the last 30 days, 2% of sign-ups took more than 10 seconds, almost all while waiting on the email provider. Support received complaints about missing confirmation emails after timeouts.<br><br>
+<strong>Goals.</strong> Sign-up response time no longer depends on the email provider. Failed emails are retried automatically. We can see queue depth and failures on a dashboard.<br><br>
+<strong>Non-goals.</strong> Changing email templates. Switching email provider. Moving other notifications (push, SMS) in this project.<br><br>
+<strong>Proposed design.</strong> The API writes a job with the template name and user ID to the existing job queue. A new worker sends the email and retries with exponential backoff up to five times, then moves the job to a dead-letter queue and raises an alert.<br><br>
+<strong>Alternatives.</strong> (1) Raise the HTTP timeout: hides the problem and keeps users waiting. (2) Fire-and-forget thread in the API process: loses emails when a pod restarts. (3) A new managed message service: more capable, but adds a dependency we do not need yet.<br><br>
+<strong>Rollout.</strong> Behind a feature flag, 10% of traffic for two days, then 100%. Rollback by turning off the flag.<br><br>
+<strong>Open questions.</strong> Should password reset emails skip the queue for speed?</div>
+<p>Notice how short each section is. Reviewers can read this in ten minutes and give useful feedback, which is the whole point.</p>
+
+<h2 id="process">How the review should work</h2>
+<figure style="margin:32px 0;background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px 18px 12px">
+<svg viewBox="0 0 640 300" width="100%" role="img" aria-label="The life of a technical design document in five stages. 1, Draft: the author writes the problem, goals and a proposed design. 2, Review: reviewers comment asynchronously for a few days. 3, Decide: a short meeting resolves open questions and records the decision. 4, Build: the team links tickets to the doc and builds. 5, Update: the doc is marked as implemented and changes are noted. A loop arrow from Review back to Draft shows that major feedback sends the doc back for a rewrite.">
+<rect x="10" y="90" width="112" height="96" rx="12" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.45)"/>
+<rect x="136" y="90" width="112" height="96" rx="12" fill="rgba(245,158,11,.12)" stroke="rgba(245,158,11,.45)"/>
+<rect x="262" y="90" width="112" height="96" rx="12" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.45)"/>
+<rect x="388" y="90" width="112" height="96" rx="12" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)"/>
+<rect x="514" y="90" width="116" height="96" rx="12" fill="rgba(139,92,246,.12)" stroke="rgba(139,92,246,.45)"/>
+<g text-anchor="middle">
+<text x="66" y="128" fill="#60A5FA" font-size="17" font-weight="800">Draft</text><text x="66" y="150" fill="rgba(255,255,255,.6)" font-size="11">problem, goals,</text><text x="66" y="166" fill="rgba(255,255,255,.6)" font-size="11">proposed design</text>
+<text x="192" y="128" fill="#FBBF24" font-size="17" font-weight="800">Review</text><text x="192" y="150" fill="rgba(255,255,255,.6)" font-size="11">async comments,</text><text x="192" y="166" fill="rgba(255,255,255,.6)" font-size="11">2 to 5 days</text>
+<text x="318" y="128" fill="#34D399" font-size="17" font-weight="800">Decide</text><text x="318" y="150" fill="rgba(255,255,255,.6)" font-size="11">short meeting,</text><text x="318" y="166" fill="rgba(255,255,255,.6)" font-size="11">decision recorded</text>
+<text x="444" y="128" fill="rgba(255,255,255,.8)" font-size="17" font-weight="800">Build</text><text x="444" y="150" fill="rgba(255,255,255,.6)" font-size="11">tickets link</text><text x="444" y="166" fill="rgba(255,255,255,.6)" font-size="11">back to the doc</text>
+<text x="572" y="128" fill="#A78BFA" font-size="17" font-weight="800">Update</text><text x="572" y="150" fill="rgba(255,255,255,.6)" font-size="11">mark implemented,</text><text x="572" y="166" fill="rgba(255,255,255,.6)" font-size="11">note changes</text>
+<text x="192" y="44" fill="rgba(255,255,255,.5)" font-size="12">major feedback: rewrite</text>
+<text x="320" y="240" fill="rgba(255,255,255,.5)" font-size="12">Most of the value comes from the first three stages, before any code is written.</text>
+</g>
+<g stroke="rgba(255,255,255,.35)" stroke-width="2" fill="none">
+<path d="M122 138 H134"/><path d="M248 138 H260"/><path d="M374 138 H386"/><path d="M500 138 H512"/>
+<path d="M192 88 V60 H66 V86" stroke-dasharray="5 4"/>
+</g>
+</svg>
+<figcaption style="font-size:13px;color:rgba(255,255,255,.45);margin-top:8px;text-align:center">A design doc is written, reviewed and decided before the build starts, then kept honest once the work ships.</figcaption>
+</figure>
+<p>A design doc is only as useful as its review. A simple process that works for most teams:</p>
+<ol class="step-list">
+<li><div class="step-content"><strong>Share early, as a draft</strong><span>Send the summary and goals to one or two people before you write the full design. It is much cheaper to change direction at this stage.</span></div></li>
+<li><div class="step-content"><strong>Name the reviewers and a deadline</strong><span>Two to four reviewers, each with a reason: the owner of an affected service, someone from SRE or security, a senior engineer outside the team. Give them a date, usually two to five working days out.</span></div></li>
+<li><div class="step-content"><strong>Review in comments first</strong><span>Async comments let people think before they respond and keep a written trail. Ask reviewers to say whether a comment is blocking or a suggestion.</span></div></li>
+<li><div class="step-content"><strong>Meet only to decide</strong><span>If blocking questions remain after the async round, hold a 30-minute meeting with just the people needed. Come out with a decision, not more discussion.</span></div></li>
+<li><div class="step-content"><strong>Record the outcome</strong><span>Update the status, write the decision at the top, and note who approved it. Link the doc from the epic so anyone picking up a ticket can find the reasoning.</span></div></li>
+</ol>
+<p>Who has the final say matters. In most teams, the tech lead for the affected area approves, with the author owning the doc. Our guide to <a href="/blog/engineering-manager-vs-tech-lead/">engineering manager vs tech lead</a> covers how those responsibilities usually split. Design review also does not replace code review; it means code review can focus on the implementation rather than reopening the architecture. See our <a href="/blog/code-review-best-practices/">code review best practices</a> for that half of the process.</p>
+<div class="warn-box"><b>Do not let review drift</b>A doc that sits "in review" for three weeks is worse than no doc, because people start building anyway. If the deadline passes without blocking comments, treat the doc as approved and say so.</div>
+
+<h2 id="writing">Writing tips that make docs readable</h2>
+<ul>
+<li><strong>Lead with the decision.</strong> Put the recommendation in the summary, not on page four.</li>
+<li><strong>Use diagrams for structure, words for reasoning.</strong> A box-and-arrow diagram shows the components; the text explains why they are arranged that way.</li>
+<li><strong>Be concrete.</strong> "Low latency" means nothing. "p95 under 200 ms at current peak traffic" can be tested.</li>
+<li><strong>Write for the reader who joins next year.</strong> Spell out acronyms and link to the systems you mention.</li>
+<li><strong>Admit uncertainty.</strong> An honest open questions section gets better feedback than false confidence.</li>
+<li><strong>Keep code out.</strong> Interfaces and schemas are fine; full implementations belong in the pull request.</li>
+</ul>
+
+<h2 id="mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Writing it after the code.</strong> A doc that describes finished work is documentation, not design. It cannot change the outcome.</li>
+<li><strong>No alternatives.</strong> If you present only one option, reviewers will spend the review inventing the others.</li>
+<li><strong>Too many reviewers.</strong> Ten reviewers means nobody feels responsible. Pick a few with clear reasons.</li>
+<li><strong>Design by committee.</strong> Collect input, but one person owns the doc and one person approves it.</li>
+<li><strong>Letting it rot.</strong> When the build changes the design, add a short "What changed" note. Otherwise the doc misleads the next reader.</li>
+<li><strong>Hiding it.</strong> A doc in someone's personal drive helps nobody. Store design docs in one known place, linked from the work they describe.</li>
+</ul>
+<p>Design docs also feed other practices. The rollout section becomes your release plan in a <a href="/blog/software-development-lifecycle/">software development lifecycle</a>, and a short list of known shortcuts in the doc gives you a head start on <a href="/blog/technical-debt-management/">managing technical debt</a> later.</p>
+
+<h2 id="projiq">Keep design docs next to the work in Projiq</h2>
+<p>In Projiq, Project Docs give design proposals a home inside the project, next to the issues they describe. Create the epic for the project, give it a start and end date so it appears on the roadmap, and break the milestones from the doc into stories and tasks with the Epic field set.</p>
+<p>Use threaded comments and @mentions on the issues to settle implementation questions, and connect your GitHub, GitLab or Bitbucket repository so each issue shows its linked branches, commits and pull requests. Epics, the roadmap and repository integrations are available on the Professional plan and above.</p>
+<div class="art-cta"><h3>Plan the build right next to the design</h3><p>Turn design doc milestones into epics and stories, and track them on a live board with your whole team.</p><a href="https://app.projiq.app/register-org">Start your free trial</a></div><section class="faq-block"><h2 id="faq">Frequently asked questions</h2><details class="faq-entry"><summary>What is a technical design document?</summary><div class="faq-ans">A technical design document is a short written proposal that explains a technical problem, the planned solution, the alternatives considered and the trade-offs. It is shared for review before the code is written, so the team can agree on the approach while changes are still cheap.</div></details><details class="faq-entry"><summary>How long should a design doc be?</summary><div class="faq-ans">Long enough to explain the decision and no longer. Many good design docs are two to six pages. If a doc grows much beyond ten pages, the project can often be split into smaller pieces with separate decisions.</div></details><details class="faq-entry"><summary>What is the difference between a design doc and an RFC?</summary><div class="faq-ans">Mostly the name. Some companies and open-source projects call their design proposals RFCs (requests for comments) and use them for changes that affect many teams. The structure is similar: problem, proposal, alternatives and open questions.</div></details><details class="faq-entry"><summary>What is the difference between a design doc and an ADR?</summary><div class="faq-ans">An architecture decision record (ADR) is a very short note that records one decision, its context and its consequences. A design doc covers a whole project and may lead to several decisions. Teams often write ADRs for small choices and design docs for larger projects.</div></details><details class="faq-entry"><summary>Who should review a technical design document?</summary><div class="faq-ans">Two to four people with a clear reason to be there: the owner of any affected system, someone with security or reliability expertise when relevant, and a senior engineer who can challenge the approach. The tech lead for the area usually gives final approval.</div></details><details class="faq-entry"><summary>Should design docs be updated after the project ships?</summary><div class="faq-ans">Update the status and add a short note on what changed during the build. You do not need to keep rewriting it forever, but the doc should not mislead the next person who reads it.</div></details></section><h2 id="sources">Sources and further reading</h2><p>The template, example and review process above are Projiq's editorial guidance; numbers in the example are illustrative.</p><ul><li>Malte Ubl: "Design Docs at Google" (Industrial Empathy blog, 2020)</li><li><a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions">Michael Nygard: Documenting Architecture Decisions (Cognitect, 2011)</a></li><li><a href="https://adr.github.io/">ADR GitHub organization: Architectural Decision Records</a></li><li>Titus Winters, Tom Manshreck and Hyrum Wright: <em>Software Engineering at Google</em> (O'Reilly, 2020), chapter on documentation</li><li><a href="https://www.rust-lang.org/governance">The Rust Project: governance and the RFC process</a></li></ul></article><aside class="art-sidebar"><div class="sb-card"><h4>On this page</h4><ul class="toc-list"><li><a href="#what">What a design doc is</a></li><li><a href="#when">When to write one</a></li><li><a href="#template">Template</a></li><li><a href="#example">Worked example</a></li><li><a href="#process">How the review works</a></li><li><a href="#writing">Writing tips</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#projiq">Design docs in Projiq</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></div><div class="sb-card"><h4>Related articles</h4><ul class="toc-list"><li><a href="/blog/software-development-lifecycle/">Software development lifecycle</a></li><li><a href="/blog/code-review-best-practices/">Code review best practices</a></li><li><a href="/blog/engineering-manager-vs-tech-lead/">Engineering manager vs tech lead</a></li></ul></div></aside></div></main>
+<footer class="b-footer">
+  <div class="b-footer-inner">
+    <div class="b-footer-grid">
+      <div class="b-footer-brand">
+        <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+        <p>Project management built for engineering organizations. Sprints, boards, timelines, and real-time collaboration — one plan for your whole org.</p>
+        <div class="b-social" style="display:flex;gap:10px;margin-top:16px"><a href="https://www.linkedin.com/company/projiqapp/" target="_blank" rel="noopener" aria-label="Projiq on LinkedIn" title="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/@ProjiQApp" target="_blank" rel="noopener" aria-label="Projiq on YouTube" title="YouTube" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/projiq.app/" target="_blank" rel="noopener" aria-label="Projiq on Instagram" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></div>
+      </div>
+      <div class="b-footer-col">
+        <h5>Product</h5>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#security">Security</a>
+        <a href="https://app.projiq.app/login">Sign In</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Blog</h5>
+        <a href="/blog/">All Articles</a>
+        <a href="/blog/ai-agents-engineering/">AI Agents 2026</a>
+        <a href="/blog/best-ai-coding-tools/">AI Coding Tools</a>
+        <a href="/blog/reduce-context-switching/">Context Switching</a>
+        <a href="/blog/dora-metrics/">DORA Metrics</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Alternatives</h5>
+        <a href="/jira-alternative/">Jira Alternative</a>
+        <a href="/linear-alternative/">Linear Alternative</a>
+        <a href="/asana-alternative/">Asana Alternative</a>
+        <a href="https://app.projiq.app/register-org">Free Trial</a>
+      </div>
+    </div>
+    <div class="b-footer-bottom">
+      <span class="b-footer-copy">© 2026 Projiq. All rights reserved.</span>
+      <a href="https://www.linkedin.com/company/porjiq-app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.38);font-size:12px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#2DD4BF'" onmouseout="this.style.color='rgba(255,255,255,.38)'"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      <span class="b-footer-copy">Built for engineering organizations.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var prog=document.getElementById('prog');
+  window.addEventListener('scroll',function(){
+    var d=document.documentElement;
+    var pct=(d.scrollTop||document.body.scrollTop)/(d.scrollHeight-d.clientHeight||1)*100;
+    prog.style.width=Math.min(pct,100)+'%';
+  },{passive:true});
+  var links=document.querySelectorAll('.art-sidebar .sb-card:first-child .toc-list a');
+  var heads=Array.from(links).map(function(l){
+    var id=l.getAttribute('href').replace('#','');
+    return document.getElementById(id);
+  }).filter(Boolean);
+  window.addEventListener('scroll',function(){
+    var top=window.scrollY+100;
+    var cur=heads[0];
+    heads.forEach(function(h){if(h&&h.offsetTop<=top)cur=h;});
+    links.forEach(function(l){l.classList.toggle('active',cur&&l.getAttribute('href')==='#'+cur.id);});
+  },{passive:true});
+})();
+</script>
+<style>.back-top{position:fixed;bottom:32px;right:32px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#14B8A6,#3B82F6);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,box-shadow .2s;z-index:500;box-shadow:0 4px 18px rgba(20,184,166,.40)}.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}.back-top:hover{box-shadow:0 6px 28px rgba(20,184,166,.60)}.back-top svg{display:block}@media(max-width:600px){.back-top{bottom:20px;right:20px;width:42px;height:42px}}</style>
+<button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4 9l5-5 5 5"/></svg></button>
+<script>var _bt=document.getElementById('back-top');window.addEventListener('scroll',function(){_bt.classList.toggle('visible',window.scrollY>320)},{passive:true});</script>
+</body>
+</html>

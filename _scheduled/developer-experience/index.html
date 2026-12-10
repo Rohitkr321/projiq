@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Developer Experience (DevEx): How to Measure and Improve It | Projiq Blog</title>
+<meta name="description" content="What developer experience is, the three dimensions that shape it, how to measure it with surveys and system data, and a practical loop for fixing the friction that slows your team.">
+<link rel="canonical" href="https://projiq.app/blog/developer-experience/">
+<meta property="og:title" content="Developer Experience (DevEx): How to Measure and Improve It">
+<meta property="og:description" content="What developer experience is, the three dimensions that shape it, how to measure it with surveys and system data, and a practical loop for fixing the friction that slows your team.">
+<meta property="og:image" content="https://projiq.app/og.png">
+<meta property="og:url" content="https://projiq.app/blog/developer-experience/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2027-02-09">
+<meta property="article:author" content="Projiq Team">
+<meta property="article:section" content="Engineering">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Developer Experience (DevEx): How to Measure and Improve It">
+<meta name="twitter:image" content="https://projiq.app/og.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Developer Experience (DevEx): How to Measure and Improve It","description":"What developer experience is, the three dimensions that shape it, how to measure it with surveys and system data, and a practical loop for fixing the friction that slows your team.","author":{"@type":"Organization","name":"Projiq Team"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2027-02-09","dateModified":"2027-02-09","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/developer-experience/"},"image":"https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projiq.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://projiq.app/blog/"},{"@type":"ListItem","position":3,"name":"Developer Experience (DevEx)","item":"https://projiq.app/blog/developer-experience/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is developer experience (DevEx)?","acceptedAnswer":{"@type":"Answer","text":"Developer experience is how developers think and feel about their everyday work, shaped by their tools, processes and environment. A common model splits it into three dimensions: feedback loops, cognitive load and flow state."}},{"@type":"Question","name":"How is DevEx different from developer productivity?","acceptedAnswer":{"@type":"Answer","text":"Productivity is about what gets delivered. DevEx is about the friction and support developers meet along the way. Better DevEx usually improves productivity, but you measure DevEx by asking about and observing obstacles, not by counting output."}},{"@type":"Question","name":"How do you measure developer experience?","acceptedAnswer":{"@type":"Answer","text":"Combine perception data from a short, regular survey with workflow data from your systems, such as CI duration, time to first review and meeting hours. Look at results by team and over time, and never use them to rank individuals."}},{"@type":"Question","name":"How often should we run a DevEx survey?","acceptedAnswer":{"@type":"Answer","text":"Quarterly works well for most teams. It is frequent enough to see whether changes worked and infrequent enough to avoid survey fatigue. Always share results and the actions you will take."}},{"@type":"Question","name":"Who owns developer experience?","acceptedAnswer":{"@type":"Answer","text":"Engineering leadership sponsors it, and a platform or developer productivity team often owns shared tooling. Every team still owns its own code health, meetings and ways of working, so DevEx is a shared responsibility."}},{"@type":"Question","name":"What should we fix first?","acceptedAnswer":{"@type":"Answer","text":"Fix the friction that affects the most people most often and that you can address within a quarter. Slow or flaky CI, slow code review and unclear ownership are common first targets."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#030812;color:#F1F5F9;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.prog{position:fixed;top:60px;left:0;height:3px;background:linear-gradient(90deg,#14B8A6,#06B6D4,#3B82F6);width:0;z-index:300;transition:width .08s linear}
+
+.b-nav{position:sticky;top:0;z-index:200;background:rgba(3,8,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.b-nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center}
+.b-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#F1F5F9;flex-shrink:0}
+.b-logo-mark{flex-shrink:0;display:block}.b-dot-app{color:#06B6D4}
+.b-nav-links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.b-nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.55);transition:color .2s}
+.b-nav-links a:hover,.b-nav-links a.active{color:#F1F5F9}
+.b-nav-cta{background:linear-gradient(90deg,#3B82F6,#8B5CF6);color:#fff;padding:8px 20px;border-radius:9px;font-size:13px;font-weight:700;flex-shrink:0;transition:opacity .2s}
+.b-nav-cta:hover{opacity:.86}
+
+.b-crumb{max-width:1200px;margin:0 auto;padding:28px 24px 0;display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.35);flex-wrap:wrap}
+.b-crumb a{color:rgba(255,255,255,.38);transition:color .2s}
+.b-crumb a:hover{color:#14B8A6}
+.b-crumb-sep{color:rgba(255,255,255,.18)}
+
+.art-wrap{max-width:1200px;margin:0 auto;padding:32px 24px 0}
+.art-header{margin-bottom:44px}
+.art-cat{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(20,184,166,.11);border:1px solid rgba(20,184,166,.28);color:#2DD4BF;margin-bottom:18px}
+.art-header h1{font-size:clamp(30px,4.5vw,50px);font-weight:900;line-height:1.15;letter-spacing:-1px;margin-bottom:22px}
+.art-meta{display:flex;align-items:center;gap:22px;color:rgba(255,255,255,.35);font-size:13px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+
+.art-layout{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:start}
+
+.art-body{min-width:0;overflow-wrap:break-word;word-break:break-word;font-size:17px;line-height:1.80;color:rgba(255,255,255,.78);padding-bottom:60px}
+.art-body p{margin-bottom:22px}
+.art-body h2{font-size:26px;font-weight:800;color:#F1F5F9;margin:48px 0 16px;letter-spacing:-.3px;line-height:1.3}
+.art-body h3{font-size:19px;font-weight:700;color:#F1F5F9;margin:28px 0 12px;letter-spacing:-.1px}
+.art-body ul,.art-body ol{margin:0 0 22px 22px}
+.art-body li{margin-bottom:9px;color:rgba(255,255,255,.72)}
+.art-body ul li::marker{color:#14B8A6}
+.art-body ol li::marker{color:#2DD4BF;font-weight:700}
+.art-body strong{color:#F1F5F9;font-weight:700}
+.art-body a{color:#2DD4BF;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(45,212,191,.4);transition:text-decoration-color .2s}
+.art-body a:hover{text-decoration-color:#2DD4BF}
+blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,184,166,.06);border-radius:0 10px 10px 0;margin:28px 0;font-style:italic;color:rgba(255,255,255,.72);font-size:16px}
+.tip-box{background:rgba(20,184,166,.07);border:1px solid rgba(20,184,166,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.tip-box b{color:#2DD4BF;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.warn-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.warn-box b{color:#FBBF24;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.hot-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.22);border-radius:12px;padding:20px 22px;margin:28px 0}
+.hot-box b{color:#F87171;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.info-box{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.info-box b{color:#60A5FA;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+
+/* Agent type cards */
+.agent-card{background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:30px;margin:36px 0;position:relative;overflow:hidden}
+.agent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.agent-card.coding::before{background:linear-gradient(90deg,#14B8A6,#06B6D4)}
+.agent-card.testing::before{background:linear-gradient(90deg,#8B5CF6,#A78BFA)}
+.agent-card.devops::before{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.agent-card.review::before{background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+.agent-card.docs::before{background:linear-gradient(90deg,#10B981,#34D399)}
+
+.agent-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.agent-emoji{font-size:28px;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-info h3{font-size:20px;font-weight:800;color:#F1F5F9;margin:0 0 4px;letter-spacing:-.2px}
+.agent-info .agent-tagline{font-size:13px;color:rgba(255,255,255,.42)}
+.agent-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.3px;margin-left:auto;white-space:nowrap}
+.badge-mature{background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28);color:#2DD4BF}
+.badge-emerging{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#FBBF24}
+.badge-early{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.45)}
+
+.agent-body p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.72;margin-bottom:16px}
+.examples-list{background:rgba(255,255,255,.03);border-radius:10px;padding:16px 18px;margin:14px 0}
+.examples-list h5{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.30);margin-bottom:10px}
+.examples-list ul{margin:0 0 0 16px}
+.examples-list li{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:6px}
+.examples-list li::marker{color:#14B8A6}
+.tools-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tool-chip{background:rgba(20,184,166,.10);border:1px solid rgba(20,184,166,.22);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;color:#2DD4BF}
+
+/* Comparison table */
+.cmp-table-wrap{overflow-x:auto;margin:28px 0;border-radius:12px;border:1px solid rgba(255,255,255,.07)}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.cmp-table th{background:rgba(20,184,166,.10);color:#2DD4BF;padding:12px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.cmp-table th:first-child{color:rgba(255,255,255,.45);min-width:160px}
+.cmp-table td{padding:11px 14px;border-top:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.65);vertical-align:middle;line-height:1.45;font-size:13px}
+.cmp-table td:first-child{color:rgba(255,255,255,.42);font-weight:600;font-size:12px;white-space:nowrap}
+.cmp-table tr:hover td{background:rgba(255,255,255,.02)}
+.check{color:#34D399}
+.cross{color:#F87171}
+.partial{color:#FBBF24}
+
+/* Verdict grid */
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.verdict-card{background:rgba(10,22,40,.7);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px}
+.verdict-card .v-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+.verdict-card .v-title{font-size:15px;font-weight:700;color:#F1F5F9;margin-bottom:6px}
+.verdict-card .v-desc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.6}
+
+/* Steps */
+.step-list{counter-reset:steps;list-style:none;margin:0 0 22px;padding:0}
+.step-list li{counter-increment:steps;display:flex;gap:16px;margin-bottom:20px;align-items:flex-start}
+.step-list li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;border-radius:50%;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.30);color:#2DD4BF;font-size:13px;font-weight:800;margin-top:1px}
+.step-content strong{display:block;color:#F1F5F9;font-size:16px;font-weight:700;margin-bottom:5px}
+.step-content span{font-size:14px;color:rgba(255,255,255,.55);line-height:1.65}
+
+.art-cta{background:linear-gradient(135deg,rgba(20,184,166,.13),rgba(59,130,246,.08));border:1px solid rgba(20,184,166,.22);border-radius:16px;padding:36px;text-align:center;margin:44px 0}
+.art-cta h3{font-size:22px;font-weight:800;margin-bottom:10px}
+.art-cta p{color:rgba(255,255,255,.52);font-size:15px;margin-bottom:22px;line-height:1.6}
+.art-cta a{display:inline-block;background:linear-gradient(90deg,#14B8A6,#3B82F6);color:#fff;padding:12px 28px;border-radius:9px;font-size:14px;font-weight:700;transition:opacity .2s}
+.art-cta a:hover{opacity:.86;text-decoration:none}
+
+.art-sidebar{position:sticky;top:80px}
+.sb-card{background:rgba(10,22,40,.8);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px;margin-bottom:18px}
+.sb-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:16px}
+.toc-list{list-style:none;padding:0}
+.toc-list li{margin-bottom:9px}
+.toc-list a{font-size:13px;color:rgba(255,255,255,.45);display:block;padding-left:10px;border-left:1px solid rgba(255,255,255,.08);line-height:1.5;transition:color .18s,border-color .18s}
+.toc-list a:hover,.toc-list a.active{color:#2DD4BF;border-left-color:#14B8A6;text-decoration:none}
+.rel-post{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start}
+.rel-icon{width:38px;height:38px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rel-post a{font-size:13px;font-weight:600;color:rgba(255,255,255,.65);line-height:1.4;transition:color .2s;display:block;margin-bottom:3px}
+.rel-post a:hover{color:#2DD4BF;text-decoration:none}
+.rel-cat{font-size:11px;color:rgba(255,255,255,.28)}
+
+.b-footer{background:#020810;border-top:1px solid rgba(255,255,255,.07);padding:56px 24px 32px}
+.b-footer-inner{max-width:1200px;margin:0 auto}
+.b-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.b-footer-brand p{color:rgba(255,255,255,.38);font-size:13px;line-height:1.7;margin-top:14px;max-width:230px}
+.b-footer-col h5{color:#F1F5F9;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.b-footer-col a{display:block;color:rgba(255,255,255,.38);font-size:13px;margin-bottom:9px;transition:color .2s}
+.b-footer-col a:hover{color:#2DD4BF}
+.b-footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
+
+@media(max-width:900px){.art-layout{grid-template-columns:1fr}.art-sidebar{display:none}.verdict-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.b-nav-links{display:none}.b-nav-cta{margin-left:auto}.art-header h1{font-size:28px}.art-body{font-size:16px}.b-footer-grid{grid-template-columns:1fr;gap:24px}.agent-card{padding:20px}}
+
+.faq-block{margin:44px 0}
+.faq-block h2{font-size:26px;font-weight:800;color:#F1F5F9;margin-bottom:22px;letter-spacing:-.3px}
+.faq-entry{border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:10px;overflow:hidden;background:rgba(10,22,40,.6)}
+.faq-entry summary{padding:17px 22px;font-size:15px;font-weight:700;color:#F1F5F9;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.4}
+.faq-entry summary::-webkit-details-marker{display:none}
+.faq-entry summary::after{content:'+';color:#2DD4BF;font-size:18px;font-weight:400;flex-shrink:0;transition:transform .2s}
+.faq-entry[open] summary::after{transform:rotate(45deg)}
+.faq-entry[open]{border-color:rgba(20,184,166,.22)}
+.faq-ans{padding:0 22px 18px;font-size:14px;color:rgba(255,255,255,.62);line-height:1.75}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<nav class="b-nav">
+  <div class="b-nav-inner">
+    <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+    <div class="b-nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/blog/" class="active">Blog</a>
+    </div>
+    <a href="https://app.projiq.app/register-org" class="b-nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<div class="b-crumb">
+  <a href="/">Home</a><span class="b-crumb-sep">›</span>
+  <a href="/blog/">Blog</a><span class="b-crumb-sep">›</span>
+  <span>Developer Experience (DevEx)</span>
+</div>
+
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Engineering</span><h1>Developer Experience (DevEx): How to Measure and Improve It</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2027-02-09">February 9, 2027</time></span><span>10 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<p>Two engineers on the same team can have very different days. One pushes a change, gets a green build in six minutes, a review before lunch and a deploy by mid-afternoon. The other waits forty minutes for a flaky pipeline, hunts through three wikis for the right config value, and loses the afternoon to a stream of "quick questions". Same people, same skills, very different output.</p>
+<p>That difference is <strong>developer experience</strong>, usually shortened to DevEx or DX. It is the sum of the friction and support developers meet while doing their work. This guide explains what DevEx covers, how to measure it without turning it into surveillance, and a practical way to improve it one bottleneck at a time.</p>
+
+<h2 id="what">What developer experience actually means</h2>
+<p>Developer experience is how developers think and feel about their work, shaped by the tools, processes and environment around them. It is not the same as developer productivity, although the two are closely linked. Productivity asks how much gets delivered; DevEx asks what gets in the way.</p>
+<p>A widely cited 2023 ACM Queue paper, "DevEx: What Actually Drives Productivity" by Abi Noda, Margaret-Anne Storey, Nicole Forsgren and Michaela Greiler, groups the many factors into three dimensions:</p>
+<figure style="margin:32px 0;background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px 18px 12px">
+<svg viewBox="0 0 640 300" width="100%" role="img" aria-label="The three dimensions of developer experience. Feedback loops: how quickly developers get answers from builds, tests, reviews and deploys. Cognitive load: how much a developer must hold in their head to get work done, such as unclear docs and complex systems. Flow state: how often developers get uninterrupted time to focus. All three together shape developer experience.">
+
+<rect x="20" y="20" width="190" height="190" rx="12" fill="rgba(16,185,129,.12)" stroke="rgba(16,185,129,.45)"/>
+<rect x="225" y="20" width="190" height="190" rx="12" fill="rgba(59,130,246,.12)" stroke="rgba(59,130,246,.45)"/>
+<rect x="430" y="20" width="190" height="190" rx="12" fill="rgba(239,68,68,.10)" stroke="rgba(239,68,68,.40)"/>
+<rect x="20" y="230" width="600" height="52" rx="12" fill="rgba(255,255,255,.04)" stroke="rgba(255,255,255,.16)"/>
+<g text-anchor="middle">
+<text x="115" y="70" fill="#34D399" font-size="18" font-weight="800">Feedback loops</text>
+<text x="115" y="100" fill="rgba(255,255,255,.6)" font-size="12">How fast do builds, tests,</text>
+<text x="115" y="118" fill="rgba(255,255,255,.6)" font-size="12">reviews and deploys answer?</text>
+<text x="115" y="170" fill="#34D399" font-size="12" font-weight="700">Make waiting shorter</text>
+<text x="320" y="70" fill="#60A5FA" font-size="18" font-weight="800">Cognitive load</text>
+<text x="320" y="100" fill="rgba(255,255,255,.6)" font-size="12">How much must a developer</text>
+<text x="320" y="118" fill="rgba(255,255,255,.6)" font-size="12">hold in their head to ship?</text>
+<text x="320" y="170" fill="#60A5FA" font-size="12" font-weight="700">Make work simpler</text>
+<text x="525" y="70" fill="#F87171" font-size="18" font-weight="800">Flow state</text>
+<text x="525" y="100" fill="rgba(255,255,255,.6)" font-size="12">How often do developers get</text>
+<text x="525" y="118" fill="rgba(255,255,255,.6)" font-size="12">long, uninterrupted focus?</text>
+<text x="525" y="170" fill="#F87171" font-size="12" font-weight="700">Protect focus time</text>
+<text x="320" y="262" fill="rgba(255,255,255,.75)" font-size="14" font-weight="800">Developer experience = how it feels to do the work, every day</text>
+</g>
+</svg>
+<figcaption style="font-size:13px;color:rgba(255,255,255,.45);margin-top:8px;text-align:center">The three dimensions of developer experience described by Noda, Storey, Forsgren and Greiler (2023).</figcaption>
+</figure>
+<ul>
+<li><strong>Feedback loops</strong>: the speed and quality of answers to the question "did that work?" Builds, test runs, code review, deploys and questions to other teams all count.</li>
+<li><strong>Cognitive load</strong>: the mental effort needed to get a task done. Poor documentation, tangled systems, unclear ownership and many tools all add to it.</li>
+<li><strong>Flow state</strong>: how often developers can work with full focus. Meetings, interruptions, unplanned work and unclear priorities break it.</li>
+</ul>
+<p>The model is useful because it turns a vague complaint ("everything is slow") into something you can locate. A slow CI pipeline is a feedback-loop problem. A service nobody understands is a cognitive-load problem. A calendar full of half-hour meetings is a flow problem. Each needs a different fix.</p>
+
+<h2 id="why">Why DevEx matters to delivery</h2>
+<p>Friction compounds. A five-minute wait does not cost five minutes; it invites a context switch, and getting back into a hard problem takes far longer than the wait itself. Friction also changes behaviour: when the test suite is slow, people run it less; when review takes days, pull requests get bigger, which makes review slower still.</p>
+<p>Research on software delivery, including the long-running DORA programme summarised in <em>Accelerate</em> by Nicole Forsgren, Jez Humble and Gene Kim, links fast, reliable delivery practices to better organisational outcomes. Good DevEx is much of what makes those practices possible day to day. If you already track <a href="/blog/dora-metrics/">DORA metrics</a>, DevEx is often the explanation for why they look the way they do.</p>
+<div class="tip-box"><b>DevEx is not a perks programme</b>Better laptops and nicer offices are pleasant, but the biggest gains usually come from boring fixes: faster builds, fewer flaky tests, clearer ownership and fewer interruptions.</div>
+
+<h2 id="measure">How to measure developer experience</h2>
+<p>The DevEx paper recommends combining two kinds of measure: <strong>perceptions</strong> (what developers report) and <strong>workflows</strong> (what systems record). Neither is enough alone. System data tells you a build takes twelve minutes; only people can tell you whether that is a problem. Surveys tell you people are frustrated; system data helps you find where.</p>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th>Dimension</th><th>Perception (survey)</th><th>Workflow (system data)</th></tr></thead>
+<tbody>
+<tr><td>Feedback loops</td><td>Satisfaction with build and test speed; how often waiting on review blocks you</td><td>CI duration, time to first review, time from merge to production</td></tr>
+<tr><td>Cognitive load</td><td>How easy it is to understand the code you work on; how easy it is to find answers</td><td>Number of services touched per change, time for a new hire's first merged change</td></tr>
+<tr><td>Flow state</td><td>How often you get two or more hours of focus; how often unplanned work interrupts</td><td>Meeting hours per week, share of unplanned issues in a sprint</td></tr>
+</tbody></table></div>
+<p>Start small. Pick two or three measures per dimension, collect a baseline, and add more only when a question needs answering. A dashboard with forty charts is as unhelpful as no dashboard at all.</p>
+
+<h3>A short DevEx survey template</h3>
+<p>Keep it under ten minutes. Use a five-point scale from "strongly disagree" to "strongly agree", plus one open question. A starting set:</p>
+<ol class="step-list">
+<li><div class="step-content"><strong>Feedback loops</strong><span>"I get build and test results fast enough to stay focused." "Code review rarely blocks me for more than a day." "Deploying my changes is easy and low-risk."</span></div></li>
+<li><div class="step-content"><strong>Cognitive load</strong><span>"I can find the information I need without asking someone." "The code I work on is easy to understand and change." "It is clear who owns each service I depend on."</span></div></li>
+<li><div class="step-content"><strong>Flow state</strong><span>"Most days I get at least two hours of uninterrupted focus." "Priorities are clear, so I rarely switch tasks mid-sprint." "Unplanned work seldom disrupts my plans."</span></div></li>
+<li><div class="step-content"><strong>Open question</strong><span>"If you could fix one thing that slows you down, what would it be?" This question often produces the most useful answers in the whole survey.</span></div></li>
+</ol>
+<p>Run it quarterly, keep responses anonymous, and report results by team only when a team has enough respondents that no one can be identified. Most importantly, share what you learned and what you will change. Response rates drop quickly when people never see action.</p>
+
+<h3>Use system data carefully</h3>
+<p>Most workflow measures already exist in your CI system, code host and issue tracker. Aggregate them at team level and look at trends and distributions, not averages alone: a median build time of eight minutes can hide a slow tail that hurts one team every day. Never use these numbers to rank individuals. The moment people feel watched, they optimise the metric instead of the work, and your survey answers stop being honest. Our guide to <a href="/blog/engineering-kpis/">engineering KPIs</a> covers which delivery metrics hold up and which to avoid.</p>
+
+<h2 id="improve">A practical loop for improving DevEx</h2>
+<p>Treat DevEx like any other product: find the biggest pain, ship a fix, measure the result. A simple quarterly loop:</p>
+<ol class="step-list">
+<li><div class="step-content"><strong>Listen</strong><span>Run the survey, read every open answer, and group them into themes. Combine with system data to size each theme.</span></div></li>
+<li><div class="step-content"><strong>Pick one or two problems</strong><span>Choose the friction that affects the most people most often and that you can realistically fix this quarter.</span></div></li>
+<li><div class="step-content"><strong>Give it an owner and a target</strong><span>"Reduce median CI time from 25 to under 10 minutes by end of quarter" is a project. "Improve CI" is a wish.</span></div></li>
+<li><div class="step-content"><strong>Plan it as real work</strong><span>Put the work in the backlog and in sprints, next to features, with time protected for it. DevEx work that only happens "when there is slack" never happens.</span></div></li>
+<li><div class="step-content"><strong>Measure and tell people</strong><span>Compare before and after on both the system measure and the survey question. Share the result, then pick the next problem.</span></div></li>
+</ol>
+
+<h3>Worked example</h3>
+<p>An illustrative team of twelve engineers runs its first survey. The lowest-scoring statement is "I get build and test results fast enough to stay focused", and a third of the open answers mention CI. System data shows a median pipeline time of 24 minutes, with a quarter of runs needing a retry because of flaky tests.</p>
+<p>The team sets a goal: median pipeline under 10 minutes and retries under 5% within one quarter. The work breaks down into three pieces: quarantine and fix the ten flakiest tests, cache dependencies between runs, and split the test suite across parallel jobs. They schedule one or two of these tasks per sprint. At the end of the quarter, the median is 11 minutes, retries have nearly disappeared, and the survey score for that statement has risen noticeably. They missed the exact target, but the friction is visibly lower, and the next survey moves to the next theme: unclear service ownership.</p>
+
+<h2 id="levers">High-impact fixes by dimension</h2>
+<p>Every team's friction is different, but some fixes come up again and again.</p>
+<h3>Faster feedback loops</h3>
+<ul>
+<li>Fix or quarantine flaky tests; they cost both time and trust in the pipeline.</li>
+<li>Cache dependencies and build outputs, and run tests in parallel.</li>
+<li>Agree a review expectation, such as a first response within one working day, and keep pull requests small. See our <a href="/blog/code-review-best-practices/">code review guide</a>.</li>
+<li>Make deploys routine and reversible, so shipping is not an event.</li>
+</ul>
+<h3>Lower cognitive load</h3>
+<ul>
+<li>Write down who owns each service, and keep that list where people look.</li>
+<li>Provide paved paths: templates and defaults for new services, pipelines and environments. This is the core idea behind <a href="/blog/platform-engineering-guide/">platform engineering</a>.</li>
+<li>Keep docs next to the code or the work they describe, and delete stale ones.</li>
+<li>Reduce the number of tools a developer must touch to ship one change.</li>
+</ul>
+<h3>More flow time</h3>
+<ul>
+<li>Cluster meetings and protect shared focus blocks, for example meeting-free mornings.</li>
+<li>Route interruptions through a rotating on-call or support role instead of the whole team.</li>
+<li>Keep sprint scope stable and priorities clear, so people are not switching tasks mid-week. Our guide on <a href="/blog/reduce-context-switching/">reducing context switching</a> has more.</li>
+</ul>
+
+<h2 id="mistakes">Common mistakes</h2>
+<ul>
+<li><strong>Measuring without acting.</strong> A survey that leads to nothing teaches people not to answer the next one.</li>
+<li><strong>Tracking individuals.</strong> DevEx data is for improving systems, not for performance reviews.</li>
+<li><strong>Boiling the ocean.</strong> Trying to fix ten things at once spreads effort thin. Pick one or two.</li>
+<li><strong>Relying on one number.</strong> A single "DevEx score" hides where the pain actually is. Look at each dimension.</li>
+<li><strong>Treating it as a platform team's job only.</strong> Platform teams can fix shared tooling, but product teams own their own code health, meetings and priorities.</li>
+<li><strong>No time in the plan.</strong> If DevEx work competes with every feature on equal terms with no reserved capacity, it will lose every time.</li>
+</ul>
+
+<h2 id="projiq">Track DevEx work in Projiq</h2>
+<p>DevEx improvements are easier to finish when they live in the same place as the rest of the team's work. In Projiq, create an epic for the quarter's DevEx goal, with a start and end date so it appears on the roadmap, and set the Epic field on each issue that belongs to it. Labels make it easy to filter and report on DevEx work separately from features.</p>
+<p>Connect your GitHub, GitLab or Bitbucket repository under Project Settings → Integrations, and each issue's Development section shows its linked branches, commits and pull requests. Keep survey summaries and decisions in Project Docs next to the work. Epics, the roadmap and repository integrations are available on the Professional plan and above.</p>
+<div class="art-cta"><h3>Make friction visible, then fix it</h3><p>Plan DevEx work in the same backlog and sprints as your features, on a board that updates in real time.</p><a href="https://app.projiq.app/register-org">Start your free trial</a></div>
+<section class="faq-block"><h2 id="faq">Frequently asked questions</h2><details class="faq-entry"><summary>What is developer experience (DevEx)?</summary><div class="faq-ans">Developer experience is how developers think and feel about their everyday work, shaped by their tools, processes and environment. A common model splits it into three dimensions: feedback loops, cognitive load and flow state.</div></details><details class="faq-entry"><summary>How is DevEx different from developer productivity?</summary><div class="faq-ans">Productivity is about what gets delivered. DevEx is about the friction and support developers meet along the way. Better DevEx usually improves productivity, but you measure DevEx by asking about and observing obstacles, not by counting output.</div></details><details class="faq-entry"><summary>How do you measure developer experience?</summary><div class="faq-ans">Combine perception data from a short, regular survey with workflow data from your systems, such as CI duration, time to first review and meeting hours. Look at results by team and over time, and never use them to rank individuals.</div></details><details class="faq-entry"><summary>How often should we run a DevEx survey?</summary><div class="faq-ans">Quarterly works well for most teams. It is frequent enough to see whether changes worked and infrequent enough to avoid survey fatigue. Always share results and the actions you will take.</div></details><details class="faq-entry"><summary>Who owns developer experience?</summary><div class="faq-ans">Engineering leadership sponsors it, and a platform or developer productivity team often owns shared tooling. Every team still owns its own code health, meetings and ways of working, so DevEx is a shared responsibility.</div></details><details class="faq-entry"><summary>What should we fix first?</summary><div class="faq-ans">Fix the friction that affects the most people most often and that you can address within a quarter. Slow or flaky CI, slow code review and unclear ownership are common first targets.</div></details></section><h2 id="sources">Sources and further reading</h2><p>The survey template, worked example and improvement loop are Projiq's editorial guidance; numbers in the example are illustrative.</p><ul><li>Abi Noda, Margaret-Anne Storey, Nicole Forsgren and Michaela Greiler: "DevEx: What Actually Drives Productivity", <em>ACM Queue</em> (2023)</li><li>Nicole Forsgren, Margaret-Anne Storey, Chandra Maddila, Thomas Zimmermann, Brian Houck and Jenna Butler: "The SPACE of Developer Productivity", <em>ACM Queue</em> (2021)</li><li>Nicole Forsgren, Jez Humble and Gene Kim: <em>Accelerate</em> (IT Revolution, 2018)</li><li><a href="https://dora.dev/">DORA: DevOps Research and Assessment</a></li><li>Matthew Skelton and Manuel Pais: <em>Team Topologies</em> (IT Revolution, 2019), on team cognitive load</li></ul></article><aside class="art-sidebar"><div class="sb-card"><h4>On this page</h4><ul class="toc-list"><li><a href="#what">What DevEx means</a></li><li><a href="#why">Why it matters</a></li><li><a href="#measure">How to measure DevEx</a></li><li><a href="#improve">A loop for improving DevEx</a></li><li><a href="#levers">High-impact fixes</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#projiq">Track DevEx work in Projiq</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></div><div class="sb-card"><h4>Related articles</h4><ul class="toc-list"><li><a href="/blog/dora-metrics/">DORA metrics explained</a></li><li><a href="/blog/platform-engineering-guide/">Platform engineering guide</a></li><li><a href="/blog/reduce-context-switching/">Reduce context switching</a></li><li><a href="/blog/engineering-kpis/">Engineering KPIs</a></li></ul></div></aside></div></main>
+<footer class="b-footer">
+  <div class="b-footer-inner">
+    <div class="b-footer-grid">
+      <div class="b-footer-brand">
+        <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+        <p>Project management built for engineering organizations. Sprints, boards, timelines, and real-time collaboration — one plan for your whole org.</p>
+        <div class="b-social" style="display:flex;gap:10px;margin-top:16px"><a href="https://www.linkedin.com/company/projiqapp/" target="_blank" rel="noopener" aria-label="Projiq on LinkedIn" title="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/@ProjiQApp" target="_blank" rel="noopener" aria-label="Projiq on YouTube" title="YouTube" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/projiq.app/" target="_blank" rel="noopener" aria-label="Projiq on Instagram" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></div>
+      </div>
+      <div class="b-footer-col">
+        <h5>Product</h5>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#security">Security</a>
+        <a href="https://app.projiq.app/login">Sign In</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Blog</h5>
+        <a href="/blog/">All Articles</a>
+        <a href="/blog/ai-agents-engineering/">AI Agents 2026</a>
+        <a href="/blog/best-ai-coding-tools/">AI Coding Tools</a>
+        <a href="/blog/reduce-context-switching/">Context Switching</a>
+        <a href="/blog/dora-metrics/">DORA Metrics</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Alternatives</h5>
+        <a href="/jira-alternative/">Jira Alternative</a>
+        <a href="/linear-alternative/">Linear Alternative</a>
+        <a href="/asana-alternative/">Asana Alternative</a>
+        <a href="https://app.projiq.app/register-org">Free Trial</a>
+      </div>
+    </div>
+    <div class="b-footer-bottom">
+      <span class="b-footer-copy">© 2026 Projiq. All rights reserved.</span>
+      <a href="https://www.linkedin.com/company/porjiq-app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.38);font-size:12px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#2DD4BF'" onmouseout="this.style.color='rgba(255,255,255,.38)'"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      <span class="b-footer-copy">Built for engineering organizations.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var prog=document.getElementById('prog');
+  window.addEventListener('scroll',function(){
+    var d=document.documentElement;
+    var pct=(d.scrollTop||document.body.scrollTop)/(d.scrollHeight-d.clientHeight||1)*100;
+    prog.style.width=Math.min(pct,100)+'%';
+  },{passive:true});
+  var links=document.querySelectorAll('.art-sidebar .sb-card:first-child .toc-list a');
+  var heads=Array.from(links).map(function(l){
+    var id=l.getAttribute('href').replace('#','');
+    return document.getElementById(id);
+  }).filter(Boolean);
+  window.addEventListener('scroll',function(){
+    var top=window.scrollY+100;
+    var cur=heads[0];
+    heads.forEach(function(h){if(h&&h.offsetTop<=top)cur=h;});
+    links.forEach(function(l){l.classList.toggle('active',cur&&l.getAttribute('href')==='#'+cur.id);});
+  },{passive:true});
+})();
+</script>
+<style>.back-top{position:fixed;bottom:32px;right:32px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#14B8A6,#3B82F6);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,box-shadow .2s;z-index:500;box-shadow:0 4px 18px rgba(20,184,166,.40)}.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}.back-top:hover{box-shadow:0 6px 28px rgba(20,184,166,.60)}.back-top svg{display:block}@media(max-width:600px){.back-top{bottom:20px;right:20px;width:42px;height:42px}}</style>
+<button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4 9l5-5 5 5"/></svg></button>
+<script>var _bt=document.getElementById('back-top');window.addEventListener('scroll',function(){_bt.classList.toggle('visible',window.scrollY>320)},{passive:true});</script>
+</body>
+</html>
