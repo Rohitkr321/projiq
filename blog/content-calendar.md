@@ -36,7 +36,7 @@ Always pick the next `pending` entry in order.
 | 21 | done | platform engineering | Platform Engineering: What It Is and Why Every Tech Company Needs It in 2026 | /blog/platform-engineering-guide/ (existing post; skipped to avoid a duplicate) |
 | 22 | done | continuous deployment | Continuous Deployment for Engineering Teams: A Practical Getting-Started Guide | /blog/continuous-deployment-guide/ |
 | 23 | done | burndown chart | How to Read a Burndown Chart (And What to Do When It Looks Wrong) | /blog/burndown-chart-guide/ |
-| 24 | pending | epic vs user story | Epics vs User Stories vs Tasks: The Complete Hierarchy Explained | /blog/epic-vs-user-story/ |
+| 24 | done | epic vs user story | Epics vs User Stories vs Tasks: The Complete Hierarchy Explained | /blog/epic-vs-user-story/ |
 | 25 | pending | remote work tools | Best Remote Work Tools for Engineering Teams in 2026 | /blog/remote-work-tools/ |
 | 26 | pending | how to prioritize backlog | How to Prioritize a Product Backlog: 5 Frameworks That Work | /blog/how-to-prioritize-backlog/ |
 | 27 | done | engineering kpis | Engineering KPIs in the AI Era: 12 Metrics That Still Matter When AI Writes the Code | /blog/engineering-kpis/ |
