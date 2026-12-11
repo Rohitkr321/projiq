@@ -50,5 +50,6 @@
   {"post":"product-discovery","video":"product-discovery","title":"Product discovery in 40 seconds: test before you build","seconds":46,"added":"","youtube":""},
   {"post":"project-kickoff-meeting","video":"project-kickoff-meeting","title":"How to run a project kickoff meeting that works","seconds":45,"added":"","youtube":""},
   {"post":"engineering-manager-time-management","video":"engineering-manager-time-management","title":"Engineering manager time management: a weekly system","seconds":46,"added":"","youtube":""},
-  {"post":"wip-limits","video":"wip-limits","title":"WIP Limits Explained in 30 Seconds","seconds":39,"added":"","youtube":""}
+  {"post":"wip-limits","video":"wip-limits","title":"WIP Limits Explained in 30 Seconds","seconds":39,"added":"","youtube":""},
+  {"post":"sprint-planning-guide","video":"how-to-run-a-sprint","format":"long","title":"How to Run a Sprint, Step by Step (Scrum Guide for Engineering Teams)","description":"A step-by-step video guide to running a Scrum sprint: backlog, story points, sprint goal, board, burndown, review and retro.","seconds":151,"added":"2026-12-11","youtube":"od3NkEBcujQ","chapters":[[0,"What is a sprint?"],[21,"Step 1: Create a Scrum project"],[30,"Step 2: Build and estimate the backlog"],[48,"Step 3: Start the sprint and protect the scope"],[60,"Step 4: Work the board"],[76,"Step 5: Check the dashboard"],[86,"Step 6: Watch the burndown"],[112,"Step 7: Link sprints to the roadmap"],[119,"Review and retro"],[128,"3 rules to remember"]]}
 ]
