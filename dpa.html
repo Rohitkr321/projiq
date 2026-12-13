@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Processing Addendum — Projiq</title>
+  <meta name="description" content="Projiq Data Processing Addendum: how we process personal data on behalf of customer organizations." />
+  <link rel="canonical" href="https://projiq.app/dpa.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <style>
+    :root {
+      --bg:        #F7F9FC;
+      --surface:   #FFFFFF;
+      --border:    #DDE6F3;
+      --text:      #0F172A;
+      --muted:     #526077;
+      --accent:    #3B82F6;
+      --accent-dim:#EFF6FF;
+      --toc-bg:    #F0F5FF;
+      --tag-bg:    #EFF6FF;
+      --tag-text:  #1D4ED8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:        #080F1E;
+        --surface:   #0D1A2E;
+        --border:    #1A2E4A;
+        --text:      #E2EAF8;
+        --muted:     #7A93B4;
+        --accent:    #60A5FA;
+        --accent-dim:#0F1E35;
+        --toc-bg:    #0A1628;
+        --tag-bg:    #0F1E35;
+        --tag-text:  #93C5FD;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15.5px;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .logo-link {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+    }
+    .logo-name {
+      font-size: 20px; font-weight: 900; letter-spacing: -0.04em;
+      color: var(--text);
+    }
+    .logo-name .dot-app { color: #06B6D4; }
+    .header-sep { flex: 1; }
+    .doc-tag {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.7px;
+      text-transform: uppercase;
+      background: var(--tag-bg); color: var(--tag-text);
+      padding: 4px 10px; border-radius: 20px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── Layout ── */
+    .layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      max-width: 1080px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    /* ── TOC ── */
+    .toc {
+      position: sticky;
+      top: 69px;
+      padding: 36px 28px 36px 40px;
+      background: var(--toc-bg);
+      border-right: 1px solid var(--border);
+      min-height: calc(100vh - 69px);
+    }
+    .toc-label {
+      font-size: 10px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+    .toc-list a {
+      display: block;
+      font-size: 12.5px; color: var(--muted);
+      text-decoration: none; padding: 5px 8px;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+      line-height: 1.4;
+    }
+    .toc-list a:hover { color: var(--accent); background: var(--accent-dim); }
+    .toc-list a.active { color: var(--accent); font-weight: 600; background: var(--accent-dim); }
+    .toc-updated {
+      margin-top: 28px;
+      font-size: 11px; color: var(--muted); line-height: 1.6;
+    }
+    .toc-updated strong { display: block; color: var(--text); font-weight: 600; font-size: 12px; }
+
+    /* ── Content ── */
+    .content { padding: 48px 56px 80px 56px; max-width: 740px; }
+
+    .page-eyebrow {
+      font-size: 11px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 12px;
+    }
+    .page-title {
+      font-size: 34px; font-weight: 900; letter-spacing: -0.8px;
+      line-height: 1.15; color: var(--text); margin-bottom: 12px;
+    }
+    .page-lead {
+      font-size: 15px; color: var(--muted); line-height: 1.7;
+      max-width: 58ch; margin-bottom: 40px;
+      padding-bottom: 32px; border-bottom: 1px solid var(--border);
+    }
+
+    /* ── Sections ── */
+    .section { margin-bottom: 48px; scroll-margin-top: 88px; }
+    .section-heading {
+      font-size: 19px; font-weight: 800; letter-spacing: -0.3px;
+      color: var(--text); margin-bottom: 16px;
+      padding-left: 14px;
+      border-left: 3px solid var(--accent);
+      line-height: 1.3;
+    }
+    .section p {
+      font-size: 15px; color: var(--text);
+      margin-bottom: 14px; max-width: 64ch; line-height: 1.78;
+    }
+    .section p:last-child { margin-bottom: 0; }
+    .section ul, .section ol {
+      padding-left: 0; list-style: none;
+      display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;
+    }
+    .section ul li, .section ol li {
+      font-size: 15px; color: var(--text);
+      padding-left: 20px; position: relative; line-height: 1.68;
+    }
+    .section ul li::before {
+      content: '';
+      position: absolute; left: 0; top: 10px;
+      width: 5px; height: 5px; border-radius: 50%;
+      background: var(--accent);
+    }
+    .section ol { counter-reset: ol-counter; }
+    .section ol li { counter-increment: ol-counter; }
+    .section ol li::before {
+      content: counter(ol-counter) ".";
+      position: absolute; left: 0;
+      font-size: 13px; font-weight: 700; color: var(--accent);
+    }
+    .sub-heading {
+      font-size: 13.5px; font-weight: 700;
+      color: var(--text); margin: 22px 0 8px;
+    }
+    .info-box {
+      background: var(--accent-dim);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px; padding: 14px 18px;
+      font-size: 13.5px; color: var(--muted);
+      line-height: 1.65; margin: 18px 0;
+    }
+    .info-box strong { color: var(--text); }
+    .warn-box {
+      background: rgba(245, 158, 11, 0.07);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      border-left: 3px solid #F59E0B;
+      border-radius: 8px; padding: 14px 18px;
+      font-size: 13.5px; color: var(--muted);
+      line-height: 1.65; margin: 18px 0;
+    }
+    .warn-box strong { color: var(--text); }
+
+    /* ── Contact card ── */
+    .contact-card {
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 24px 28px; background: var(--surface);
+      display: flex; flex-direction: column; gap: 8px; margin-top: 16px;
+    }
+    .contact-card .name { font-weight: 700; font-size: 15px; color: var(--text); }
+    .contact-card a { color: var(--accent); text-decoration: none; font-size: 14px; }
+    .contact-card a:hover { text-decoration: underline; }
+    .contact-card .row { display: flex; align-items: center; gap: 8px; }
+    .contact-card .label { font-size: 12px; color: var(--muted); min-width: 52px; }
+
+    /* ── Footer ── */
+    .page-footer {
+      text-align: center; padding: 24px 40px;
+      border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--muted);
+      background: var(--surface);
+    }
+    .page-footer a { color: var(--accent); text-decoration: none; }
+    .page-footer a:hover { text-decoration: underline; }
+
+    /* ── Mobile TOC toggle button (hidden on desktop) ── */
+    .toc-toggle {
+      display: none;
+      width: 100%;
+      padding: 13px 20px;
+      background: var(--toc-bg);
+      border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      align-items: center;
+      gap: 8px;
+      position: sticky;
+      top: 57px;
+      z-index: 15;
+      letter-spacing: 0.1px;
+    }
+    .toc-toggle-arrow {
+      margin-left: auto;
+      font-size: 10px;
+      transition: transform 0.22s ease;
+      color: var(--muted);
+    }
+    .toc-toggle[aria-expanded="true"] .toc-toggle-arrow { transform: rotate(180deg); }
+
+    /* ── Mobile ── */
+    @media (max-width: 760px) {
+      body { background: var(--surface); }
+
+      .site-header { padding: 12px 16px; }
+      .logo-name   { font-size: 18px; }
+      .doc-tag     { font-size: 10px; padding: 3px 8px; }
+
+      .layout { display: block; max-width: 100%; }
+
+      /* Show toggle button */
+      .toc-toggle { display: flex; }
+
+      /* TOC hidden by default on mobile; JS adds .open */
+      .toc {
+        display: none;
+        position: static;
+        min-height: unset;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 20px 20px 24px;
+      }
+      .toc.open { display: block; }
+
+      .content {
+        padding: 28px 20px 64px;
+        max-width: 100%;
+      }
+      .page-title   { font-size: 24px; letter-spacing: -0.5px; }
+      .page-lead    { font-size: 14px; margin-bottom: 32px; }
+      .section      { margin-bottom: 36px; }
+      .section-heading { font-size: 17px; }
+      .section p    { font-size: 14.5px; max-width: 100%; }
+      .section ul li, .section ol li { font-size: 14.5px; }
+      .info-box, .warn-box { padding: 12px 14px; font-size: 13px; }
+      .contact-card { padding: 18px 18px; }
+      .page-footer  { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header class="site-header">
+  <a href="/" class="logo-link">
+    <svg width="34" height="34" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-label="Projiq logo" style="flex-shrink:0;display:block;">
+      <defs><linearGradient id="pp-tile" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient></defs>
+      <rect width="512" height="512" rx="112" fill="#0B1425"/>
+      <g transform="translate(108 118) scale(1.04)">
+        <path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#pp-tile)"/>
+        <rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/>
+        <rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/>
+        <rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/>
+        <path d="M140 105 L160 125 L205 80" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
+    <span class="logo-name">Projiq<span class="dot-app">.app</span></span>
+  </a>
+  <span class="header-sep"></span>
+  <span class="doc-tag">DPA</span>
+</header>
+
+<!-- Mobile TOC toggle (hidden on desktop via CSS) -->
+<button class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc-nav">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="16" y2="12"/><line x1="3" y1="18" x2="11" y2="18"/></svg>
+  Table of Contents
+  <span class="toc-toggle-arrow" aria-hidden="true">▼</span>
+</button>
+
+<div class="layout">
+
+  <!-- ── TOC ── -->
+  <nav class="toc" id="toc-nav" aria-label="Table of contents">
+    <div class="toc-label">Contents</div>
+    <ul class="toc-list" id="toc-list">
+      <li><a href="#scope">Scope &amp; Roles</a></li>
+      <li><a href="#details">Processing Details</a></li>
+      <li><a href="#obligations">Our Obligations</a></li>
+      <li><a href="#security">Security Measures</a></li>
+      <li><a href="#subprocessors">Sub-processors</a></li>
+      <li><a href="#transfers">Data Location</a></li>
+      <li><a href="#breach">Breach Notification</a></li>
+      <li><a href="#end">End of Service</a></li>
+      <li><a href="#audits">Information &amp; Audits</a></li>
+      <li><a href="#general">General</a></li>
+      <li><a href="#contact">Request a Signed Copy</a></li>
+    </ul>
+    <div class="toc-updated">
+      <strong>Last updated</strong>
+      December 13, 2026
+    </div>
+  </nav>
+
+  <!-- ── Content ── -->
+  <main class="content">
+
+    <div class="page-eyebrow">Legal</div>
+    <h1 class="page-title">Data Processing Addendum</h1>
+    <p class="page-lead">
+      This Data Processing Addendum ("DPA") forms part of the
+      <a href="/terms.html" style="color:var(--accent);">Terms &amp; Conditions</a> between Projiq and the
+      customer organization ("Customer"). It applies when Projiq processes personal data on the
+      Customer's behalf.
+    </p>
+
+    <section class="section" id="scope">
+      <h2 class="section-heading">Scope &amp; Roles</h2>
+      <p>
+        The Customer is the <strong>controller</strong> of personal data its members put into Projiq. Projiq
+        is the <strong>processor</strong> and processes that data only to provide the service. For account,
+        billing and website data, Projiq acts as an independent controller as described in the
+        <a href="/privacy.html" style="color:var(--accent);">Privacy Policy</a>.
+      </p>
+    </section>
+
+    <section class="section" id="details">
+      <h2 class="section-heading">Processing Details</h2>
+      <ul>
+        <li><strong>Subject matter and purpose:</strong> hosting and operating the Projiq project management service.</li>
+        <li><strong>Duration:</strong> the term of the subscription, plus the retention period after it ends.</li>
+        <li><strong>Data subjects:</strong> the Customer's members, and people named in the content they create.</li>
+        <li><strong>Categories of data:</strong> names, work email addresses, roles, profile details, and the projects, issues, comments, documents and attachments members create.</li>
+        <li><strong>Special categories:</strong> none are required. The Customer should not store sensitive personal data in Projiq.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="obligations">
+      <h2 class="section-heading">Our Obligations</h2>
+      <ul>
+        <li>Process personal data only on the Customer's documented instructions, which are these Terms and the Customer's use of the service.</li>
+        <li>Make sure everyone with access to the data is bound by confidentiality.</li>
+        <li>Help the Customer answer requests from data subjects (access, correction, deletion, export) where the Customer can't do so itself in the app.</li>
+        <li>Give reasonable help with data protection impact assessments where the law requires them.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="security">
+      <h2 class="section-heading">Security Measures</h2>
+      <ul>
+        <li>Encryption of data in transit (HTTPS); data stored on AWS in Mumbai, India.</li>
+        <li>Each organization's data kept separate, with role-based access checked on the server for every request.</li>
+        <li>Passwords stored only as one-way hashes; optional two-step verification; extra confirmation for sensitive changes.</li>
+        <li>Short-lived sign-in tokens; attachments stored privately and opened through short-lived signed links.</li>
+        <li>Audit logging of workspace changes, rate limiting, and bot protection on sign-up and sign-in.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="subprocessors">
+      <h2 class="section-heading">Sub-processors</h2>
+      <p>
+        The Customer authorises Projiq to use the sub-processors listed in the
+        <a href="/privacy.html#sharing" style="color:var(--accent);">Privacy Policy</a>. Projiq requires each of them
+        to protect the data at least as well as this DPA does, and remains responsible for their work. We keep that
+        list up to date; customers who have signed this DPA can ask to be told by email before a new sub-processor
+        starts, and may object on reasonable data protection grounds.
+      </p>
+    </section>
+
+    <section class="section" id="transfers">
+      <h2 class="section-heading">Data Location</h2>
+      <p>
+        Customer content is stored in India. Some sub-processors (for example email delivery and AI features)
+        are in the United States; transfers to them are made with appropriate safeguards required by applicable law.
+      </p>
+    </section>
+
+    <section class="section" id="breach">
+      <h2 class="section-heading">Breach Notification</h2>
+      <p>
+        If Projiq becomes aware of a breach affecting the Customer's personal data, we will tell the Customer's
+        organization admins without undue delay, and within 72 hours where possible, with what we know and the
+        steps we are taking.
+      </p>
+    </section>
+
+    <section class="section" id="end">
+      <h2 class="section-heading">End of Service</h2>
+      <p>
+        When the subscription ends, the Customer can ask for an export for up to 90 days. After that, Customer
+        content may be permanently deleted, except where the law requires us to keep it (for example invoices).
+      </p>
+    </section>
+
+    <section class="section" id="audits">
+      <h2 class="section-heading">Information &amp; Audits</h2>
+      <p>
+        On written request, Projiq will provide the information reasonably needed to show compliance with this
+        DPA, such as answers to a security questionnaire. Audits beyond this are by mutual agreement, at the
+        Customer's cost and with reasonable notice.
+      </p>
+    </section>
+
+    <section class="section" id="general">
+      <h2 class="section-heading">General</h2>
+      <p>
+        This DPA follows the Terms on liability, governing law (India) and term. If this DPA and the Terms
+        conflict on the processing of personal data, this DPA applies.
+      </p>
+    </section>
+
+    <section class="section" id="contact">
+      <h2 class="section-heading">Request a Signed Copy</h2>
+      <p>Need a countersigned copy for your records? Email us with your organization's legal name.</p>
+      <div class="contact-card">
+        <div class="name">Rohit Kumar, Founder</div>
+        <div class="row">
+          <span class="label">Email</span>
+          <a href="mailto:privacy@projiq.app">privacy@projiq.app</a>
+        </div>
+        <div class="row">
+          <span class="label">Website</span>
+          <a href="https://projiq.app" target="_blank" rel="noopener">projiq.app</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="page-footer">
+  &copy; 2026 Projiq &nbsp;·&nbsp;
+  <a href="/">Home</a> &nbsp;·&nbsp;
+  <a href="/privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
+  <a href="/terms.html">Terms &amp; Conditions</a> &nbsp;·&nbsp;
+  <a href="/refund.html">Refund Policy</a> &nbsp;·&nbsp;
+  <a href="/contact.html">Contact</a> &nbsp;·&nbsp;
+  <a href="/dpa.html">DPA</a> &nbsp;·&nbsp;
+  <a href="mailto:hello@projiq.app">hello@projiq.app</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/company/projiqapp/" target="_blank" rel="noopener">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="https://www.youtube.com/@Projiqapp" target="_blank" rel="noopener">YouTube</a> &nbsp;·&nbsp;
+  <a href="https://www.instagram.com/projiq.app/" target="_blank" rel="noopener">Instagram</a>
+  <br />
+  <span style="margin-top:4px;display:inline-block;">Effective December 13, 2026</span>
+</footer>
+
+<script>
+  // Sticky TOC active-section highlighting
+  const sections = document.querySelectorAll('.section');
+  const links = document.querySelectorAll('#toc-list a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector('#toc-list a[href="#' + e.target.id + '"]');
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => observer.observe(s));
+
+  // Mobile TOC toggle
+  const tocToggle = document.getElementById('toc-toggle');
+  const tocNav = document.getElementById('toc-nav');
+  if (tocToggle && tocNav) {
+    tocToggle.addEventListener('click', () => {
+      const open = tocNav.classList.toggle('open');
+      tocToggle.setAttribute('aria-expanded', String(open));
+    });
+    // Close TOC when any section link is tapped on mobile
+    tocNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 760) {
+          tocNav.classList.remove('open');
+          tocToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    });
+  }
+</script>
+
+</body>
+</html>
