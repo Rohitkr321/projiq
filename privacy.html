@@ -339,7 +339,7 @@
     </ul>
     <div class="toc-updated">
       <strong>Last updated</strong>
-      August 14, 2026
+      December 13, 2026
     </div>
   </nav>
 
@@ -350,7 +350,7 @@
     <h1 class="page-title">Privacy Policy</h1>
     <p class="page-lead">
       Projiq ("we", "our", or "us") operates the project management platform at
-      <strong>projiq.app</strong>. This policy explains what data we collect, how we use
+      <strong>projiq.app</strong>. Projiq is run from India by its founder, Rohit Kumar. This policy explains what data we collect, how we use
       it, and the choices you have — written in plain English, not legalese.
     </p>
 
@@ -358,7 +358,7 @@
     <section class="section" id="overview">
       <h2 class="section-heading">Overview</h2>
       <p>
-        Projiq is a cloud-based project management tool used by engineering and operations
+        Projiq is a cloud-based project management tool used by software and IT
         teams. When you register an organization, invite teammates, and manage projects,
         we process data on your behalf. We act as a <strong>data processor</strong> for
         content you create inside Projiq, and as a <strong>data controller</strong> for
@@ -366,8 +366,8 @@
       </p>
       <div class="info-box">
         <strong>Short version:</strong> We collect only what we need to run the service,
-        we do not sell your data to anyone, and you can delete your account and data at
-        any time.
+        we do not sell your data to anyone, and you can ask us to delete your account and
+        data at any time.
       </div>
     </section>
 
@@ -381,12 +381,19 @@
         <li>Organization name, industry, and team size</li>
         <li>Password (we never store your plaintext password — it is hashed before saving)</li>
         <li>Google account profile (if you sign in with Google)</li>
-        <li>Subscription plan and billing country</li>
+        <li>Two-step verification settings, if you turn them on</li>
+      </ul>
+
+      <div class="sub-heading">Billing Details</div>
+      <ul>
+        <li>Subscription plan, trial dates and payment status</li>
+        <li>Billing profile entered by your organization admin: company or legal name, billing address (city, state, PIN or postal code, country), billing email and GSTIN</li>
+        <li>Invoices we issue to your organization</li>
       </ul>
 
       <div class="sub-heading">Content You Create</div>
       <ul>
-        <li>Projects, issues, tasks, comments, and attachments</li>
+        <li>Projects, issues, tasks, comments, documents, and attachments</li>
         <li>Sprint boards, Kanban columns, and workflow configurations</li>
         <li>Team member assignments and activity history</li>
       </ul>
@@ -420,7 +427,8 @@
             <tr><td>Creating and managing your account</td><td>Contract performance</td></tr>
             <tr><td>Delivering the Projiq platform and its features</td><td>Contract performance</td></tr>
             <tr><td>Processing subscription payments</td><td>Contract performance</td></tr>
-            <tr><td>Sending transactional emails (invites, password resets, receipts)</td><td>Contract performance</td></tr>
+            <tr><td>Sending transactional emails (invites, sign-in codes, password resets, invoices)</td><td>Contract performance</td></tr>
+            <tr><td>Optional AI assist features, when your plan includes them and a member uses them</td><td>Contract performance</td></tr>
             <tr><td>Improving and debugging the product</td><td>Legitimate interest</td></tr>
             <tr><td>Security monitoring and fraud prevention</td><td>Legitimate interest</td></tr>
             <tr><td>Sending product update emails (opt-out available)</td><td>Legitimate interest / Consent</td></tr>
@@ -429,7 +437,7 @@
         </table>
       </div>
 
-      <p>We do not use your data to train machine learning models or sell insights to third parties.</p>
+      <p>We do not use your data to train machine learning models or sell insights to third parties. When a member uses an AI assist feature, only the text needed for that request is sent to our AI provider, which does not use it to train its models.</p>
     </section>
 
     <!-- 4. Sharing -->
@@ -437,7 +445,8 @@
       <h2 class="section-heading">Sharing &amp; Disclosure</h2>
       <p>We do not sell, rent, or trade your personal information. We share data only in these limited circumstances:</p>
       <ul>
-        <li><strong>Service providers:</strong> Infrastructure and tooling partners (cloud hosting, email delivery, payment processing) who are contractually bound to process data only on our instructions.</li>
+        <li><strong>Service providers:</strong> Infrastructure and tooling partners (cloud hosting, email delivery, payment processing, bot protection, AI) who are contractually bound to process data only on our instructions.</li>
+        <li><strong>Integrations you connect:</strong> If your organization connects GitHub, GitLab, Bitbucket, Slack, Microsoft Teams, Discord, a webhook or a calendar feed, the project data you choose to send goes to that service and is handled under its own terms.</li>
         <li><strong>Your organization:</strong> Admins in your Projiq organization can see member profiles, activity, and content within that organization.</li>
         <li><strong>Legal requirements:</strong> If required by law, regulation, court order, or to protect the rights and safety of Projiq and its users.</li>
         <li><strong>Business transfers:</strong> In the event of a merger, acquisition, or sale of assets, your data may be transferred to the successor entity, subject to the same privacy commitments.</li>
@@ -451,9 +460,12 @@
           </thead>
           <tbody>
             <tr><td>Amazon Web Services (AWS)</td><td>Cloud hosting, database, file storage</td><td>India / Global</td></tr>
-            <tr><td>AWS SES</td><td>Transactional email delivery</td><td>India</td></tr>
+            <tr><td>Resend</td><td>Transactional email delivery</td><td>United States</td></tr>
             <tr><td>Razorpay</td><td>Payment processing</td><td>India</td></tr>
-            <tr><td>Google OAuth</td><td>Optional social sign-in</td><td>Global</td></tr>
+            <tr><td>Google</td><td>Optional sign-in with Google</td><td>Global</td></tr>
+            <tr><td>Cloudflare Turnstile</td><td>Bot protection on sign-up, sign-in and public forms</td><td>Global</td></tr>
+            <tr><td>Anthropic</td><td>AI assist features and support chat replies</td><td>United States</td></tr>
+            <tr><td>Google Analytics</td><td>Visit statistics on the projiq.app website only (not inside the app)</td><td>Global</td></tr>
           </tbody>
         </table>
       </div>
@@ -462,13 +474,15 @@
     <!-- 5. Storage & Security -->
     <section class="section" id="storage-security">
       <h2 class="section-heading">Storage &amp; Security</h2>
-      <p>Your data is stored on AWS infrastructure. We apply industry-standard safeguards:</p>
+      <p>Your data is stored on AWS infrastructure in Mumbai, India. We apply industry-standard safeguards:</p>
       <ul>
         <li>All data in transit is protected using industry-standard transport encryption</li>
         <li>Passwords are processed with a one-way cryptographic hash — we cannot reverse or read them</li>
         <li>Authentication sessions use signed, time-limited tokens that expire automatically</li>
-        <li>Access to production systems is restricted to authorised personnel with MFA</li>
-        <li>Regular automated backups are retained for 30 days</li>
+        <li>Each organization's data is kept separate, and access inside an organization follows its members' roles</li>
+        <li>Members can turn on two-step verification, and sensitive changes ask you to confirm it's you</li>
+        <li>Attachments are stored privately and opened only through short-lived signed links</li>
+        <li>Access to production systems is restricted to authorised personnel</li>
       </ul>
       <p>
         No method of transmission over the internet is 100% secure. We maintain reasonable
@@ -481,14 +495,15 @@
       <h2 class="section-heading">Cookies &amp; Tracking</h2>
       <p>Projiq uses a small number of cookies and local storage entries:</p>
       <ul>
-        <li><strong>Session token:</strong> Required to keep you signed in. Expires when you log out or after 30 days of inactivity.</li>
+        <li><strong>Sign-in cookie:</strong> A secure, HTTP-only cookie that keeps you signed in. It is removed when you log out and expires after 7 days.</li>
+        <li><strong>Session storage:</strong> A short-lived access token kept in your browser tab while you use the app.</li>
         <li><strong>Preferences:</strong> Theme (dark/light) and UI settings stored locally in your browser.</li>
-        <li><strong>CSRF protection:</strong> A short-lived token to prevent cross-site request forgery.</li>
+        <li><strong>Bot protection:</strong> Cloudflare Turnstile may set what it needs to tell people from bots on sign-up, sign-in and public forms.</li>
       </ul>
       <p>
         We do not use third-party advertising cookies or cross-site tracking pixels on the
-        authenticated application. The marketing landing page at projiq.app may use basic
-        analytics to measure page visits.
+        authenticated application. The website at projiq.app uses Google Analytics to
+        count page visits; it is not used inside the app.
       </p>
     </section>
 
@@ -499,8 +514,8 @@
       <ul>
         <li><strong>Access:</strong> Request a copy of the personal data we hold about you.</li>
         <li><strong>Correction:</strong> Update inaccurate or incomplete information from your account settings or by contacting us.</li>
-        <li><strong>Deletion:</strong> Request deletion of your account and associated personal data. Content shared within your organization may be subject to your organization admin's retention settings.</li>
-        <li><strong>Portability:</strong> Export your projects and issues as JSON or CSV from within the app.</li>
+        <li><strong>Deletion:</strong> Request deletion of your account and associated personal data by emailing us. Content you created inside an organization belongs to that organization and may be kept by it.</li>
+        <li><strong>Portability:</strong> Export issues as CSV from within the app, or ask us for a copy of your data.</li>
         <li><strong>Objection:</strong> Opt out of non-essential communications from your account notification settings.</li>
         <li><strong>Restriction:</strong> Request that we restrict processing of your data in certain circumstances.</li>
       </ul>
@@ -515,11 +530,10 @@
       <h2 class="section-heading">Data Retention</h2>
       <p>We retain your personal data for as long as your account is active or as needed to provide the service:</p>
       <ul>
-        <li><strong>Account data:</strong> Retained until account deletion is requested. Deleted within 30 days of request.</li>
-        <li><strong>Project content:</strong> Retained while the organization subscription is active. Deleted 90 days after subscription cancellation.</li>
-        <li><strong>Billing records:</strong> Retained for 7 years to meet financial and tax reporting requirements.</li>
-        <li><strong>Server logs:</strong> Retained for 90 days for security and debugging, then deleted.</li>
-        <li><strong>Backups:</strong> Rolling 30-day backup window; data deleted from a backup after that backup expires.</li>
+        <li><strong>Account data:</strong> Retained until you ask us to delete your account. We act on deletion requests within 30 days.</li>
+        <li><strong>Project content:</strong> Retained while the organization's subscription or trial is active, and for up to 90 days after it ends so you can come back or ask for an export. After that it may be permanently deleted.</li>
+        <li><strong>Billing records:</strong> Retained for as long as tax and accounting law requires (up to 8 years in India).</li>
+        <li><strong>Security and server logs:</strong> Kept only as long as needed for security and debugging.</li>
       </ul>
     </section>
 
@@ -540,8 +554,7 @@
       <p>When we make material changes, we will:</p>
       <ol>
         <li>Update the "Last updated" date at the top of this page</li>
-        <li>Send an email notification to the admin of each active organization</li>
-        <li>Display an in-app notice for 14 days after the change takes effect</li>
+        <li>Email the admins of active organizations about material changes</li>
       </ol>
       <p>Continued use of Projiq after a policy update constitutes acceptance of the revised terms.</p>
     </section>
@@ -549,9 +562,9 @@
     <!-- 11. Contact -->
     <section class="section" id="contact">
       <h2 class="section-heading">Contact Us</h2>
-      <p>If you have questions, concerns, or requests regarding this Privacy Policy, please reach out:</p>
+      <p>If you have questions, concerns, or requests regarding this Privacy Policy, please reach out. Under India's data protection rules, the contact below is also our Grievance Officer, who will acknowledge your complaint and reply within 30 days.</p>
       <div class="contact-card">
-        <div class="name">Projiq Privacy Team</div>
+        <div class="name">Rohit Kumar, Founder &amp; Grievance Officer</div>
         <div class="row">
           <span class="label">Email</span>
           <a href="mailto:privacy@projiq.app">privacy@projiq.app</a>
@@ -580,7 +593,7 @@
   <a href="https://www.youtube.com/@Projiqapp" target="_blank" rel="noopener">YouTube</a> &nbsp;·&nbsp;
   <a href="https://www.instagram.com/projiq.app/" target="_blank" rel="noopener">Instagram</a>
   <br />
-  <span style="margin-top:4px;display:inline-block;">Effective August 14, 2026</span>
+  <span style="margin-top:4px;display:inline-block;">Effective December 13, 2026</span>
 </footer>
 
 <script>
