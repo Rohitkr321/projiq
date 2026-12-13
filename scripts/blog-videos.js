@@ -10,7 +10,7 @@ const { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..');
 const LIST = path.join(__dirname, 'blog-videos.json');
 const START = '<!-- projiq-video -->', END = '<!-- /projiq-video -->';
-const CHANNEL = 'https://www.youtube.com/@ProjiQApp';
+const CHANNEL = 'https://www.youtube.com/@Projiqapp';
 const ID = /^[\w-]{6,20}$/;
 
 const list = JSON.parse(fs.readFileSync(LIST, 'utf8'));
