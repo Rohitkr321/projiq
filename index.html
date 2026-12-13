@@ -1105,6 +1105,17 @@ footer{border-top:1px solid var(--border);padding:36px 0;position:relative;z-ind
   /* Addon tier boxes: no forced minimum */
   .mob-addon-tier{min-width:0;}
 }
+
+/* ─── HERO TOP SPACING ───────────────────────────────
+   The fixed announcement bar + nav end ~100px from the top.
+   Keep the rotating tagline clearly below them on every screen. */
+#hero{padding-top:150px;}
+.hero-rotate-wrap{margin-top:0;height:22px;}
+.hero-rotate-item{line-height:22px;height:22px;}
+@media(max-width:768px){#hero{padding-top:132px;}}
+/* Floating WhatsApp + back-to-top buttons sit bottom-right on phones:
+   leave room so they never cover footer text */
+@media(max-width:768px){footer{padding-bottom:150px !important;}}
 </style>
 
   <!-- Google tag (gtag.js) -->
@@ -1160,7 +1171,6 @@ footer{border-top:1px solid var(--border);padding:36px 0;position:relative;z-ind
     </a>
     <div class="nav-links">
       <a href="#features">Features</a>
-      <a href="#integrations">Integrations</a>
       <a href="#pricing">Pricing</a>
       <a href="#" onclick="openContactModal('contact');return false;">Contact</a>
       <a href="/blog/">Blog</a>
@@ -2778,7 +2788,7 @@ footer{border-top:1px solid var(--border);padding:36px 0;position:relative;z-ind
       <div class="footer-brand">
         <span class="footer-logo">
           <svg width="24" height="22" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg>
-          Projiq<span class="footer-dot-app">.app</span>
+          <span>Projiq<span class="footer-dot-app">.app</span></span>
         </span>
         <p class="footer-tagline">Smart project management for teams and organizations — sprints, boards &amp; roadmaps in one place.</p>
         <a href="mailto:hello@projiq.app" style="font-size:12.5px;color:var(--accentL);text-decoration:none;display:inline-flex;align-items:center;gap:5px;margin-top:2px;">
@@ -2801,11 +2811,13 @@ footer{border-top:1px solid var(--border);padding:36px 0;position:relative;z-ind
       <!-- Links -->
       <div class="footer-links">
         <a href="#features">Features</a>
+        <a href="#integrations">Integrations</a>
         <a href="#views">Views</a>
         <a href="#platform">Platform</a>
         <a href="#security">Security</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
+        <a href="/about/">About</a>
         <a href="#cta">Get Started</a>
       </div>
       <!-- Copyright -->
