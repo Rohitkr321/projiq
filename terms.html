@@ -79,9 +79,8 @@
     /* ── Layout ── */
     .layout {
       display: grid;
-      grid-template-columns: 240px 1fr;
-      max-width: 1080px;
-      margin: 0 auto;
+      grid-template-columns: 260px minmax(0, 1fr);
+      width: 100%;
       align-items: start;
     }
 
@@ -117,7 +116,7 @@
     .toc-updated strong { display: block; color: var(--text); font-weight: 600; font-size: 12px; }
 
     /* ── Content ── */
-    .content { padding: 48px 56px 80px 56px; max-width: 740px; }
+    .content { padding: 48px clamp(24px, 5vw, 96px) 80px; min-width: 0; }
 
     .page-eyebrow {
       font-size: 11px; font-weight: 700; letter-spacing: 1px;
@@ -129,7 +128,7 @@
     }
     .page-lead {
       font-size: 15px; color: var(--muted); line-height: 1.7;
-      max-width: 58ch; margin-bottom: 40px;
+      margin-bottom: 40px;
       padding-bottom: 32px; border-bottom: 1px solid var(--border);
     }
 
@@ -144,7 +143,7 @@
     }
     .section p {
       font-size: 15px; color: var(--text);
-      margin-bottom: 14px; max-width: 64ch; line-height: 1.78;
+      margin-bottom: 14px; line-height: 1.78;
     }
     .section p:last-child { margin-bottom: 0; }
     .section ul, .section ol {
@@ -242,6 +241,27 @@
     .toc-toggle[aria-expanded="true"] .toc-toggle-arrow { transform: rotate(180deg); }
 
     /* ── Mobile ── */
+    /* Large screens: bigger type so the full-width page reads comfortably */
+    @media (min-width: 1280px) {
+      .layout { grid-template-columns: 300px minmax(0, 1fr); }
+      .toc-list a { font-size: 14px; }
+      .page-eyebrow { font-size: 12.5px; }
+      .page-title { font-size: 46px; }
+      .page-lead { font-size: 18px; }
+      .section-heading { font-size: 24px; }
+      .section p, .section ul li, .section ol li { font-size: 17px; }
+      .data-table { font-size: 15px; }
+      .info-box { font-size: 16.5px; }
+      .sub-heading { font-size: 16px; }
+      .toc-label { font-size: 11.5px; }
+      .toc-updated { font-size: 12.5px; }
+      .toc-updated strong { font-size: 13.5px; }
+    }
+    @media (min-width: 1800px) {
+      .page-title { font-size: 52px; }
+      .section p, .section ul li, .section ol li { font-size: 18px; }
+    }
+
     @media (max-width: 760px) {
       body { background: var(--surface); }
 
