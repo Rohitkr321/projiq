@@ -73,10 +73,12 @@
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web, Android, iOS",
       "offers": {
-        "@type": "Offer",
-        "price": "0",
+        "@type": "AggregateOffer",
+        "lowPrice": "149",
+        "highPrice": "599",
         "priceCurrency": "USD",
-        "description": "Starter plan free, Pro and Enterprise plans available"
+        "offerCount": "3",
+        "description": "Per organization, per month: Starter $149, Professional $299, Enterprise from $599. 14-day free trial, no credit card."
       },
       "description": "Full-stack project management platform for organizations — sprints, boards, epics, RBAC, and real-time collaboration.",
       "publisher": { "@id": "https://projiq.app/#organization" }
@@ -3498,11 +3500,11 @@ async function submitContactForm(e) {
   <div class="ep-card">
     <button class="ep-x" onclick="closeExitPopup()" aria-label="Close">&times;</button>
     <span class="ep-icon">🚀</span>
-    <h2 class="ep-h" id="ep-heading">Wait — get 30 days free,<br>no credit card needed.</h2>
-    <p class="ep-sub">Before you go — lock in a free 30-day trial of Projiq Professional. Your team gets full access from day one. Takes 60 seconds to set up.</p>
+    <h2 class="ep-h" id="ep-heading">Wait — get 14 days free,<br>no credit card needed.</h2>
+    <p class="ep-sub">Before you go — lock in a free 14-day trial of Projiq Professional. Your team gets full access from day one. Takes 60 seconds to set up.</p>
     <div class="ep-form" id="ep-form">
       <input type="email" class="ep-input" id="ep-email" placeholder="Work email address" autocomplete="email">
-      <button class="ep-btn" onclick="submitExitEmail()">Claim My Free 30 Days →</button>
+      <button class="ep-btn" onclick="submitExitEmail()">Claim My Free 14 Days →</button>
       <button class="ep-skip" onclick="closeExitPopup()">No thanks, I'll figure it out myself</button>
     </div>
     <div class="ep-ok" id="ep-ok">
