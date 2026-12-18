@@ -50,6 +50,7 @@ Keep the scheduled list filled about three months ahead (two posts a week, Tuesd
 | # | Status | Publish date | Category | Title | Path |
 |---|--------|--------------|----------|-------|------|
 | 31 | done | 2026-12-15 | Engineering | How to Onboard New Engineers in 30 Days Without Slowing Down the Team | /blog/onboarding-new-engineers/ |
+| 31c | done | 2026-12-18 | Productivity | ChatGPT Skydive: What OpenAI's Real-Time Computer Control Means for Software Teams | /blog/chatgpt-skydive/ |
 | 31b | done | 2026-12-18 | Engineering | Software Engineering Trends for 2027: 9 Shifts Every Software Team Should Plan For | /blog/software-engineering-trends-2027/ |
 | 32 | done | 2026-12-18 | Remote Work | Async-First Communication: How Engineering Teams Ship Without Constant Meetings | /blog/async-communication/ |
 | 33 | scheduled | 2026-12-22 | Remote Work | Best Remote Work Tools for Engineering Teams in 2027 | /blog/remote-work-tools/ |
