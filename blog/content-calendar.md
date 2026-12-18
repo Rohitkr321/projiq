@@ -50,7 +50,7 @@ Keep the scheduled list filled about three months ahead (two posts a week, Tuesd
 | # | Status | Publish date | Category | Title | Path |
 |---|--------|--------------|----------|-------|------|
 | 31 | done | 2026-12-15 | Engineering | How to Onboard New Engineers in 30 Days Without Slowing Down the Team | /blog/onboarding-new-engineers/ |
-| 32 | scheduled | 2026-12-18 | Remote Work | Async-First Communication: How Engineering Teams Ship Without Constant Meetings | /blog/async-communication/ |
+| 32 | done | 2026-12-18 | Remote Work | Async-First Communication: How Engineering Teams Ship Without Constant Meetings | /blog/async-communication/ |
 | 33 | scheduled | 2026-12-22 | Remote Work | Best Remote Work Tools for Engineering Teams in 2027 | /blog/remote-work-tools/ |
 | 34 | scheduled | 2026-12-25 | Engineering | Engineering Annual Planning: How to Set 2027 Goals Your Team Will Actually Hit | /blog/engineering-annual-planning/ |
 | 35 | scheduled | 2026-12-29 | Project Management | Quarterly Planning for Engineering Teams: A Step-by-Step Process | /blog/quarterly-planning/ |
