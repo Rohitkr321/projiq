@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Software Engineering Trends for 2027: 9 Shifts Every Software Team Should Plan For | Projiq Blog</title>
+<meta name="description" content="The nine changes that will shape how Software &amp; IT teams plan, build, review and ship in 2027, from AI agents and review bottlenecks to new security rules, with a planning checklist.">
+<link rel="canonical" href="https://projiq.app/blog/software-engineering-trends-2027/">
+<meta property="og:title" content="Software Engineering Trends for 2027: 9 Shifts Every Software Team Should Plan For">
+<meta property="og:description" content="The nine changes that will shape how Software &amp; IT teams plan, build, review and ship in 2027, from AI agents and review bottlenecks to new security rules, with a planning checklist.">
+<meta property="og:image" content="https://projiq.app/og.png">
+<meta property="og:url" content="https://projiq.app/blog/software-engineering-trends-2027/">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-18">
+<meta property="article:author" content="Projiq Team">
+<meta property="article:section" content="Engineering">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Software Engineering Trends for 2027: 9 Shifts Every Software Team Should Plan For">
+<meta name="twitter:image" content="https://projiq.app/og.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Software Engineering Trends for 2027: 9 Shifts Every Software Team Should Plan For","description":"The nine changes that will shape how Software & IT teams plan, build, review and ship in 2027, from AI agents and review bottlenecks to new security rules, with a planning checklist.","author":{"@type":"Organization","name":"Projiq Team"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2026-12-18","dateModified":"2026-12-18","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/software-engineering-trends-2027/"},"image":"https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projiq.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://projiq.app/blog/"},{"@type":"ListItem","position":3,"name":"Software Engineering Trends 2027","item":"https://projiq.app/blog/software-engineering-trends-2027/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What are the biggest software engineering trends for 2027?","acceptedAnswer":{"@type":"Answer","text":"The main shifts are AI agents taking on assigned tasks, code review becoming the delivery bottleneck, a move from output metrics to outcome metrics, wider adoption of platform engineering, security and privacy rules with fixed deadlines, AI and cloud cost becoming an engineering metric, smaller teams owning more, async-first distributed work and consolidation of tools."}},{"@type":"Question","name":"Will AI agents replace software engineers in 2027?","acceptedAnswer":{"@type":"Answer","text":"No. Agents are good at small, well-defined tasks, but someone still has to decide what to build, write a clear specification, review the result and own what goes to production. What changes is the mix of work: less routine typing, more specifying, reviewing and integrating."}},{"@type":"Question","name":"How should engineering teams measure productivity when AI writes code?","acceptedAnswer":{"@type":"Answer","text":"Stop counting output such as lines of code, commits or pull requests, because AI can inflate all of them. Measure delivery and stability instead, for example the DORA metrics (deployment frequency, lead time for changes, change failure rate and time to restore service), cycle time and business outcomes, always at team level."}},{"@type":"Question","name":"What is the EU Cyber Resilience Act and when does it apply?","acceptedAnswer":{"@type":"Answer","text":"The Cyber Resilience Act is an EU regulation that sets security requirements for products with digital elements sold in the EU, including software. Vulnerability and incident reporting obligations apply from 11 September 2026, and the main requirements apply from 11 December 2027. Check the official text or legal advice for what applies to your product."}},{"@type":"Question","name":"What should be in an engineering plan for 2027?","acceptedAnswer":{"@type":"Answer","text":"A short list of goals with owners and dates, covering how the team will use AI and review its output, which delivery metrics it will track, security and compliance work with deadlines, cost visibility for cloud and AI, team ownership, onboarding and any tool consolidation. Put each goal on the roadmap as an epic and review it every sprint."}},{"@type":"Question","name":"Is platform engineering only for large companies?","acceptedAnswer":{"@type":"Answer","text":"No. A small team can start with a few shared decisions: one way to create a service, one deployment pipeline, one place for logs and alerts, and templates with security checks built in. That is the beginning of a paved road, and it grows as the company grows."}}]}</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#030812;color:#F1F5F9;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+
+.prog{position:fixed;top:60px;left:0;height:3px;background:linear-gradient(90deg,#14B8A6,#06B6D4,#3B82F6);width:0;z-index:300;transition:width .08s linear}
+
+.b-nav{position:sticky;top:0;z-index:200;background:rgba(3,8,18,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.b-nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center}
+.b-logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;color:#F1F5F9;flex-shrink:0}
+.b-logo-mark{flex-shrink:0;display:block}.b-dot-app{color:#06B6D4}
+.b-nav-links{display:flex;gap:28px;margin-left:auto;margin-right:28px}
+.b-nav-links a{font-size:14px;font-weight:500;color:rgba(255,255,255,.55);transition:color .2s}
+.b-nav-links a:hover,.b-nav-links a.active{color:#F1F5F9}
+.b-nav-cta{background:linear-gradient(90deg,#3B82F6,#8B5CF6);color:#fff;padding:8px 20px;border-radius:9px;font-size:13px;font-weight:700;flex-shrink:0;transition:opacity .2s}
+.b-nav-cta:hover{opacity:.86}
+
+.b-crumb{max-width:1200px;margin:0 auto;padding:28px 24px 0;display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.35);flex-wrap:wrap}
+.b-crumb a{color:rgba(255,255,255,.38);transition:color .2s}
+.b-crumb a:hover{color:#14B8A6}
+.b-crumb-sep{color:rgba(255,255,255,.18)}
+
+.art-wrap{max-width:1200px;margin:0 auto;padding:32px 24px 0}
+.art-header{margin-bottom:44px}
+.art-cat{display:inline-flex;align-items:center;padding:4px 12px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;background:rgba(20,184,166,.11);border:1px solid rgba(20,184,166,.28);color:#2DD4BF;margin-bottom:18px}
+.art-header h1{font-size:clamp(30px,4.5vw,50px);font-weight:900;line-height:1.15;letter-spacing:-1px;margin-bottom:22px}
+.art-meta{display:flex;align-items:center;gap:22px;color:rgba(255,255,255,.35);font-size:13px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.07);flex-wrap:wrap}
+
+.art-layout{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:start}
+
+.art-body{min-width:0;overflow-wrap:break-word;word-break:break-word;font-size:17px;line-height:1.80;color:rgba(255,255,255,.78);padding-bottom:60px}
+.art-body p{margin-bottom:22px}
+.art-body h2{font-size:26px;font-weight:800;color:#F1F5F9;margin:48px 0 16px;letter-spacing:-.3px;line-height:1.3}
+.art-body h3{font-size:19px;font-weight:700;color:#F1F5F9;margin:28px 0 12px;letter-spacing:-.1px}
+.art-body ul,.art-body ol{margin:0 0 22px 22px}
+.art-body li{margin-bottom:9px;color:rgba(255,255,255,.72)}
+.art-body ul li::marker{color:#14B8A6}
+.art-body ol li::marker{color:#2DD4BF;font-weight:700}
+.art-body strong{color:#F1F5F9;font-weight:700}
+.art-body a{color:#2DD4BF;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(45,212,191,.4);transition:text-decoration-color .2s}
+.art-body a:hover{text-decoration-color:#2DD4BF}
+blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,184,166,.06);border-radius:0 10px 10px 0;margin:28px 0;font-style:italic;color:rgba(255,255,255,.72);font-size:16px}
+.tip-box{background:rgba(20,184,166,.07);border:1px solid rgba(20,184,166,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.tip-box b{color:#2DD4BF;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.warn-box{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.warn-box b{color:#FBBF24;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.hot-box{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.22);border-radius:12px;padding:20px 22px;margin:28px 0}
+.hot-box b{color:#F87171;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+.info-box{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.20);border-radius:12px;padding:20px 22px;margin:28px 0}
+.info-box b{color:#60A5FA;display:block;margin-bottom:6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;font-weight:800}
+
+/* Agent type cards */
+.agent-card{background:rgba(10,22,40,.75);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:30px;margin:36px 0;position:relative;overflow:hidden}
+.agent-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.agent-card.coding::before{background:linear-gradient(90deg,#14B8A6,#06B6D4)}
+.agent-card.testing::before{background:linear-gradient(90deg,#8B5CF6,#A78BFA)}
+.agent-card.devops::before{background:linear-gradient(90deg,#F59E0B,#FBBF24)}
+.agent-card.review::before{background:linear-gradient(90deg,#3B82F6,#60A5FA)}
+.agent-card.docs::before{background:linear-gradient(90deg,#10B981,#34D399)}
+
+.agent-header{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.agent-emoji{font-size:28px;width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.agent-info h3{font-size:20px;font-weight:800;color:#F1F5F9;margin:0 0 4px;letter-spacing:-.2px}
+.agent-info .agent-tagline{font-size:13px;color:rgba(255,255,255,.42)}
+.agent-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:.3px;margin-left:auto;white-space:nowrap}
+.badge-mature{background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28);color:#2DD4BF}
+.badge-emerging{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.25);color:#FBBF24}
+.badge-early{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.45)}
+
+.agent-body p{font-size:15px;color:rgba(255,255,255,.65);line-height:1.72;margin-bottom:16px}
+.examples-list{background:rgba(255,255,255,.03);border-radius:10px;padding:16px 18px;margin:14px 0}
+.examples-list h5{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.30);margin-bottom:10px}
+.examples-list ul{margin:0 0 0 16px}
+.examples-list li{font-size:13px;color:rgba(255,255,255,.55);margin-bottom:6px}
+.examples-list li::marker{color:#14B8A6}
+.tools-row{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.tool-chip{background:rgba(20,184,166,.10);border:1px solid rgba(20,184,166,.22);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;color:#2DD4BF}
+
+/* Comparison table */
+.cmp-table-wrap{overflow-x:auto;margin:28px 0;border-radius:12px;border:1px solid rgba(255,255,255,.07)}
+.cmp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.cmp-table th{background:rgba(20,184,166,.10);color:#2DD4BF;padding:12px 14px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+.cmp-table th:first-child{color:rgba(255,255,255,.45);min-width:160px}
+.cmp-table td{padding:11px 14px;border-top:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.65);vertical-align:middle;line-height:1.45;font-size:13px}
+.cmp-table td:first-child{color:rgba(255,255,255,.42);font-weight:600;font-size:12px;white-space:nowrap}
+.cmp-table tr:hover td{background:rgba(255,255,255,.02)}
+.check{color:#34D399}
+.cross{color:#F87171}
+.partial{color:#FBBF24}
+
+/* Verdict grid */
+.verdict-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.verdict-card{background:rgba(10,22,40,.7);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:18px}
+.verdict-card .v-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px}
+.verdict-card .v-title{font-size:15px;font-weight:700;color:#F1F5F9;margin-bottom:6px}
+.verdict-card .v-desc{font-size:13px;color:rgba(255,255,255,.48);line-height:1.6}
+
+/* Steps */
+.step-list{counter-reset:steps;list-style:none;margin:0 0 22px;padding:0}
+.step-list li{counter-increment:steps;display:flex;gap:16px;margin-bottom:20px;align-items:flex-start}
+.step-list li::before{content:counter(steps);display:flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;border-radius:50%;background:rgba(20,184,166,.15);border:1px solid rgba(20,184,166,.30);color:#2DD4BF;font-size:13px;font-weight:800;margin-top:1px}
+.step-content strong{display:block;color:#F1F5F9;font-size:16px;font-weight:700;margin-bottom:5px}
+.step-content span{font-size:14px;color:rgba(255,255,255,.55);line-height:1.65}
+
+.art-cta{background:linear-gradient(135deg,rgba(20,184,166,.13),rgba(59,130,246,.08));border:1px solid rgba(20,184,166,.22);border-radius:16px;padding:36px;text-align:center;margin:44px 0}
+.art-cta h3{font-size:22px;font-weight:800;margin-bottom:10px}
+.art-cta p{color:rgba(255,255,255,.52);font-size:15px;margin-bottom:22px;line-height:1.6}
+.art-cta a{display:inline-block;background:linear-gradient(90deg,#14B8A6,#3B82F6);color:#fff;padding:12px 28px;border-radius:9px;font-size:14px;font-weight:700;transition:opacity .2s}
+.art-cta a:hover{opacity:.86;text-decoration:none}
+
+.art-sidebar{position:sticky;top:80px}
+.sb-card{background:rgba(10,22,40,.8);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:22px;margin-bottom:18px}
+.sb-card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.35);margin-bottom:16px}
+.toc-list{list-style:none;padding:0}
+.toc-list li{margin-bottom:9px}
+.toc-list a{font-size:13px;color:rgba(255,255,255,.45);display:block;padding-left:10px;border-left:1px solid rgba(255,255,255,.08);line-height:1.5;transition:color .18s,border-color .18s}
+.toc-list a:hover,.toc-list a.active{color:#2DD4BF;border-left-color:#14B8A6;text-decoration:none}
+.rel-post{display:flex;gap:11px;margin-bottom:13px;align-items:flex-start}
+.rel-icon{width:38px;height:38px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px}
+.rel-post a{font-size:13px;font-weight:600;color:rgba(255,255,255,.65);line-height:1.4;transition:color .2s;display:block;margin-bottom:3px}
+.rel-post a:hover{color:#2DD4BF;text-decoration:none}
+.rel-cat{font-size:11px;color:rgba(255,255,255,.28)}
+
+.b-footer{background:#020810;border-top:1px solid rgba(255,255,255,.07);padding:56px 24px 32px}
+.b-footer-inner{max-width:1200px;margin:0 auto}
+.b-footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px}
+.b-footer-brand p{color:rgba(255,255,255,.38);font-size:13px;line-height:1.7;margin-top:14px;max-width:230px}
+.b-footer-col h5{color:#F1F5F9;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
+.b-footer-col a{display:block;color:rgba(255,255,255,.38);font-size:13px;margin-bottom:9px;transition:color .2s}
+.b-footer-col a:hover{color:#2DD4BF}
+.b-footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
+
+@media(max-width:900px){.art-layout{grid-template-columns:1fr}.art-sidebar{display:none}.verdict-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.b-nav-links{display:none}.b-nav-cta{margin-left:auto}.art-header h1{font-size:28px}.art-body{font-size:16px}.b-footer-grid{grid-template-columns:1fr;gap:24px}.agent-card{padding:20px}}
+
+.faq-block{margin:44px 0}
+.faq-block h2{font-size:26px;font-weight:800;color:#F1F5F9;margin-bottom:22px;letter-spacing:-.3px}
+.faq-entry{border:1px solid rgba(255,255,255,.07);border-radius:12px;margin-bottom:10px;overflow:hidden;background:rgba(10,22,40,.6)}
+.faq-entry summary{padding:17px 22px;font-size:15px;font-weight:700;color:#F1F5F9;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;line-height:1.4}
+.faq-entry summary::-webkit-details-marker{display:none}
+.faq-entry summary::after{content:'+';color:#2DD4BF;font-size:18px;font-weight:400;flex-shrink:0;transition:transform .2s}
+.faq-entry[open] summary::after{transform:rotate(45deg)}
+.faq-entry[open]{border-color:rgba(20,184,166,.22)}
+.faq-ans{padding:0 22px 18px;font-size:14px;color:rgba(255,255,255,.62);line-height:1.75}
+</style>
+</head>
+<body>
+
+<div class="prog" id="prog"></div>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<nav class="b-nav">
+  <div class="b-nav-inner">
+    <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+    <div class="b-nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/blog/" class="active">Blog</a>
+    </div>
+    <a href="https://app.projiq.app/register-org" class="b-nav-cta">Get Started Free</a>
+  </div>
+</nav>
+
+<div class="b-crumb">
+  <a href="/">Home</a><span class="b-crumb-sep">›</span>
+  <a href="/blog/">Blog</a><span class="b-crumb-sep">›</span>
+  <span>Software Engineering Trends 2027</span>
+</div>
+
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Engineering</span><h1>Software Engineering Trends for 2027: 9 Shifts Every Software Team Should Plan For</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2026-12-18">December 18, 2026</time></span><span>12 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<p>Every December brings a wave of "trends for next year" lists, and most of them are about tools. For engineering leaders the more useful question is different: what will change about how a software team plans, builds, reviews and ships work in 2027, and what should you set up in January so you are not reacting in June?</p>
+<p>This guide covers the nine shifts we think matter most for Software &amp; IT teams in 2027. Some are already well underway, such as AI agents writing a growing share of code. Others have fixed dates attached, like new security and privacy rules that start to bite during the year. For each one you get what is changing, why it matters to an engineering team, and what to do about it. At the end there is a one-page checklist you can bring to your planning meeting.</p>
+
+<h2 id="agents">1. AI agents move from autocomplete to assigned work</h2>
+<p>In 2024 and 2025 most teams used AI as a smarter autocomplete or a chat window. By late 2026 the common pattern is different: an engineer hands an agent a whole task, such as "add pagination to this endpoint and update the tests", and reviews a pull request a few minutes later. In 2027 more teams will treat agents as a normal way to get small, well-defined work done.</p>
+<p>That changes planning more than it changes coding. Work that used to take an afternoon now takes minutes to produce, but it still has to be specified clearly, reviewed carefully and integrated safely. Teams that get value from agents are the ones that write good tickets: a clear goal, acceptance criteria, and links to the code and decisions that matter. Vague tickets produce vague pull requests faster.</p>
+<ul>
+<li><strong>Write tickets an agent could follow.</strong> If a new joiner could not complete the task from the ticket alone, an agent cannot either. <a href="/blog/how-to-write-user-stories/">Good user stories</a> and a shared <a href="/blog/definition-of-done/">Definition of Done</a> matter more, not less.</li>
+<li><strong>Decide which work is agent-friendly.</strong> Small, well-tested, low-risk changes are good candidates. Architecture, security-sensitive code and unclear problems still need people leading.</li>
+<li><strong>Keep a human owner on every task.</strong> An agent can do the work, but a named engineer is accountable for what gets merged.</li>
+</ul>
+<p>For a deeper look at how teams are organizing this, see our guide to <a href="/blog/ai-agents-engineering/">AI agents in engineering teams</a> and our comparison of <a href="/blog/best-ai-coding-tools/">AI coding tools</a>.</p>
+
+<h2 id="review">2. Review becomes the real bottleneck</h2>
+<p>When code gets cheaper to write, the slow part of delivery moves. In 2027 the constraint for many teams will not be typing speed; it will be how quickly people can review, test and safely release changes. A team that doubles the number of pull requests without changing how it reviews will simply build a longer queue.</p>
+<p>Signs this is already happening on your team: pull requests waiting a day or more for a first review, reviewers approving large diffs they have only skimmed, and more bugs that "passed review". The fix is to treat review capacity as something you plan, not something that happens in the gaps.</p>
+<ul>
+<li><strong>Keep changes small.</strong> Ask for pull requests a reviewer can understand in one sitting, whether a person or an agent wrote them.</li>
+<li><strong>Set a review response target,</strong> such as a first review within one working day, and make it visible.</li>
+<li><strong>Automate what machines check well:</strong> formatting, tests, type checks, dependency and secret scanning. Save human attention for design and risk.</li>
+<li><strong>Count review as real work</strong> in sprint planning, instead of assuming it fits around "real" tasks.</li>
+</ul>
+<p>Our guide to <a href="/blog/code-review-best-practices/">code review in the AI era</a> covers this in detail.</p>
+<div class="tip-box"><b>Quick check</b>Look at your last ten merged pull requests. How long did each wait for its first review, and how long from first commit to production? If waiting time is bigger than working time, review is your bottleneck.</div>
+
+<h2 id="metrics">3. Measuring outcomes, not output</h2>
+<p>Output metrics, such as lines of code, number of commits or pull requests per engineer, were always weak. In 2027 they become meaningless, because an agent can inflate all of them in an afternoon. Leaders who still report them will be measuring how much AI was used, not how much value the team delivered.</p>
+<p>The metrics that hold up are the ones tied to delivery and stability. The <a href="/blog/dora-metrics/">DORA metrics</a> (deployment frequency, lead time for changes, change failure rate and time to restore service) remain a strong starting point because they measure the whole system, not individual activity. Add flow measures such as cycle time and work in progress, and outcome measures your product or business actually cares about.</p>
+<ul>
+<li>Drop any metric that rewards volume of code or activity.</li>
+<li>Track lead time and change failure rate together, so speed never hides quality problems.</li>
+<li>Review metrics at team level, never as a ranking of individuals.</li>
+</ul>
+<p>See <a href="/blog/engineering-kpis/">engineering KPIs in the AI era</a> for a full list of metrics that still work.</p>
+
+<h2 id="platform">4. Platform engineering and paved roads become standard</h2>
+<p>As teams ship more, often with help from agents, the cost of every team doing infrastructure its own way goes up. That is why platform engineering, an internal team building shared tools and "paved roads" for deploying, observing and securing services, keeps spreading from large companies to mid-sized ones.</p>
+<p>For a Software &amp; IT team in 2027 this does not have to mean a big new department. It can start with a few decisions: one standard way to create a new service, one deployment pipeline, one place for logs and alerts, and templates that already include security checks. Paved roads also make AI-generated code safer, because the agent is working inside guard rails that already exist.</p>
+<p>Read our <a href="/blog/platform-engineering-guide/">platform engineering guide</a> for how to start small.</p>
+
+<h2 id="security">5. Security and supply-chain rules get real deadlines</h2>
+<p>For years, software supply-chain security was "best practice". In 2027 it is increasingly a legal requirement, especially if you sell software into Europe.</p>
+<ul>
+<li><strong>EU Cyber Resilience Act (CRA).</strong> It covers products with digital elements sold in the EU. Manufacturers have to report actively exploited vulnerabilities and serious incidents from 11 September 2026, and the main security requirements apply from 11 December 2027. That includes secure-by-default design, vulnerability handling and documentation such as a software bill of materials (SBOM).</li>
+<li><strong>India's Digital Personal Data Protection (DPDP) Rules.</strong> Notified in November 2025, most obligations phase in over about 18 months. That puts consent, breach notification and data-handling duties squarely in 2027 for teams that process personal data of people in India.</li>
+<li><strong>EU AI Act.</strong> Obligations phase in through 2026 and 2027. If your product includes AI features, check which category they fall into and what documentation is expected.</li>
+</ul>
+<p>Even if none of these apply to you directly, your customers will start asking about them in security questionnaires. Practical steps for 2027:</p>
+<ol>
+<li>Generate an SBOM for each product as part of your build.</li>
+<li>Turn on dependency and secret scanning in every repository.</li>
+<li>Write down how vulnerabilities are reported, triaged and fixed, with target times by severity.</li>
+<li>Map where personal data lives and who can access it.</li>
+<li>Add security tasks to the backlog like any other work, so they get planned instead of postponed.</li>
+</ol>
+<div class="warn-box"><b>Not legal advice</b>These summaries are a starting point for planning. Check the official texts, or with your legal team, for what applies to your product and markets.</div>
+
+<h2 id="cost">6. AI and cloud cost become an engineering metric</h2>
+<p>AI tools are moving from flat per-seat pricing towards usage-based pricing, and agents that run long tasks can use a lot of it. Add the cost of AI features inside your own product, and many teams will find in 2027 that AI spend sits next to cloud spend as a real line in the budget.</p>
+<p>Engineering teams are best placed to control this, because they decide what runs and how often. Treat it like any other operating cost:</p>
+<ul>
+<li>Give each team visibility of its own AI and cloud spend, at least monthly.</li>
+<li>Set budgets or alerts for agent usage, the same way you would for cloud resources.</li>
+<li>Prefer the smallest model or plan that does the job well enough, and review it each quarter.</li>
+<li>Include running cost in the design review for any new AI feature.</li>
+</ul>
+
+<h2 id="teams">7. Smaller teams with wider scope, and a new junior path</h2>
+<p>With agents handling more routine work, many companies are asking each team to own more: more services, more of the product, more of the operations. That can work well, but it raises the bar on ownership, documentation and on-call health. A team stretched across too many systems will slow down no matter how good its tools are.</p>
+<p>The path for junior engineers is changing too. The small, repetitive tasks juniors used to learn on are exactly the ones agents now handle. Teams that still want to grow talent in 2027 will need to be deliberate about it: pair juniors on reviews, give them ownership of small features end to end, and teach them to judge AI output, not just produce it.</p>
+<ul>
+<li>Check that every system has a clear owning team, and that no team owns more than it can support.</li>
+<li>Write down how decisions are made, so new joiners can learn without asking the same questions.</li>
+<li>Build a structured <a href="/blog/onboarding-new-engineers/">onboarding plan</a> instead of "shadow someone for a month".</li>
+</ul>
+<p>For ways to shape teams, see <a href="/blog/engineering-team-structure/">engineering team structures</a>.</p>
+
+<h2 id="async">8. Async-first, distributed work keeps winning</h2>
+<p>Distributed teams across cities and time zones are now normal for Software &amp; IT companies of every size, from startups to service companies working with clients abroad. The teams that do this well in 2027 will be the ones that write things down by default: decisions in documents, status on the board, questions in threads.</p>
+<p>AI makes this even more valuable. Written context is what lets both new joiners and agents pick up work without a meeting. A team whose knowledge lives in calls and memory cannot hand work to anyone, human or machine.</p>
+<p>Our guide to <a href="/blog/async-communication/">async-first communication</a> covers how to make the switch, and <a href="/blog/reduce-meeting-time/">how to reduce meeting time</a> covers cutting the meetings you already have.</p>
+
+<h2 id="tools">9. Tool consolidation and less context switching</h2>
+<p>Many teams ended the early 2020s with a separate tool for every job: tickets in one place, docs in another, sprint reports in a spreadsheet, status updates in chat. Each switch costs focus, and each tool adds licences, logins and security reviews. In 2027 expect more teams to cut back to fewer tools that cover more of the work, especially when budgets are under pressure.</p>
+<ul>
+<li>List every tool your team uses to plan and track work, and what each one is really used for.</li>
+<li>Remove tools that duplicate each other, starting with the least-used.</li>
+<li>Keep one source of truth for "what is the status of this work".</li>
+</ul>
+<p>Read more about the cost of switching in <a href="/blog/reduce-context-switching/">how to reduce context switching</a>.</p>
+
+<h2 id="checklist">Your 2027 engineering checklist</h2>
+<p>Bring this list to your planning meeting. You do not need to do everything in January; pick the items that match your biggest risks and put them on the roadmap with owners and dates.</p>
+<ol>
+<li><strong>Tickets:</strong> agree a ticket template with a goal, acceptance criteria and links, good enough for a person or an agent to follow.</li>
+<li><strong>AI policy:</strong> write down which work agents may do, who reviews it, and which code is off limits.</li>
+<li><strong>Review:</strong> set a first-review target and measure waiting time on pull requests.</li>
+<li><strong>Metrics:</strong> remove output metrics; track DORA metrics and cycle time at team level.</li>
+<li><strong>Paved road:</strong> standardize one way to create, deploy and monitor a service.</li>
+<li><strong>Security:</strong> SBOMs in the build, dependency and secret scanning everywhere, a written vulnerability process.</li>
+<li><strong>Compliance:</strong> check whether the CRA, DPDP or EU AI Act applies to your product and note the dates.</li>
+<li><strong>Cost:</strong> make AI and cloud spend visible per team, with budgets or alerts.</li>
+<li><strong>Ownership:</strong> confirm every system has an owning team and no team is overloaded.</li>
+<li><strong>Juniors and onboarding:</strong> write a 30-day onboarding plan and a learning path that includes reviewing AI output.</li>
+<li><strong>Async:</strong> move status updates out of meetings and onto the board.</li>
+<li><strong>Tools:</strong> list your tools and cut the ones that duplicate each other.</li>
+</ol>
+
+<h2 id="projiq">Plan 2027 in one place with Projiq</h2>
+<p>Most of the checklist above comes down to visible, well-organized work. Projiq gives Software &amp; IT teams one place for it: backlogs and sprints for planning, real-time Kanban boards that act as the shared status update, epics for larger goals such as "SBOM in every build" or "new paved-road pipeline", and sprint reports and burndown charts that show progress without a slide deck.</p>
+<p>Clear issues with owners, priorities, due dates and threaded comments make it easy to hand work across time zones, and Project Docs keep decisions next to the work they affect. Turn the checklist into epics, give each item an owner, and review progress every sprint.</p>
+<div class="art-cta"><h3>Turn your 2027 plan into work your team can see</h3><p>Backlogs, sprints, epics and real-time boards keep every goal on the checklist owned, visible and moving.</p><a href="https://app.projiq.app/register-org">Start your free trial</a></div><section class="faq-block"><h2 id="faq">Frequently asked questions</h2><details class="faq-entry"><summary>What are the biggest software engineering trends for 2027?</summary><div class="faq-ans">The main shifts are AI agents taking on assigned tasks, code review becoming the delivery bottleneck, a move from output metrics to outcome metrics, wider adoption of platform engineering, security and privacy rules with fixed deadlines, AI and cloud cost becoming an engineering metric, smaller teams owning more, async-first distributed work and consolidation of tools.</div></details><details class="faq-entry"><summary>Will AI agents replace software engineers in 2027?</summary><div class="faq-ans">No. Agents are good at small, well-defined tasks, but someone still has to decide what to build, write a clear specification, review the result and own what goes to production. What changes is the mix of work: less routine typing, more specifying, reviewing and integrating.</div></details><details class="faq-entry"><summary>How should engineering teams measure productivity when AI writes code?</summary><div class="faq-ans">Stop counting output such as lines of code, commits or pull requests, because AI can inflate all of them. Measure delivery and stability instead, for example the DORA metrics (deployment frequency, lead time for changes, change failure rate and time to restore service), cycle time and business outcomes, always at team level.</div></details><details class="faq-entry"><summary>What is the EU Cyber Resilience Act and when does it apply?</summary><div class="faq-ans">The Cyber Resilience Act is an EU regulation that sets security requirements for products with digital elements sold in the EU, including software. Vulnerability and incident reporting obligations apply from 11 September 2026, and the main requirements apply from 11 December 2027. Check the official text or legal advice for what applies to your product.</div></details><details class="faq-entry"><summary>What should be in an engineering plan for 2027?</summary><div class="faq-ans">A short list of goals with owners and dates, covering how the team will use AI and review its output, which delivery metrics it will track, security and compliance work with deadlines, cost visibility for cloud and AI, team ownership, onboarding and any tool consolidation. Put each goal on the roadmap as an epic and review it every sprint.</div></details><details class="faq-entry"><summary>Is platform engineering only for large companies?</summary><div class="faq-ans">No. A small team can start with a few shared decisions: one way to create a service, one deployment pipeline, one place for logs and alerts, and templates with security checks built in. That is the beginning of a paved road, and it grows as the company grows.</div></details></section><h2 id="sources">Sources and further reading</h2><p>The trend analysis and checklist above are Projiq's editorial guidance.</p><ul><li>Regulation (EU) 2024/2847, the Cyber Resilience Act (Official Journal of the European Union, 2024)</li><li>Regulation (EU) 2024/1689, the Artificial Intelligence Act (Official Journal of the European Union, 2024)</li><li>Ministry of Electronics and Information Technology, Government of India: Digital Personal Data Protection Act, 2023 and Digital Personal Data Protection Rules, 2025</li><li><a href="https://dora.dev/">DORA research program and annual State of DevOps reports (dora.dev)</a></li><li>Nicole Forsgren, Jez Humble and Gene Kim: <em>Accelerate</em> (IT Revolution, 2018)</li><li>Matthew Skelton and Manuel Pais: <em>Team Topologies</em> (IT Revolution, 2019)</li><li><a href="https://www.cisa.gov/sbom">CISA: Software Bill of Materials (cisa.gov/sbom)</a></li></ul></article><aside class="art-sidebar"><div class="sb-card"><h4>On this page</h4><ul class="toc-list"><li><a href="#agents">AI agents take assigned work</a></li><li><a href="#review">Review is the bottleneck</a></li><li><a href="#metrics">Outcomes, not output</a></li><li><a href="#platform">Platform engineering</a></li><li><a href="#security">Security rules with deadlines</a></li><li><a href="#cost">AI and cloud cost</a></li><li><a href="#teams">Smaller teams, wider scope</a></li><li><a href="#async">Async-first work</a></li><li><a href="#tools">Tool consolidation</a></li><li><a href="#checklist">Your 2027 checklist</a></li><li><a href="#projiq">Plan 2027 in Projiq</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#sources">Sources and further reading</a></li></ul></div><div class="sb-card"><h4>Related articles</h4><ul class="toc-list"><li><a href="/blog/ai-agents-engineering/">AI agents in engineering teams</a></li><li><a href="/blog/engineering-kpis/">Engineering KPIs in the AI era</a></li><li><a href="/blog/platform-engineering-guide/">Platform engineering guide</a></li></ul></div></aside></div></main>
+<footer class="b-footer">
+  <div class="b-footer-inner">
+    <div class="b-footer-grid">
+      <div class="b-footer-brand">
+        <a href="/" class="b-logo"><svg class="b-logo-mark" width="28" height="26" viewBox="0 0 285 265" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><use href="#projiq-p"/></svg><span>Projiq<span class="b-dot-app">.app</span></span></a>
+        <p>Project management built for engineering organizations. Sprints, boards, timelines, and real-time collaboration — one plan for your whole org.</p>
+        <div class="b-social" style="display:flex;gap:10px;margin-top:16px"><a href="https://www.linkedin.com/company/projiqapp/" target="_blank" rel="noopener" aria-label="Projiq on LinkedIn" title="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/@Projiqapp" target="_blank" rel="noopener" aria-label="Projiq on YouTube" title="YouTube" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/projiq.app/" target="_blank" rel="noopener" aria-label="Projiq on Instagram" title="Instagram" style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid rgba(148,163,184,.25);color:inherit;opacity:.8;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg></a></div>
+      </div>
+      <div class="b-footer-col">
+        <h5>Product</h5>
+        <a href="/#features">Features</a>
+        <a href="/#pricing">Pricing</a>
+        <a href="/#security">Security</a>
+        <a href="https://app.projiq.app/login">Sign In</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Blog</h5>
+        <a href="/blog/">All Articles</a>
+        <a href="/blog/ai-agents-engineering/">AI Agents 2026</a>
+        <a href="/blog/best-ai-coding-tools/">AI Coding Tools</a>
+        <a href="/blog/reduce-context-switching/">Context Switching</a>
+        <a href="/blog/dora-metrics/">DORA Metrics</a>
+      </div>
+      <div class="b-footer-col">
+        <h5>Alternatives</h5>
+        <a href="/jira-alternative/">Jira Alternative</a>
+        <a href="/linear-alternative/">Linear Alternative</a>
+        <a href="/asana-alternative/">Asana Alternative</a>
+        <a href="https://app.projiq.app/register-org">Free Trial</a>
+      </div>
+    </div>
+    <div class="b-footer-bottom">
+      <span class="b-footer-copy">© 2026 Projiq. All rights reserved.</span>
+      <a href="https://www.linkedin.com/company/porjiq-app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;color:rgba(255,255,255,.38);font-size:12px;text-decoration:none;transition:color .2s" onmouseover="this.style.color='#2DD4BF'" onmouseout="this.style.color='rgba(255,255,255,.38)'"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a>
+      <span class="b-footer-copy">Built for engineering organizations.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var prog=document.getElementById('prog');
+  window.addEventListener('scroll',function(){
+    var d=document.documentElement;
+    var pct=(d.scrollTop||document.body.scrollTop)/(d.scrollHeight-d.clientHeight||1)*100;
+    prog.style.width=Math.min(pct,100)+'%';
+  },{passive:true});
+  var links=document.querySelectorAll('.art-sidebar .sb-card:first-child .toc-list a');
+  var heads=Array.from(links).map(function(l){
+    var id=l.getAttribute('href').replace('#','');
+    return document.getElementById(id);
+  }).filter(Boolean);
+  window.addEventListener('scroll',function(){
+    var top=window.scrollY+100;
+    var cur=heads[0];
+    heads.forEach(function(h){if(h&&h.offsetTop<=top)cur=h;});
+    links.forEach(function(l){l.classList.toggle('active',cur&&l.getAttribute('href')==='#'+cur.id);});
+  },{passive:true});
+})();
+</script>
+<style>.back-top{position:fixed;bottom:32px;right:32px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#14B8A6,#3B82F6);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,box-shadow .2s;z-index:500;box-shadow:0 4px 18px rgba(20,184,166,.40)}.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}.back-top:hover{box-shadow:0 6px 28px rgba(20,184,166,.60)}.back-top svg{display:block}@media(max-width:600px){.back-top{bottom:20px;right:20px;width:42px;height:42px}}</style>
+<button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4 9l5-5 5 5"/></svg></button>
+<script>var _bt=document.getElementById('back-top');window.addEventListener('scroll',function(){_bt.classList.toggle('visible',window.scrollY>320)},{passive:true});</script>
+</body>
+</html>
