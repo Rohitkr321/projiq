@@ -32,8 +32,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .pq-login{font-size:14px;color:var(--pq-mu);padding:8px 10px;text-decoration:none}
 .pq-login:hover{color:var(--pq-tx)}
 .pq-ham{display:none;align-items:center;justify-content:center;width:38px;height:38px;border-radius:9px;background:var(--pq-s2);border:1px solid var(--pq-ln2);color:var(--pq-tx);cursor:pointer}
-.pq-mob{position:fixed;inset:0;z-index:997;background:rgba(8,9,10,.98);display:flex;flex-direction:column;padding:22px var(--pq-pad);opacity:0;pointer-events:none;transition:opacity .2s}
-.pq-mob.open{opacity:1;pointer-events:auto}
+.pq-mob{position:fixed;inset:0;z-index:100000;background:#08090A;display:none;flex-direction:column;padding:22px var(--pq-pad);overflow-y:auto}
+.pq-mob.open{display:flex}
 .pq-mob-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
 .pq-mob a.pq-ml{font-size:18px;color:var(--pq-tx);padding:14px 0;border-bottom:1px solid var(--pq-ln);text-decoration:none}
 .pq-mob-cta{display:flex;flex-direction:column;gap:10px;margin-top:22px}

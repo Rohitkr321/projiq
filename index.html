@@ -137,8 +137,8 @@ section[id]{scroll-margin-top:24px}
 .btn{cursor:pointer;font-family:inherit;justify-content:center}
 .b1:focus-visible,.b2:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
 .ham{display:none;align-items:center;justify-content:center;width:38px;height:38px;border-radius:9px;background:var(--s2);border:1px solid var(--ln2);color:var(--tx);cursor:pointer}
-.mob-nav{position:fixed;inset:0;z-index:997;background:rgba(8,9,10,.98);display:flex;flex-direction:column;padding:22px 28px;gap:4px;opacity:0;pointer-events:none;transition:opacity .2s}
-.mob-nav.open{opacity:1;pointer-events:auto}
+.mob-nav{position:fixed;inset:0;z-index:100000;background:#08090A;display:none;flex-direction:column;padding:22px 28px;gap:4px;overflow-y:auto}
+.mob-nav.open{display:flex}
 .mob-nav a.mob-link{font-size:18px;color:var(--tx);padding:14px 0;border-bottom:1px solid var(--ln)}
 /* founding offer */
 .after-offer{display:none}
@@ -467,7 +467,7 @@ p.lead{font-size:clamp(16px,1.1vw,21px);max-width:60ch}
         <text x="470" y="140" text-anchor="end" fill="#F4F5F6" font-size="13" font-family="Inter">Projiq Professional, flat</text>
       </svg>
       <div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--ln);padding-top:16px;margin-top:8px">
-        <span style="font-size:14px;color:var(--mu)">Up to 50 people on Professional</span><span class="disp" style="font-size:26px;font-weight:600"><span class="founding-only">$149</span><span class="after-offer">$299</span><span style="font-size:14px;color:var(--mu);font-weight:400;letter-spacing:0;font-family:Inter"> /mo<span class="founding-only"> founding</span></span></span>
+        <span style="font-size:14px;color:var(--mu)">Up to 50 people on Professional</span><span class="disp" style="font-size:26px;font-weight:600"><span class="founding-only">$149</span><span class="after-offer">$299</span><span style="font-size:14px;color:var(--mu);font-weight:400;letter-spacing:0;font-family:Inter"> /mo<span class="founding-only"> for 12 months</span></span></span>
       </div>
       <a href="/cost-calculator/" style="display:inline-block;margin-top:14px;font-size:14px;color:var(--ac)">Work out your own numbers →</a>
     </div>
@@ -543,7 +543,7 @@ p.lead{font-size:clamp(16px,1.1vw,21px);max-width:60ch}
   <div style="text-align:center;margin-bottom:52px">
     <p class="eyebrow" style="justify-content:center"><b>Pricing</b> · per organization, per month</p>
     <h2 class="t disp" style="margin:0 auto 14px">Simple plans. No per-seat fees.</h2>
-    <p class="lead" style="margin:0 auto">Every member you invite gets full Web access. 14-day free trial with no card, and 30-day money-back on your first payment.</p>
+    <p class="lead" style="margin:0 auto">Everyone you invite, up to your plan&rsquo;s member limit, gets full access. 14-day free trial with no card, and 30-day money-back on your first payment.</p>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px;align-items:stretch">
     <div class="price">
