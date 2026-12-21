@@ -137,8 +137,10 @@ section[id]{scroll-margin-top:24px}
 .btn{cursor:pointer;font-family:inherit;justify-content:center}
 .b1:focus-visible,.b2:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
 .ham{display:none;align-items:center;justify-content:center;width:38px;height:38px;border-radius:9px;background:var(--s2);border:1px solid var(--ln2);color:var(--tx);cursor:pointer}
-.mob-nav{position:fixed;inset:0;z-index:100000;background:#08090A;display:none;flex-direction:column;padding:22px 28px;gap:4px;overflow-y:auto}
+.mob-nav{position:fixed;inset:0;z-index:2147483600;background:#08090A;display:none;flex-direction:column;padding:22px 28px;gap:4px;overflow-y:auto}
 .mob-nav.open{display:flex}
+.mob-nav a.mob-link{text-align:center;width:100%;max-width:420px;align-self:center}
+.mob-nav>div:last-child{width:100%;max-width:420px;align-self:center}
 .mob-nav a.mob-link{font-size:18px;color:var(--tx);padding:14px 0;border-bottom:1px solid var(--ln)}
 /* founding offer */
 .after-offer{display:none}

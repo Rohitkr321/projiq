@@ -32,7 +32,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .pq-login{font-size:14px;color:var(--pq-mu);padding:8px 10px;text-decoration:none}
 .pq-login:hover{color:var(--pq-tx)}
 .pq-ham{display:none;align-items:center;justify-content:center;width:38px;height:38px;border-radius:9px;background:var(--pq-s2);border:1px solid var(--pq-ln2);color:var(--pq-tx);cursor:pointer}
-.pq-mob{position:fixed;inset:0;z-index:100000;background:#08090A;display:none;flex-direction:column;padding:22px var(--pq-pad);overflow-y:auto}
+.pq-mob{position:fixed;inset:0;z-index:2147483600;background:#08090A;display:none;flex-direction:column;padding:22px var(--pq-pad);overflow-y:auto}
 .pq-mob.open{display:flex}
 .pq-mob-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
 .pq-mob a.pq-ml{font-size:18px;color:var(--pq-tx);padding:14px 0;border-bottom:1px solid var(--pq-ln);text-decoration:none}
@@ -157,3 +157,8 @@ blockquote{border-left-color:var(--pq-cy)!important;background:rgba(6,182,212,.0
 #wa-tooltip.show{opacity:1;transform:none}
 #wa-tooltip .wa-tt-dot{width:7px;height:7px;border-radius:50%;background:#25D366}
 @media(max-width:640px){#wa-float{bottom:18px;right:16px}#wa-btn{width:48px;height:48px}}
+
+/* ---------- phone menu: options centred ---------- */
+.pq-mob a.pq-ml{text-align:center}
+.pq-mob-cta{width:100%;max-width:420px;align-self:center}
+.pq-mob a.pq-ml{width:100%;max-width:420px;align-self:center}
