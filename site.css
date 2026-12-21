@@ -21,6 +21,9 @@ code{font-family:'JetBrains Mono',monospace}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--pq-ac);outline-offset:2px}
 
 /* ---------- nav ---------- */
+/* overflow-x:hidden on html+body breaks the sticky header; clip hides side overflow without that */
+html,body{overflow-x:clip!important}
+html{scroll-padding-top:84px}
 .pq-nav{position:sticky;top:0;z-index:200;background:rgba(8,9,10,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--pq-ln)}
 .pq-nav-in{max-width:1760px;margin:0 auto;padding:0 var(--pq-pad);height:68px;display:flex;align-items:center;gap:28px}
 .pq-logo{display:flex;align-items:center;gap:9px;color:var(--pq-tx);text-decoration:none;flex-shrink:0}
@@ -79,7 +82,16 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{o
 .b-crumb,.b-crumb a,.breadcrumb,.breadcrumb a{color:var(--pq-mu2)!important}
 .b-crumb a:hover,.breadcrumb a:hover{color:var(--pq-ac)!important}
 .prog{top:68px!important;background:var(--pq-grad)!important}
-.back-top{background:var(--pq-grad)!important;box-shadow:0 6px 20px rgba(0,0,0,.45)!important}
+/* back to top: bottom corner, under the WhatsApp button */
+.back-top{position:fixed!important;right:33px!important;bottom:33px!important;width:44px!important;height:44px!important;border-radius:50%!important;border:1px solid rgba(255,255,255,.12)!important;cursor:pointer;display:flex!important;align-items:center;justify-content:center;z-index:880!important;background:var(--pq-grad)!important;box-shadow:0 6px 20px rgba(0,0,0,.45)!important;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s,transform .25s}
+.back-top.visible{opacity:1;pointer-events:auto;transform:none}
+.back-top:hover{background:var(--pq-grad-h)!important}
+.back-top svg{display:block}
+@media(max-width:640px){.back-top{right:20px!important;bottom:20px!important;width:40px!important;height:40px!important}}
+/* WhatsApp sits above back-to-top, moving up only while it shows */
+#wa-float{transition:bottom .25s}
+html.bt-on #wa-float{bottom:92px!important}
+@media(max-width:640px){html.bt-on #wa-float{bottom:72px!important}}
 
 /* ---------- surfaces ---------- */
 .sb-card,.faq-entry,.agent-card,.verdict-card,.pain-card,.feat-card,.post-card,.featured-post,.calc .card,.why .card,.rel-card,.value,.faq details,.fact,.ps,.founder,.examples-list,.cmp-table-wrap,.cmp-wrap,.compare .col,.facts .fact,.verdict,.no-results{

@@ -26,3 +26,18 @@
   btn.addEventListener('mouseleave', function () { tip.classList.remove('show'); });
   btn.addEventListener('click', function () { tip.classList.remove('show'); });
 })();
+
+/* Back to top on every page (pages that already have one keep their own). */
+(function () {
+  var bt = document.getElementById('back-top');
+  if (!bt) {
+    bt = document.createElement('button');
+    bt.className = 'back-top'; bt.id = 'back-top'; bt.type = 'button';
+    bt.setAttribute('aria-label', 'Back to top');
+    bt.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14V4M4 9l5-5 5 5"/></svg>';
+    bt.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    document.body.appendChild(bt);
+  }
+  function upd() { var on = window.scrollY > 320; bt.classList.toggle('visible', on); document.documentElement.classList.toggle('bt-on', on); }
+  window.addEventListener('scroll', upd, { passive: true }); upd();
+})();
