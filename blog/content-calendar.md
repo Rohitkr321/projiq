@@ -90,7 +90,7 @@ Keep the scheduled list filled about three months ahead (two posts a week, Tuesd
 
 1. Write the page at `/_scheduled/<slug>/index.html`, using the same HTML/CSS shell as the live posts (head, styles, nav, footer and scripts copied from a recent post such as `/blog/how-to-prioritize-backlog/`).
 2. Date everything for the publish day: `article:published_time`, the Article JSON-LD `datePublished`/`dateModified`, and the visible `<time>`.
-3. Include Article, BreadcrumbList and FAQPage JSON-LD; canonical, OG and Twitter tags; a sticky table of contents; an FAQ (at least 5 questions); a "Sources and further reading" section; the CTA box linking to https://app.projiq.app/register-org.
+3. Include Article, BreadcrumbList and FAQPage JSON-LD; canonical, OG and Twitter tags; a sticky table of contents; an FAQ (at least 5 questions); a "Sources and further reading" section; the CTA box with a "Get started" button linking to https://app.projiq.app/login.
 4. Aim for 1,800+ words of real, specific content. Only describe Projiq features that exist; do not invent integrations or numbers.
 5. Link only to posts that are already live (or scheduled before this one), never to a future post.
 6. Add `/_scheduled/<slug>/post.json`: `{ "slug", "date", "category", "title", "excerpt", "minutes", "icon" }` (icon is an HTML entity). The publisher builds the blog cards from it.

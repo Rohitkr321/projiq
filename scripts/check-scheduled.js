@@ -34,7 +34,7 @@ for (const p of all.filter((x) => !only.length || only.includes(x.slug)).sort((a
     [`"datePublished":"${p.date}"`, 'JSON-LD datePublished = date'],
     [`<time datetime="${p.date}">${longDate(p.date)}</time>`, 'visible <time> = date'],
     ['"@type":"FAQPage"', 'FAQPage JSON-LD'], ['"@type":"BreadcrumbList"', 'BreadcrumbList JSON-LD'],
-    ['class="art-body"', 'art-body'], ['class="art-cta"', 'CTA box'], ['https://app.projiq.app/register-org', 'register link'],
+    ['class="art-body"', 'art-body'], ['class="art-cta"', 'CTA box'], ['https://app.projiq.app/login', 'Get started link'],
     ['id="sources"', 'sources section'], ['class="toc-list"', 'table of contents'], ['</html>', 'closing </html>'],
   ];
   for (const [s, name] of must) if (!h.includes(s)) errs.push('missing ' + name);

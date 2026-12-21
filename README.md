@@ -129,7 +129,7 @@ _Up to 10 members · Up to 5 active projects_
 - ~~Roadmap & release management~~
 - ~~Custom fields~~
 
-**Sign-up:** `https://app.projiq.app/register-org?plan=starter`
+**Sign-up:** `https://app.projiq.app/login` (Get started)
 
 ---
 
@@ -146,7 +146,7 @@ _Up to 50 members · Up to 10 active projects_
 - Real-time WebSocket sync
 - Priority support
 
-**Sign-up:** `https://app.projiq.app/register-org?plan=professional`
+**Sign-up:** `https://app.projiq.app/login` (Get started)
 
 ---
 
@@ -162,7 +162,7 @@ _Unlimited members · Unlimited projects_
 - Priority support & escalation
 - Custom billing & invoicing
 
-**Contact:** `sales@projiq.com` or `https://app.projiq.app/register-org?plan=enterprise`
+**Contact:** `sales@projiq.com` or `https://app.projiq.app/login` (Get started)
 
 ---
 
@@ -225,5 +225,5 @@ To update the OG image: replace `og.png` at the repo root (keep the filename).
 |---------|---------|
 | General | In-page contact modal |
 | Enterprise sales | sales@projiq.com |
-| App sign-up | https://app.projiq.app/register-org |
+| App sign-in and sign-up (Get started) | https://app.projiq.app/login |
 | App login | https://app.projiq.app/login |

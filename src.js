@@ -1,5 +1,5 @@
 // Projiq: remember where this visit came from (utm_source / utm_campaign, or the site that linked here)
-// for this browser session only, and pass it to the "start trial" links so the new workspace records its source.
+// for this browser session only, and pass it to the "Get started" links so the new workspace records its source.
 // No cookies, no personal data: just the campaign name and the referring site's host name.
 (function () {
   try {
@@ -17,14 +17,14 @@
     var tag = function (a) {
       try {
         var u = new URL(a.href);
-        if (u.hostname !== 'app.projiq.app' || !/^\/register-org/.test(u.pathname)) return;
+        if (u.hostname !== 'app.projiq.app' || !/^\/(register-org|login)/.test(u.pathname)) return;
         ['src', 'cmp', 'ref', 'lp'].forEach(function (k) { if (s[k]) u.searchParams.set(k, s[k]); });
         a.href = u.toString();
       } catch (e) {}
     };
     // tag links on click too, so links added later by scripts are covered
     document.addEventListener('click', function (ev) { var a = ev.target && ev.target.closest && ev.target.closest('a[href]'); if (a) tag(a); }, true);
-    var all = function () { document.querySelectorAll('a[href*="app.projiq.app/register-org"]').forEach(tag); };
+    var all = function () { document.querySelectorAll('a[href*="app.projiq.app/register-org"], a[href*="app.projiq.app/login"]').forEach(tag); };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
   } catch (e) {}
 })();
