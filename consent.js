@@ -49,7 +49,7 @@
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', 'Analytics choice');
     el.innerHTML =
-      '<p>We use Google Analytics to count visits to this website, only if you agree. ' +
+      '<p>This website uses Google Analytics to count visits, only if you agree. ' +
       'No ads, and nothing is tracked inside the app. <a href="/privacy.html#cookies">Privacy Policy</a></p>' +
       '<div class="pq-btns"><button type="button" class="pq-no">Decline</button>' +
       '<button type="button" class="pq-yes">Accept</button></div>';

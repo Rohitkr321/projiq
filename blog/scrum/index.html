@@ -80,6 +80,14 @@ a{color:inherit;text-decoration:none}
 .b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
 @media(max-width:900px){.b-footer-grid{grid-template-columns:1fr 1fr;gap:32px}}
 @media(max-width:600px){.b-nav-links{display:none}.b-nav-cta{margin-left:auto}.b-footer-grid{grid-template-columns:1fr;gap:24px}.cat-hero{padding:52px 24px 36px}.blog-cta{padding:40px 24px;margin:0 16px 60px}}
+/* ── Brand look, same as the blog index ── */
+.card-top{background:linear-gradient(135deg,rgba(79,70,229,.16),rgba(6,182,212,.10))!important;filter:none!important}
+.card-icon{font-size:0!important;color:transparent!important;background:rgba(79,70,229,.14)!important;border:1px solid rgba(6,182,212,.30)!important}
+.card-icon::before{content:'';width:22px;height:22px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322D3EE' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v14H6z'/%3E%3Cpath d='M15 3v4h4M9 12h7M9 16h5'/%3E%3C/svg%3E")}
+.cat-hero::before{background:radial-gradient(ellipse,rgba(79,70,229,.14) 0%,transparent 68%)!important}
+.cat-eyebrow{background:rgba(6,182,212,.08)!important;border:1px solid rgba(6,182,212,.25)!important;color:#22D3EE!important}
+.cat-hero h1 span{background:linear-gradient(135deg,#60A5FA,#A78BFA)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.card-badge{display:none!important}
 </style>
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link href="https://fonts.bunny.net/css?family=inter:400,500,600|inter-tight:500,600,700|jetbrains-mono:400,500&display=swap" rel="stylesheet">
@@ -115,136 +123,21 @@ a{color:inherit;text-decoration:none}
     <div class="cat-eyebrow">🏃 Scrum</div>
     <h1>Master <span>Scrum</span></h1>
     <p>Sprint planning, ceremonies, estimation, velocity, retrospectives — everything your team needs to run Scrum well.</p>
-    <div class="cat-count">8 articles</div>
+    <div class="cat-count" id="cat-count">9 articles</div>
   </section>
 
   <section class="posts-section">
     <div class="section-label">All Scrum Articles</div>
-    <div class="post-grid">
-
-      <a href="/blog/burndown-chart-guide/" class="post-card">
-        <div class="card-top" style="background:linear-gradient(135deg,rgba(132,204,22,.18),rgba(20,184,166,.12))">
-          <div class="card-icon" style="background:rgba(132,204,22,.12);border:1px solid rgba(132,204,22,.26)">📉</div>
-          <span class="card-badge">New</span>
-        </div>
-        <div class="card-body">
-          <span class="card-cat" style="background:rgba(132,204,22,.10);border:1px solid rgba(132,204,22,.24);color:#A3E635">Scrum</span>
-          <h3>How to Read a Burndown Chart (And What to Do When It Looks Wrong)</h3>
-          <p>The ideal and actual lines, seven common chart shapes and what each means, burndown vs burnup, and fixes that work.</p>
-          <div class="card-foot">
-            <div class="card-meta"><span>Dec 8, 2026</span><span>10 min</span></div>
-            <span class="card-read">Read →</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="/blog/scrum-ceremonies/" class="post-card">
-        <div class="card-top" style="background:linear-gradient(135deg,rgba(132,204,22,.18),rgba(163,230,53,.10))">
-          <div class="card-icon" style="background:rgba(132,204,22,.12);border:1px solid rgba(132,204,22,.26)">🗓️</div>
-          <span class="card-badge">New</span>
-        </div>
-        <div class="card-body">
-          <span class="card-cat" style="background:rgba(132,204,22,.10);border:1px solid rgba(132,204,22,.24);color:#A3E635">Scrum</span>
-          <h3>Scrum Ceremonies: A Complete Guide to All 5 Events</h3>
-          <p>Sprint Planning, Daily Scrum, Review, Retrospective — every Scrum event explained with timeboxes, agendas, and anti-patterns.</p>
-          <div class="card-foot">
-            <div class="card-meta"><span>Jul 13, 2026</span><span>11 min</span></div>
-            <span class="card-read">Read →</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="/blog/definition-of-done/" class="post-card">
-        <div class="card-top" style="background:linear-gradient(135deg,rgba(13,148,136,.18),rgba(45,212,191,.12))">
-          <div class="card-icon" style="background:rgba(13,148,136,.14);border:1px solid rgba(13,148,136,.28)">✅</div>
-          <span class="card-badge">New</span>
-        </div>
-        <div class="card-body">
-          <span class="card-cat" style="background:rgba(13,148,136,.11);border:1px solid rgba(13,148,136,.26);color:#2DD4BF">Scrum</span>
-          <h3>Definition of Done vs Acceptance Criteria: What's the Difference?</h3>
-          <p>DoD is your team's quality bar for every story. AC is what the PO needs from this specific story. Learn both — and what breaks when teams confuse them.</p>
-          <div class="card-foot">
-            <div class="card-meta"><span>Jul 13, 2026</span><span>9 min</span></div>
-            <span class="card-read">Read →</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="/blog/story-points-estimation/" class="post-card">
-        <div class="card-top" style="background:linear-gradient(135deg,rgba(236,72,153,.18),rgba(244,114,182,.12))">
-          <div class="card-icon" style="background:rgba(236,72,153,.14);border:1px solid rgba(236,72,153,.28)">🃏</div>
-        </div>
-        <div class="card-body">
-          <span class="card-cat" style="background:rgba(236,72,153,.11);border:1px solid rgba(236,72,153,.26);color:#F472B6">Scrum</span>
-          <h3>Story Points vs Hours: How to Estimate User Stories Accurately</h3>
-          <p>Why time-based estimates consistently fail, what story points actually measure, how to run planning poker, and when to skip estimation entirely.</p>
-          <div class="card-foot">
-            <div class="card-meta"><span>Jul 12, 2026</span><span>10 min</span></div>
-            <span class="card-read">Read →</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="/blog/sprint-velocity/" class="post-card">
-        <div class="card-top" style="background:linear-gradient(135deg,rgba(14,165,233,.18),rgba(6,182,212,.12))">
-          <div class="card-icon" style="background:rgba(14,165,233,.14);border:1px solid rgba(14,165,233,.28)">📊</div>
-        </div>
-        <div class="card-body">
-          <span class="card-cat" style="background:rgba(14,165,233,.11);border:1px solid rgba(14,165,233,.26);color:#38BDF8">Scrum</span>
-          <h3>Sprint Velocity: What It Is, How to Measure It, and Why It Matters</h3>
-          <p>Velocity is a planning compass, not a performance score. Learn to calculate it, use it for forecasting, and avoid the anti-patterns that make it useless.</p>
-          <div class="card-foot">
-            <div class="card-meta"><span>Jul 12, 2026</span><span>10 min</span></div>
-            <span class="card-read">Read →</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="/blog/sprint-planning-guide/" class="post-card">
-        <div class="card-top" style="background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(59,130,246,.12))">
-          <div class="card-icon" style="background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.28)">📋</div>
-        </div>
-        <div class="card-body">
-          <span class="card-cat" style="background:rgba(16,185,129,.11);border:1px solid rgba(16,185,129,.24);color:#34D399">Scrum</span>
-          <h3>How to Run an Effective Sprint Planning Meeting (2026 Guide)</h3>
-          <p>Step-by-step playbook: sprint goal, two-part structure, capacity planning, and the anti-patterns that derail even experienced Scrum teams.</p>
-          <div class="card-foot">
-            <div class="card-meta"><span>Jul 10, 2026</span><span>9 min</span></div>
-            <span class="card-read">Read →</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="/blog/how-to-write-user-stories/" class="post-card">
-        <div class="card-top" style="background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(99,102,241,.12))">
-          <div class="card-icon" style="background:rgba(139,92,246,.16);border:1px solid rgba(139,92,246,.28)">📖</div>
-        </div>
-        <div class="card-body">
-          <span class="card-cat" style="background:rgba(139,92,246,.11);border:1px solid rgba(139,92,246,.24);color:#A78BFA">Scrum</span>
-          <h3>How to Write User Stories: Complete Guide with Examples</h3>
-          <p>The As a/I want/So that formula, INVEST checklist, acceptance criteria, and anti-patterns that kill velocity.</p>
-          <div class="card-foot">
-            <div class="card-meta"><span>Jul 9, 2026</span><span>9 min</span></div>
-            <span class="card-read">Read →</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="/blog/sprint-retrospective-templates/" class="post-card">
-        <div class="card-top" style="background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(5,150,105,.12))">
-          <div class="card-icon" style="background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.28)">🏃</div>
-        </div>
-        <div class="card-body">
-          <span class="card-cat" style="background:rgba(16,185,129,.11);border:1px solid rgba(16,185,129,.24);color:#34D399">Scrum</span>
-          <h3>7 Sprint Retrospective Templates Your Team Will Actually Use</h3>
-          <p>Start/Stop/Continue, 4Ls, Sailboat, DAKI — with questions, formats, and tips for real action.</p>
-          <div class="card-foot">
-            <div class="card-meta"><span>Jul 9, 2026</span><span>8 min</span></div>
-            <span class="card-read">Read →</span>
-          </div>
-        </div>
-      </a>
-
+    <div class="post-grid" id="cat-grid">
+<a href="/blog/burndown-chart-guide/" class="post-card" data-cat="Scrum"><div class="card-top" style="background:linear-gradient(135deg,rgba(132,204,22,.18),rgba(20,184,166,.12))"><div class="card-icon" style="background:rgba(132,204,22,.12);border:1px solid rgba(132,204,22,.26)">&#128201;</div></div><div class="card-body"><span class="card-cat" style="background:rgba(132,204,22,.10);color:#A3E635">Scrum</span><h3>How to Read a Burndown Chart (And What to Do When It Looks Wrong)</h3><p>The ideal and actual lines, seven common chart shapes and what each means, burndown vs burnup, and fixes that work.</p><div class="card-foot"><div class="card-meta"><span>Dec 8, 2026</span><span>10 min</span></div><span class="card-read">Read &rarr;</span></div></div></a>
+<a href="/blog/sprint-retrospective-templates/" class="post-card" data-cat="Scrum"><div class="card-top" style="background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(5,150,105,.12))"><div class="card-icon" style="background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.28)">🏃</div></div><div class="card-body"><span class="card-cat" style="background:rgba(16,185,129,.11);border:1px solid rgba(16,185,129,.24);color:#34D399">Scrum</span><h3>7 Sprint Retrospective Templates Your Team Will Actually Use</h3><p>Start/Stop/Continue, 4Ls, Sailboat, DAKI — with questions, formats, and tips for real action.</p><div class="card-foot"><div class="card-meta"><span>Jul 9, 2026</span><span>8 min</span></div><span class="card-read">Read →</span></div></div></a>
+<a href="/blog/how-to-write-user-stories/" class="post-card" data-cat="Scrum"><div class="card-top" style="background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(99,102,241,.12))"><div class="card-icon" style="background:rgba(139,92,246,.16);border:1px solid rgba(139,92,246,.28)">📖</div></div><div class="card-body"><span class="card-cat" style="background:rgba(139,92,246,.11);border:1px solid rgba(139,92,246,.24);color:#A78BFA">Scrum</span><h3>How to Write User Stories: Complete Guide with Examples</h3><p>The As a/I want/So that formula, INVEST checklist, acceptance criteria, and anti-patterns that kill velocity.</p><div class="card-foot"><div class="card-meta"><span>Jul 9, 2026</span><span>9 min</span></div><span class="card-read">Read →</span></div></div></a>
+<a href="/blog/sprint-planning-guide/" class="post-card" data-cat="Scrum"><div class="card-top" style="background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(59,130,246,.12))"><div class="card-icon" style="background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.28)">📋</div></div><div class="card-body"><span class="card-cat" style="background:rgba(16,185,129,.11);border:1px solid rgba(16,185,129,.24);color:#34D399">Scrum</span><h3>How to Run an Effective Sprint Planning Meeting (2026 Guide)</h3><p>Step-by-step playbook: sprint goal, two-part structure, capacity planning, and the anti-patterns that derail even experienced Scrum teams.</p><div class="card-foot"><div class="card-meta"><span>Jul 10, 2026</span><span>9 min</span></div><span class="card-read">Read →</span></div></div></a>
+<a href="/blog/sprint-velocity/" class="post-card" data-cat="Scrum"><div class="card-top" style="background:linear-gradient(135deg,rgba(14,165,233,.18),rgba(6,182,212,.12))"><div class="card-icon" style="background:rgba(14,165,233,.14);border:1px solid rgba(14,165,233,.28)">📊</div></div><div class="card-body"><span class="card-cat" style="background:rgba(14,165,233,.11);border:1px solid rgba(14,165,233,.26);color:#38BDF8">Scrum</span><h3>Sprint Velocity: What It Is, How to Measure It, and Why It Matters</h3><p>Velocity is a planning compass, not a performance score. Learn to calculate it, use it for forecasting, and avoid the anti-patterns that make it useless.</p><div class="card-foot"><div class="card-meta"><span>Jul 12, 2026</span><span>10 min</span></div><span class="card-read">Read →</span></div></div></a>
+<a href="/blog/story-points-estimation/" class="post-card" data-cat="Scrum"><div class="card-top" style="background:linear-gradient(135deg,rgba(236,72,153,.18),rgba(244,114,182,.12))"><div class="card-icon" style="background:rgba(236,72,153,.14);border:1px solid rgba(236,72,153,.28)">🃏</div></div><div class="card-body"><span class="card-cat" style="background:rgba(236,72,153,.11);border:1px solid rgba(236,72,153,.26);color:#F472B6">Scrum</span><h3>Story Points vs Hours: How to Estimate User Stories Accurately</h3><p>Why time-based estimates consistently fail, what story points actually measure, how to run planning poker, and when to skip estimation entirely.</p><div class="card-foot"><div class="card-meta"><span>Jul 12, 2026</span><span>10 min</span></div><span class="card-read">Read →</span></div></div></a>
+<a href="/blog/definition-of-done/" class="post-card" data-cat="Scrum"><div class="card-top" style="background:linear-gradient(135deg,rgba(13,148,136,.18),rgba(45,212,191,.12))"><div class="card-icon" style="background:rgba(13,148,136,.14);border:1px solid rgba(13,148,136,.28)">✅</div></div><div class="card-body"><span class="card-cat" style="background:rgba(13,148,136,.11);border:1px solid rgba(13,148,136,.26);color:#2DD4BF">Scrum</span><h3>Definition of Done vs Acceptance Criteria: What's the Difference?</h3><p>DoD is your team's quality bar for every story. AC is what the PO needs from this specific story. Learn both — and what breaks when teams confuse them.</p><div class="card-foot"><div class="card-meta"><span>Jul 13, 2026</span><span>9 min</span></div><span class="card-read">Read →</span></div></div></a>
+<a href="/blog/scrum-ceremonies/" class="post-card" data-cat="Scrum"><div class="card-top" style="background:linear-gradient(135deg,rgba(132,204,22,.18),rgba(163,230,53,.10))"><div class="card-icon" style="background:rgba(132,204,22,.12);border:1px solid rgba(132,204,22,.26)">🗓️</div></div><div class="card-body"><span class="card-cat" style="background:rgba(132,204,22,.10);border:1px solid rgba(132,204,22,.24);color:#A3E635">Scrum</span><h3>Scrum Ceremonies: A Complete Guide to All 5 Events</h3><p>Sprint Planning, Daily Scrum, Review, Retrospective — every Scrum event explained with timeboxes, agendas, and the anti-patterns that turn ceremonies into calendar filler.</p><div class="card-foot"><div class="card-meta"><span>Jul 13, 2026</span><span>11 min</span></div><span class="card-read">Read →</span></div></div></a>
+<a href="/blog/how-to-run-standup/" class="post-card" data-cat="Scrum"><div class="card-top" style="background:linear-gradient(135deg,rgba(244,63,94,.18),rgba(251,113,133,.10))"><div class="card-icon" style="background:rgba(244,63,94,.14);border:1px solid rgba(244,63,94,.28)">⚡</div></div><div class="card-body"><span class="card-cat" style="background:rgba(244,63,94,.11);border:1px solid rgba(244,63,94,.26);color:#FB7185">Scrum</span><h3>How to Run a Daily Standup That Doesn't Waste Everyone's Time</h3><p>Format, facilitation, anti-patterns, and async alternatives for a standup that teams actually want to attend.</p><div class="card-foot"><div class="card-meta"><span>Jul 14, 2026</span><span>9 min</span></div><span class="card-read">Read →</span></div></div></a>
     </div>
   </section>
 
@@ -286,5 +179,23 @@ a{color:inherit;text-decoration:none}
 <script>var _bt=document.getElementById('back-top');window.addEventListener('scroll',function(){_bt.classList.toggle('visible',window.scrollY>320)},{passive:true});</script>
 <script src="/src.js" defer></script>
 <script src="/site.js" defer></script>
+<script>
+/* Keep this category in step with the blog index: add posts published after this page was built, and count them. */
+(function () {
+  var g = document.getElementById('cat-grid'), c = document.getElementById('cat-count');
+  function count() { var n = g.querySelectorAll('.post-card').length; c.textContent = n + (n === 1 ? ' article' : ' articles'); }
+  count();
+  fetch('/blog/').then(function (r) { return r.text(); }).then(function (t) {
+    var d = new DOMParser().parseFromString(t, 'text/html'), have = {};
+    g.querySelectorAll('.post-card').forEach(function (a) { have[a.getAttribute('href')] = 1; });
+    var add = [];
+    d.querySelectorAll('#post-grid .post-card[data-cat="Scrum"]').forEach(function (a) {
+      var h = a.getAttribute('href'); if (!have[h]) { have[h] = 1; a.querySelectorAll('.card-badge').forEach(function (b) { b.remove(); }); add.push(a); }
+    });
+    for (var i = add.length - 1; i >= 0; i--) g.insertBefore(document.importNode(add[i], true), g.firstChild);
+    count();
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>

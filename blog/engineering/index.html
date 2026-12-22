@@ -79,6 +79,14 @@ a{color:inherit;text-decoration:none}
 .b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
 @media(max-width:900px){.b-footer-grid{grid-template-columns:1fr 1fr;gap:32px}}
 @media(max-width:600px){.b-nav-links{display:none}.b-nav-cta{margin-left:auto}.b-footer-grid{grid-template-columns:1fr;gap:24px}.cat-hero{padding:52px 24px 36px}.blog-cta{padding:40px 24px;margin:0 16px 60px}}
+/* ── Brand look, same as the blog index ── */
+.card-top{background:linear-gradient(135deg,rgba(79,70,229,.16),rgba(6,182,212,.10))!important;filter:none!important}
+.card-icon{font-size:0!important;color:transparent!important;background:rgba(79,70,229,.14)!important;border:1px solid rgba(6,182,212,.30)!important}
+.card-icon::before{content:'';width:22px;height:22px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322D3EE' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v14H6z'/%3E%3Cpath d='M15 3v4h4M9 12h7M9 16h5'/%3E%3C/svg%3E")}
+.cat-hero::before{background:radial-gradient(ellipse,rgba(79,70,229,.14) 0%,transparent 68%)!important}
+.cat-eyebrow{background:rgba(6,182,212,.08)!important;border:1px solid rgba(6,182,212,.25)!important;color:#22D3EE!important}
+.cat-hero h1 span{background:linear-gradient(135deg,#60A5FA,#A78BFA)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.card-badge{display:none!important}
 </style>
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link href="https://fonts.bunny.net/css?family=inter:400,500,600|inter-tight:500,600,700|jetbrains-mono:400,500&display=swap" rel="stylesheet">
@@ -114,50 +122,26 @@ a{color:inherit;text-decoration:none}
     <div class="cat-eyebrow">🏗️ Engineering</div>
     <h1>Engineering <span>Leadership</span></h1>
     <p>Team structures, technical debt strategies, and the organizational decisions that determine how fast your engineering org can move.</p>
-    <div class="cat-count">7 articles</div>
+    <div class="cat-count" id="cat-count">14 articles</div>
   </section>
 
   <section class="posts-section">
     <div class="section-label">All Engineering Articles</div>
-    <div class="post-grid">
+    <div class="post-grid" id="cat-grid">
 <a href="/blog/software-engineering-trends-2027/" class="post-card" data-cat="Engineering"><div class="card-top" style="background:linear-gradient(135deg,rgba(20,184,166,.18),rgba(139,92,246,.12))"><div class="card-icon" style="background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28)">&#128301;</div></div><div class="card-body"><span class="card-cat" style="background:rgba(20,184,166,.11);color:#2DD4BF">Engineering</span><h3>Software Engineering Trends for 2027: 9 Shifts Every Software Team Should Plan For</h3><p>AI agents, review bottlenecks, outcome metrics, new security rules and seven more shifts, with a 12-point checklist for your 2027 plan.</p><div class="card-foot"><div class="card-meta"><span>Dec 18, 2026</span><span>12 min</span></div><span class="card-read">Read &rarr;</span></div></div></a>
-
 <a href="/blog/onboarding-new-engineers/" class="post-card" data-cat="Engineering"><div class="card-top" style="background:linear-gradient(135deg,rgba(20,184,166,.18),rgba(139,92,246,.12))"><div class="card-icon" style="background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28)">&#129309;</div></div><div class="card-body"><span class="card-cat" style="background:rgba(20,184,166,.11);color:#2DD4BF">Engineering</span><h3>How to Onboard New Engineers in 30 Days Without Slowing Down the Team</h3><p>A week-by-week 30-day plan, a pre-start checklist, the buddy role and how to plan onboarding into sprint capacity.</p><div class="card-foot"><div class="card-meta"><span>Dec 15, 2026</span><span>11 min</span></div><span class="card-read">Read &rarr;</span></div></div></a>
 <a href="/blog/continuous-deployment-guide/" class="post-card" data-cat="Engineering"><div class="card-top" style="background:linear-gradient(135deg,rgba(20,184,166,.18),rgba(139,92,246,.14))"><div class="card-icon" style="background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28)">&#128260;</div></div><div class="card-body"><span class="card-cat" style="background:rgba(20,184,166,.11);color:#2DD4BF">Engineering</span><h3>Continuous Deployment for Engineering Teams: A Practical Getting-Started Guide</h3><p>CI vs continuous delivery vs deployment, a readiness checklist, safe releases with flags and canaries, and a four-week plan.</p><div class="card-foot"><div class="card-meta"><span>Dec 9, 2026</span><span>11 min</span></div><span class="card-read">Read &rarr;</span></div></div></a>
 <a href="/blog/engineering-kpis/" class="post-card" data-cat="Engineering"><div class="card-top" style="background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(139,92,246,.14))"><div class="card-icon" style="background:rgba(59,130,246,.14);border:1px solid rgba(59,130,246,.28)">&#128200;</div></div><div class="card-body"><span class="card-cat" style="background:rgba(20,184,166,.11);color:#2DD4BF">Engineering</span><h3>Engineering KPIs in the AI Era: 12 Metrics That Still Matter When AI Writes the Code</h3><p>Delivery, quality, outcome and team-health metrics that stay honest when AI multiplies output, plus the ones to stop using.</p><div class="card-foot"><div class="card-meta"><span>Oct 20, 2026</span><span>11 min</span></div><span class="card-read">Read &rarr;</span></div></div></a>
 <a href="/blog/code-review-best-practices/" class="post-card" data-cat="Engineering"><div class="card-top" style="background:linear-gradient(135deg,rgba(20,184,166,.18),rgba(59,130,246,.14))"><div class="card-icon" style="background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28)">&#10003;</div></div><div class="card-body"><span class="card-cat" style="background:rgba(20,184,166,.11);color:#2DD4BF">Engineering</span><h3>Code Review in the AI Era: How to Keep Fast Coding from Becoming Slow Delivery</h3><p>Smaller pull requests, clear ownership, useful evidence, and a two-week plan to keep AI-assisted development moving through review.</p><div class="card-foot"><div class="card-meta"><span>Oct 9, 2026</span><span>9 min</span></div><span class="card-read">Read &rarr;</span></div></div></a>
-
-
-      <a href="/blog/engineering-team-structure/" class="post-card">
-        <div class="card-top" style="background:linear-gradient(135deg,rgba(249,115,22,.18),rgba(251,146,60,.12))">
-          <div class="card-icon" style="background:rgba(249,115,22,.14);border:1px solid rgba(249,115,22,.28)">🏗️</div>
-        </div>
-        <div class="card-body">
-          <span class="card-cat" style="background:rgba(249,115,22,.11);border:1px solid rgba(249,115,22,.26);color:#FB923C">Engineering</span>
-          <h3>Engineering Team Structures: Squads, Tribes, and Guilds Explained</h3>
-          <p>Squads, tribes, guilds, stream-aligned teams — what each model means, when it works, and the restructuring mistakes that slow teams down instead of speeding them up.</p>
-          <div class="card-foot">
-            <div class="card-meta"><span>Jul 12, 2026</span><span>11 min</span></div>
-            <span class="card-read">Read →</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="/blog/technical-debt-management/" class="post-card">
-        <div class="card-top" style="background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(239,68,68,.12))">
-          <div class="card-icon" style="background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.28)">🔧</div>
-        </div>
-        <div class="card-body">
-          <span class="card-cat" style="background:rgba(245,158,11,.11);border:1px solid rgba(245,158,11,.26);color:#FBBF24">Engineering</span>
-          <h3>Technical Debt: How to Identify, Prioritize, and Pay It Down</h3>
-          <p>The debt spiral, the 20% rule, the Strangler Fig Pattern, and how to make technical debt visible to stakeholders who control the roadmap.</p>
-          <div class="card-foot">
-            <div class="card-meta"><span>Jul 11, 2026</span><span>11 min</span></div>
-            <span class="card-read">Read →</span>
-          </div>
-        </div>
-      </a>
-
+<a href="/blog/platform-engineering-guide/" class="post-card" data-cat="Engineering"><div class="card-top" style="background:linear-gradient(135deg,rgba(249,115,22,.18),rgba(251,146,60,.12))"><div class="card-icon" style="background:rgba(249,115,22,.16);border:1px solid rgba(249,115,22,.28)">🏗️</div></div><div class="card-body"><span class="card-cat" style="background:rgba(249,115,22,.11);border:1px solid rgba(249,115,22,.24);color:#FB923C">Engineering</span><h3>Platform Engineering in 2026: Complete Guide to Internal Developer Platforms</h3><p>IDPs, golden paths, Backstage vs Port vs Cortex, team structure, and DORA metrics — everything you need to build a platform team engineers love.</p><div class="card-foot"><div class="card-meta"><span>Aug 4, 2026</span><span>11 min</span></div><span class="card-read">Read →</span></div></div></a>
+<a href="/blog/ai-agents-engineering/" class="post-card" data-cat="Engineering"><div class="card-top" style="background:linear-gradient(135deg,rgba(20,184,166,.18),rgba(6,182,212,.12))"><div class="card-icon" style="background:rgba(20,184,166,.16);border:1px solid rgba(20,184,166,.28)">🤖</div></div><div class="card-body"><span class="card-cat" style="background:rgba(20,184,166,.11);border:1px solid rgba(20,184,166,.24);color:#2DD4BF">Engineering</span><h3>AI Agents in Software Engineering: The Complete Guide (2026)</h3><p>5 agent types, MCP explained, 6-step sprint integration playbook, and the risks your team must manage before going agent-first.</p><div class="card-foot"><div class="card-meta"><span>Aug 3, 2026</span><span>12 min</span></div><span class="card-read">Read →</span></div></div></a>
+<a href="/blog/reduce-context-switching/" class="post-card" data-cat="Engineering"><div class="card-top" style="background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(139,92,246,.12))"><div class="card-icon" style="background:rgba(59,130,246,.16);border:1px solid rgba(59,130,246,.28)">🧠</div></div><div class="card-body"><span class="card-cat" style="background:rgba(59,130,246,.11);border:1px solid rgba(59,130,246,.24);color:#60A5FA">Engineering</span><h3>Context Switching Is Killing Your Engineering Team's Productivity</h3><p>23 minutes of focus lost per interruption — and 7 proven fixes to recover the hours.</p><div class="card-foot"><div class="card-meta"><span>Jul 21, 2026</span><span>9 min</span></div><span class="card-read">Read →</span></div></div></a>
+<a href="/blog/engineering-team-productivity/" class="post-card" data-cat="Engineering"><div class="card-top" style="background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(6,182,212,.12))"><div class="card-icon" style="background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.28)">⚡</div></div><div class="card-body"><span class="card-cat" style="background:rgba(16,185,129,.11);border:1px solid rgba(16,185,129,.24);color:#34D399">Engineering</span><h3>Why Your Engineering Team is Losing 5+ Hours a Week (And What to Do About It)</h3><p>The $336K productivity problem hiding in your PM tooling — and 5 fixes that actually recover the hours.</p><div class="card-foot"><div class="card-meta"><span>Jul 20, 2026</span><span>8 min</span></div><span class="card-read">Read →</span></div></div></a>
+<a href="/blog/incident-postmortem-template/" class="post-card" data-cat="Engineering"><div class="card-top"><div class="card-icon" aria-hidden="true"></div></div><div class="card-body"><span class="card-cat">Engineering</span><h3>Incident Postmortem Template &amp; Guide for Engineering Teams</h3><p>A complete incident postmortem template and guide for engineering teams. Learn how to run blameless postmortems, what to include, and how to turn outages into lasting improvements.</p><div class="card-foot"><div class="card-meta"><span>Jul 16, 2026</span><span>11 min</span></div><span class="card-read">Read →</span></div></div></a>
+<a href="/blog/technical-debt-management/" class="post-card" data-cat="Engineering"><div class="card-top" style="background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(239,68,68,.12))"><div class="card-icon" style="background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.28)">🔧</div></div><div class="card-body"><span class="card-cat" style="background:rgba(245,158,11,.11);border:1px solid rgba(245,158,11,.26);color:#FBBF24">Engineering</span><h3>Technical Debt: How to Identify, Prioritize, and Pay It Down</h3><p>The debt spiral, the 20% rule, the Strangler Fig Pattern, and how to make technical debt visible to stakeholders who control the roadmap.</p><div class="card-foot"><div class="card-meta"><span>Jul 11, 2026</span><span>11 min</span></div><span class="card-read">Read →</span></div></div></a>
+<a href="/blog/engineering-team-structure/" class="post-card" data-cat="Engineering"><div class="card-top" style="background:linear-gradient(135deg,rgba(249,115,22,.18),rgba(251,146,60,.12))"><div class="card-icon" style="background:rgba(249,115,22,.14);border:1px solid rgba(249,115,22,.28)">🏗️</div></div><div class="card-body"><span class="card-cat" style="background:rgba(249,115,22,.11);border:1px solid rgba(249,115,22,.26);color:#FB923C">Engineering</span><h3>Engineering Team Structures: Squads, Tribes, and Guilds Explained</h3><p>Squads, tribes, guilds, stream-aligned teams — what each model means, when it works, and the restructuring mistakes that slow teams down instead of speeding them up.</p><div class="card-foot"><div class="card-meta"><span>Jul 12, 2026</span><span>11 min</span></div><span class="card-read">Read →</span></div></div></a>
+<a href="/blog/software-development-lifecycle/" class="post-card" data-cat="Engineering"><div class="card-top" style="background:linear-gradient(135deg,rgba(8,145,178,.18),rgba(34,211,238,.10))"><div class="card-icon" style="background:rgba(8,145,178,.14);border:1px solid rgba(8,145,178,.28)">🔄</div></div><div class="card-body"><span class="card-cat" style="background:rgba(8,145,178,.11);border:1px solid rgba(8,145,178,.26);color:#22D3EE">Engineering</span><h3>The Software Development Lifecycle (SDLC) Explained for Engineering Teams</h3><p>All 7 phases explained, Waterfall vs Agile vs DevOps compared, and where real-world SDLC implementations break down.</p><div class="card-foot"><div class="card-meta"><span>Jul 14, 2026</span><span>10 min</span></div><span class="card-read">Read →</span></div></div></a>
+<a href="/blog/engineering-manager-vs-tech-lead/" class="post-card" data-cat="Engineering"><div class="card-top" style="background:linear-gradient(135deg,rgba(147,51,234,.18),rgba(192,132,252,.10))"><div class="card-icon" style="background:rgba(147,51,234,.14);border:1px solid rgba(147,51,234,.28)">🏛️</div></div><div class="card-body"><span class="card-cat" style="background:rgba(147,51,234,.11);border:1px solid rgba(147,51,234,.26);color:#C084FC">Engineering</span><h3>Engineering Manager vs Tech Lead: Roles, Differences, and When You Need Both</h3><p>Two of the most confused roles in software engineering — clarified. What each owns, how they collaborate, and the TLM trap that burns people out.</p><div class="card-foot"><div class="card-meta"><span>Jul 13, 2026</span><span>11 min</span></div><span class="card-read">Read →</span></div></div></a>
     </div>
   </section>
 
@@ -199,5 +183,23 @@ a{color:inherit;text-decoration:none}
 <script>var _bt=document.getElementById('back-top');window.addEventListener('scroll',function(){_bt.classList.toggle('visible',window.scrollY>320)},{passive:true});</script>
 <script src="/src.js" defer></script>
 <script src="/site.js" defer></script>
+<script>
+/* Keep this category in step with the blog index: add posts published after this page was built, and count them. */
+(function () {
+  var g = document.getElementById('cat-grid'), c = document.getElementById('cat-count');
+  function count() { var n = g.querySelectorAll('.post-card').length; c.textContent = n + (n === 1 ? ' article' : ' articles'); }
+  count();
+  fetch('/blog/').then(function (r) { return r.text(); }).then(function (t) {
+    var d = new DOMParser().parseFromString(t, 'text/html'), have = {};
+    g.querySelectorAll('.post-card').forEach(function (a) { have[a.getAttribute('href')] = 1; });
+    var add = [];
+    d.querySelectorAll('#post-grid .post-card[data-cat="Engineering"]').forEach(function (a) {
+      var h = a.getAttribute('href'); if (!have[h]) { have[h] = 1; a.querySelectorAll('.card-badge').forEach(function (b) { b.remove(); }); add.push(a); }
+    });
+    for (var i = add.length - 1; i >= 0; i--) g.insertBefore(document.importNode(add[i], true), g.firstChild);
+    count();
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>
