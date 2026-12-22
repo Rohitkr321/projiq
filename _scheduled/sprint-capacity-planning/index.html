@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://projiq.app/blog/sprint-capacity-planning/">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2027-02-12">
-<meta property="article:author" content="Projiq Team">
+<meta property="article:author" content="Rohit Kumar">
 <meta property="article:section" content="Scrum">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sprint Capacity Planning: How to Calculate What Your Team Can Deliver">
@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sprint Capacity Planning: How to Calculate What Your Team Can Deliver","description":"How to calculate sprint capacity step by step, turn it into a story point forecast, size a buffer for unplanned work, and use it in sprint planning, with a worked example and template.","author":{"@type":"Organization","name":"Projiq Team"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2027-02-12","dateModified":"2027-02-12","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/sprint-capacity-planning/"},"image":"https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Sprint Capacity Planning: How to Calculate What Your Team Can Deliver","description":"How to calculate sprint capacity step by step, turn it into a story point forecast, size a buffer for unplanned work, and use it in sprint planning, with a worked example and template.","author":{"@type":"Person","name":"Rohit Kumar","url":"https://projiq.app/about/"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2027-02-12","dateModified":"2027-02-12","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/sprint-capacity-planning/"},"image":"https://projiq.app/og.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projiq.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://projiq.app/blog/"},{"@type":"ListItem","position":3,"name":"Sprint Capacity Planning","item":"https://projiq.app/blog/sprint-capacity-planning/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is sprint capacity?","acceptedAnswer":{"@type":"Answer","text":"Sprint capacity is the amount of time a team has available for sprint work, after subtracting time off, meetings, support rotations and a buffer for unplanned work. It is usually measured in person-days or hours and changes from sprint to sprint."}},{"@type":"Question","name":"How do you calculate sprint capacity?","acceptedAnswer":{"@type":"Answer","text":"Multiply team members by working days in the sprint, subtract time off, recurring meetings and other commitments, then apply a buffer for unplanned work, often 10 to 20 percent based on your history."}},{"@type":"Question","name":"What is the difference between capacity and velocity?","acceptedAnswer":{"@type":"Answer","text":"Capacity is the time available in the coming sprint. Velocity is the work actually completed in past sprints, usually in story points. Use velocity for what a normal sprint looks like, and capacity to adjust for how this sprint is different."}},{"@type":"Question","name":"What is a focus factor?","acceptedAnswer":{"@type":"Answer","text":"A focus factor is the share of available time that goes into planned sprint work, after interruptions, support and other overhead. It is the same idea as a buffer: a team with a 15 percent buffer is planning with a focus factor of 85 percent."}},{"@type":"Question","name":"Should capacity be planned in hours or story points?","acceptedAnswer":{"@type":"Answer","text":"Many teams calculate capacity in person-days and plan work in story points, scaling average velocity by the share of normal capacity available. Hour-by-hour planning is rarely worth the effort and can create false precision."}},{"@type":"Question","name":"What if a new team has no velocity yet?","acceptedAnswer":{"@type":"Answer","text":"Use capacity-driven planning: estimate the top items roughly in days, add items until you reach plannable capacity, and keep the first sprint deliberately light. After three sprints, you will have enough history to start using velocity."}}]}</script>
 <style>
@@ -179,12 +179,12 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
 
 <div class="prog" id="prog"></div>
 
-<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#FFFFFF"/><image href="/brand-mark.png" x="7" y="7" width="86" height="86"/></symbol></defs></svg>
 
 <!-- pq-nav -->
 <nav class="pq-nav" aria-label="Main">
   <div class="pq-nav-in">
-    <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
+    <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
     <div class="pq-links"><a href="/#features">Product</a><a href="/#pricing">Pricing</a><a href="/blog/" class="active" aria-current="page">Blog</a><a href="/about/">About</a></div>
     <div class="pq-right">
       <a href="https://app.projiq.app/login" target="_blank" rel="noopener" class="pq-b1" style="font-size:14px;padding:8px 14px">Get started</a>
@@ -193,7 +193,7 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
   </div>
 </nav>
 <div class="pq-mob" id="pq-mob" role="dialog" aria-label="Menu">
-  <div class="pq-mob-top"><a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a><button class="pq-ham" id="pq-mob-close" aria-label="Close menu" style="display:inline-flex">&#x2715;</button></div>
+  <div class="pq-mob-top"><a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a><button class="pq-ham" id="pq-mob-close" aria-label="Close menu" style="display:inline-flex">&#x2715;</button></div>
   <a class="pq-ml" href="/#features">Product</a><a class="pq-ml" href="/#pricing">Pricing</a><a class="pq-ml" href="/blog/">Blog</a><a class="pq-ml" href="/about/">About</a><a class="pq-ml" href="/contact.html">Contact</a>
   <div class="pq-mob-cta"><a href="https://app.projiq.app/login" target="_blank" rel="noopener" class="pq-b1">Get started</a></div>
 </div>
@@ -205,7 +205,7 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
   <span>Sprint Capacity Planning</span>
 </div>
 
-<main class="art-wrap"><header class="art-header"><span class="art-cat">Scrum</span><h1>Sprint Capacity Planning: How to Calculate What Your Team Can Deliver</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2027-02-12">February 12, 2027</time></span><span>9 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Scrum</span><h1>Sprint Capacity Planning: How to Calculate What Your Team Can Deliver</h1><div class="art-meta"><span>Rohit Kumar</span><span><time datetime="2027-02-12">February 12, 2027</time></span><span>9 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
 <p>Sprint planning goes wrong in a predictable way. The team looks at its average velocity, pulls in that many points, and forgets that two people are on holiday, there is a public holiday on Thursday, and someone is on the support rotation. Ten days later the sprint ends with a third of the work unfinished, and everyone feels they failed.</p>
 <p>They did not fail; the plan did. <strong>Sprint capacity planning</strong> is the short calculation that stops this from happening. It asks one question before the team commits: given who is actually available this sprint, how much can we realistically take on? This guide shows two ways to calculate it, with a worked example, a template you can copy and the most common mistakes.</p>
 
@@ -325,7 +325,7 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
 <footer class="pq-footer">
   <div class="pq-foot-in">
     <div class="pq-foot-brand">
-      <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
+      <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
       <p>Project management for Software &amp; IT teams. One price for the whole organization.</p>
       <div class="pq-foot-social">
         <a href="mailto:hello@projiq.app">hello@projiq.app</a>

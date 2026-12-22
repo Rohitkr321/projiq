@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://projiq.app/blog/technical-design-document/">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2027-02-23">
-<meta property="article:author" content="Projiq Team">
+<meta property="article:author" content="Rohit Kumar">
 <meta property="article:section" content="Engineering">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to Write a Technical Design Document (Template and Example)">
@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Write a Technical Design Document (Template and Example)","description":"When to write a technical design doc, a ten-section template you can copy, a worked example, and a review process that ends in a decision instead of a stalled comment thread.","author":{"@type":"Organization","name":"Projiq Team"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2027-02-23","dateModified":"2027-02-23","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/technical-design-document/"},"image":"https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Write a Technical Design Document (Template and Example)","description":"When to write a technical design doc, a ten-section template you can copy, a worked example, and a review process that ends in a decision instead of a stalled comment thread.","author":{"@type":"Person","name":"Rohit Kumar","url":"https://projiq.app/about/"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2027-02-23","dateModified":"2027-02-23","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/technical-design-document/"},"image":"https://projiq.app/og.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projiq.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://projiq.app/blog/"},{"@type":"ListItem","position":3,"name":"Technical Design Document","item":"https://projiq.app/blog/technical-design-document/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a technical design document?","acceptedAnswer":{"@type":"Answer","text":"A technical design document is a short written proposal that explains a technical problem, the planned solution, the alternatives considered and the trade-offs. It is shared for review before the code is written, so the team can agree on the approach while changes are still cheap."}},{"@type":"Question","name":"How long should a design doc be?","acceptedAnswer":{"@type":"Answer","text":"Long enough to explain the decision and no longer. Many good design docs are two to six pages. If a doc grows much beyond ten pages, the project can often be split into smaller pieces with separate decisions."}},{"@type":"Question","name":"What is the difference between a design doc and an RFC?","acceptedAnswer":{"@type":"Answer","text":"Mostly the name. Some companies and open-source projects call their design proposals RFCs (requests for comments) and use them for changes that affect many teams. The structure is similar: problem, proposal, alternatives and open questions."}},{"@type":"Question","name":"What is the difference between a design doc and an ADR?","acceptedAnswer":{"@type":"Answer","text":"An architecture decision record (ADR) is a very short note that records one decision, its context and its consequences. A design doc covers a whole project and may lead to several decisions. Teams often write ADRs for small choices and design docs for larger projects."}},{"@type":"Question","name":"Who should review a technical design document?","acceptedAnswer":{"@type":"Answer","text":"Two to four people with a clear reason to be there: the owner of any affected system, someone with security or reliability expertise when relevant, and a senior engineer who can challenge the approach. The tech lead for the area usually gives final approval."}},{"@type":"Question","name":"Should design docs be updated after the project ships?","acceptedAnswer":{"@type":"Answer","text":"Update the status and add a short note on what changed during the build. You do not need to keep rewriting it forever, but the doc should not mislead the next person who reads it."}}]}</script>
 <style>
@@ -179,12 +179,12 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
 
 <div class="prog" id="prog"></div>
 
-<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#FFFFFF"/><image href="/brand-mark.png" x="7" y="7" width="86" height="86"/></symbol></defs></svg>
 
 <!-- pq-nav -->
 <nav class="pq-nav" aria-label="Main">
   <div class="pq-nav-in">
-    <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
+    <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
     <div class="pq-links"><a href="/#features">Product</a><a href="/#pricing">Pricing</a><a href="/blog/" class="active" aria-current="page">Blog</a><a href="/about/">About</a></div>
     <div class="pq-right">
       <a href="https://app.projiq.app/login" target="_blank" rel="noopener" class="pq-b1" style="font-size:14px;padding:8px 14px">Get started</a>
@@ -193,7 +193,7 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
   </div>
 </nav>
 <div class="pq-mob" id="pq-mob" role="dialog" aria-label="Menu">
-  <div class="pq-mob-top"><a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a><button class="pq-ham" id="pq-mob-close" aria-label="Close menu" style="display:inline-flex">&#x2715;</button></div>
+  <div class="pq-mob-top"><a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a><button class="pq-ham" id="pq-mob-close" aria-label="Close menu" style="display:inline-flex">&#x2715;</button></div>
   <a class="pq-ml" href="/#features">Product</a><a class="pq-ml" href="/#pricing">Pricing</a><a class="pq-ml" href="/blog/">Blog</a><a class="pq-ml" href="/about/">About</a><a class="pq-ml" href="/contact.html">Contact</a>
   <div class="pq-mob-cta"><a href="https://app.projiq.app/login" target="_blank" rel="noopener" class="pq-b1">Get started</a></div>
 </div>
@@ -205,7 +205,7 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
   <span>Technical Design Document</span>
 </div>
 
-<main class="art-wrap"><header class="art-header"><span class="art-cat">Engineering</span><h1>How to Write a Technical Design Document (Template and Example)</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2027-02-23">February 23, 2027</time></span><span>10 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Engineering</span><h1>How to Write a Technical Design Document (Template and Example)</h1><div class="art-meta"><span>Rohit Kumar</span><span><time datetime="2027-02-23">February 23, 2027</time></span><span>10 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
 <p>A senior engineer spends two weeks building a new caching layer. In code review, someone points out that the team already agreed to move that service to a managed cache next quarter. The work is not wrong, but most of it gets thrown away. Nobody was careless; the decision just never got written down where people would see it in time.</p>
 <p>A <strong>technical design document</strong> (often called a design doc, tech spec or RFC) fixes this. It is a short written proposal that explains a problem, the planned solution and the trade-offs, shared for review <em>before</em> the code is written. Feedback on a document costs minutes. The same feedback in code review costs days.</p>
 <p>This guide explains when a design doc is worth writing, gives you a template you can copy, walks through a filled-in example, and covers how to run the review so it leads to a decision instead of an endless comment thread.</p>
@@ -327,7 +327,7 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
 <footer class="pq-footer">
   <div class="pq-foot-in">
     <div class="pq-foot-brand">
-      <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
+      <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
       <p>Project management for Software &amp; IT teams. One price for the whole organization.</p>
       <div class="pq-foot-social">
         <a href="mailto:hello@projiq.app">hello@projiq.app</a>

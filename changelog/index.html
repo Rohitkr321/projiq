@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Changelog — What's New in Projiq</title>
+<title>Changelog: what changed in Projiq</title>
 <meta name="description" content="New features, improvements and fixes in Projiq, newest first.">
 <link rel="canonical" href="https://projiq.app/changelog/">
-<meta property="og:title" content="Projiq Changelog — What's New">
+<meta property="og:title" content="Changelog: what changed in Projiq">
 <meta property="og:description" content="New features, improvements and fixes in Projiq, newest first.">
 <meta property="og:image" content="https://projiq.app/og.png">
 <meta property="og:url" content="https://projiq.app/changelog/">
@@ -39,24 +39,24 @@ a{color:inherit;text-decoration:none}
 
 /* ── Hero ── */
 .cl-hero{text-align:center;padding:80px 24px 52px;position:relative;overflow:hidden}
-.cl-hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:900px;height:700px;background:radial-gradient(ellipse,rgba(59,130,246,.10) 0%,transparent 65%);pointer-events:none}
-.cl-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(59,130,246,.10);border:1px solid rgba(59,130,246,.22);border-radius:100px;padding:6px 16px;font-size:11px;font-weight:700;color:#60A5FA;letter-spacing:.6px;text-transform:uppercase;margin-bottom:22px}
+.cl-hero::before{content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);width:900px;height:700px;background:radial-gradient(ellipse,rgba(6,182,212,.10) 0%,transparent 65%);pointer-events:none}
+.cl-eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(6,182,212,.10);border:1px solid rgba(6,182,212,.22);border-radius:100px;padding:6px 16px;font-size:11px;font-weight:700;color:#22D3EE;letter-spacing:.6px;text-transform:uppercase;margin-bottom:22px}
 .cl-hero h1{font-size:clamp(36px,5.5vw,60px);font-weight:900;letter-spacing:-1.8px;line-height:1.08;margin-bottom:14px}
-.cl-hero h1 span{background:linear-gradient(135deg,#60A5FA,#A78BFA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cl-hero h1 span{background:linear-gradient(90deg,#6366F1,#22D3EE);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .cl-hero p{font-size:16px;color:rgba(255,255,255,.46);max-width:460px;margin:0 auto 36px;line-height:1.75}
 
 /* ── Stats strip ── */
 .cl-stats{display:flex;border:1px solid rgba(255,255,255,.07);border-radius:14px;overflow:hidden;max-width:480px;margin:0 auto 0;background:rgba(10,22,40,.4)}
 .cl-stat{flex:1;padding:16px 20px;text-align:center;border-right:1px solid rgba(255,255,255,.06)}
 .cl-stat:last-child{border-right:none}
-.cl-stat-num{font-size:24px;font-weight:900;letter-spacing:-1px;background:linear-gradient(135deg,#60A5FA,#A78BFA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cl-stat-num{font-size:24px;font-weight:900;letter-spacing:-1px;background:linear-gradient(90deg,#6366F1,#22D3EE);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .cl-stat-label{font-size:10px;color:rgba(255,255,255,.32);font-weight:600;text-transform:uppercase;letter-spacing:.6px;margin-top:2px}
 
 /* ── Version quick-jump ── */
 .cl-jumps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:36px 24px 0}
 .jump-pill{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700;color:rgba(255,255,255,.40);transition:all .18s;letter-spacing:.4px;font-variant-numeric:tabular-nums}
-.jump-pill:hover{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.30);color:#93C5FD}
-.jump-pill.is-latest-jump{background:rgba(59,130,246,.14);border-color:rgba(59,130,246,.32);color:#60A5FA}
+.jump-pill:hover{background:rgba(6,182,212,.12);border-color:rgba(6,182,212,.30);color:#93C5FD}
+.jump-pill.is-latest-jump{background:rgba(6,182,212,.14);border-color:rgba(6,182,212,.32);color:#22D3EE}
 
 /* ── Timeline wrap ── */
 .cl-wrap{max-width:800px;margin:0 auto;padding:56px 24px 100px}
@@ -68,8 +68,7 @@ a{color:inherit;text-decoration:none}
 /* ── Timeline column ── */
 .rel-tl{display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:44px;padding-right:4px}
 .rel-dot{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.15);background:#0d1526;flex-shrink:0;margin-top:26px;position:relative;z-index:2;transition:box-shadow .3s}
-.release.is-latest .rel-dot{border-color:#3B82F6;background:linear-gradient(135deg,#3B82F6,#8B5CF6);box-shadow:0 0 0 5px rgba(59,130,246,.12),0 0 20px rgba(59,130,246,.35)}
-.release.is-launch .rel-dot{border-color:#F59E0B;background:linear-gradient(135deg,#F59E0B,#EF4444);box-shadow:0 0 0 5px rgba(245,158,11,.10),0 0 16px rgba(245,158,11,.28)}
+.release.is-latest .rel-dot{border-color:#4F46E5;background:linear-gradient(135deg,#4F46E5,#06B6D4);box-shadow:0 0 0 5px rgba(6,182,212,.12),0 0 20px rgba(6,182,212,.35)}
 .rel-line{flex:1;width:2px;background:linear-gradient(180deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.03) 100%);margin:6px 0;border-radius:2px}
 .release:last-of-type .rel-line{display:none}
 
@@ -77,25 +76,21 @@ a{color:inherit;text-decoration:none}
 .rel-main{flex:1;padding-bottom:36px}
 .rel-card{background:rgba(9,20,40,.65);border:1px solid rgba(255,255,255,.07);border-radius:18px;padding:26px 28px 22px;transition:border-color .22s,box-shadow .22s}
 .rel-card:hover{border-color:rgba(255,255,255,.13);box-shadow:0 8px 32px rgba(0,0,0,.25)}
-.release.is-latest .rel-card{background:rgba(59,130,246,.05);border-color:rgba(59,130,246,.18)}
-.release.is-latest .rel-card:hover{border-color:rgba(59,130,246,.30);box-shadow:0 8px 40px rgba(59,130,246,.12)}
-.release.is-launch .rel-card{background:rgba(245,158,11,.04);border-color:rgba(245,158,11,.14)}
-.release.is-launch .rel-card:hover{border-color:rgba(245,158,11,.26);box-shadow:0 8px 36px rgba(245,158,11,.08)}
+.release.is-latest .rel-card{background:rgba(6,182,212,.05);border-color:rgba(6,182,212,.18)}
+.release.is-latest .rel-card:hover{border-color:rgba(6,182,212,.30);box-shadow:0 8px 40px rgba(6,182,212,.12)}
 
 /* ── Card header ── */
 .rel-hdr{display:flex;align-items:center;gap:9px;margin-bottom:14px;flex-wrap:wrap}
 .rel-ver{font-size:11px;font-weight:800;border-radius:7px;padding:4px 10px;letter-spacing:.5px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.65)}
-.release.is-latest .rel-ver{background:rgba(59,130,246,.16);border-color:rgba(59,130,246,.32);color:#93C5FD}
-.release.is-launch .rel-ver{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.30);color:#FCD34D}
+.release.is-latest .rel-ver{background:rgba(6,182,212,.16);border-color:rgba(6,182,212,.32);color:#93C5FD}
 .rel-latest-tag{background:rgba(16,185,129,.13);border:1px solid rgba(16,185,129,.26);border-radius:100px;padding:3px 10px;font-size:9px;font-weight:800;color:#34D399;letter-spacing:.6px;text-transform:uppercase}
-.rel-launch-tag{background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.26);border-radius:100px;padding:3px 10px;font-size:9px;font-weight:800;color:#FCD34D;letter-spacing:.6px;text-transform:uppercase}
 .rel-date{margin-left:auto;font-size:11.5px;color:rgba(255,255,255,.28);white-space:nowrap;letter-spacing:.2px}
 
 /* ── Type badges ── */
 .rel-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:100px;font-size:9px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}
 .badge-new{background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.24);color:#34D399}
-.badge-improved{background:rgba(59,130,246,.10);border:1px solid rgba(59,130,246,.22);color:#60A5FA}
+.badge-improved{background:rgba(6,182,212,.10);border:1px solid rgba(6,182,212,.22);color:#22D3EE}
 .badge-fix{background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.22);color:#FBBF24}
 .badge-security{background:rgba(239,68,68,.10);border:1px solid rgba(239,68,68,.22);color:#F87171}
 
@@ -106,27 +101,26 @@ a{color:inherit;text-decoration:none}
 .rel-items li{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:rgba(255,255,255,.62);line-height:1.55}
 .rel-items li::before{content:'';flex-shrink:0;width:6px;height:6px;border-radius:50%;margin-top:8px}
 .li-new::before{background:#34D399}
-.li-improved::before{background:#60A5FA}
+.li-improved::before{background:#22D3EE}
 .li-fix::before{background:#FBBF24}
 .li-security::before{background:#F87171}
-.li-launch::before{background:#FCD34D}
 code{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);border-radius:5px;padding:1px 6px;font-size:11.5px;font-family:ui-monospace,'Fira Code','Cascadia Code',monospace;color:#93C5FD}
 
 /* ── Subscribe ── */
-.cl-subscribe{background:linear-gradient(135deg,rgba(59,130,246,.09),rgba(139,92,246,.07));border:1px solid rgba(59,130,246,.17);border-radius:20px;padding:52px 40px;text-align:center;margin-top:20px}
+.cl-subscribe{background:linear-gradient(135deg,rgba(6,182,212,.09),rgba(139,92,246,.07));border:1px solid rgba(6,182,212,.17);border-radius:20px;padding:52px 40px;text-align:center;margin-top:20px}
 .cl-subscribe h2{font-size:26px;font-weight:800;letter-spacing:-.4px;margin-bottom:10px}
 .cl-subscribe p{font-size:14px;color:rgba(255,255,255,.46);margin-bottom:26px;line-height:1.7}
 .sub-form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .sub-input{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);border-radius:10px;padding:11px 18px;font-size:14px;color:#F1F5F9;outline:none;width:260px;font-family:inherit;transition:border-color .18s,background .18s}
 .sub-input::placeholder{color:rgba(255,255,255,.26)}
-.sub-input:focus{border-color:rgba(59,130,246,.42);background:rgba(255,255,255,.07)}
+.sub-input:focus{border-color:rgba(6,182,212,.42);background:rgba(255,255,255,.07)}
 .sub-btn{background:linear-gradient(90deg,#3B82F6,#8B5CF6);color:#fff;border:none;padding:11px 26px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:opacity .2s;white-space:nowrap;font-family:inherit}
 .sub-btn:hover{opacity:.85}
 
 /* ── Scroll-to-top button ── */
-.back-top{position:fixed;bottom:32px;right:32px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#3B82F6,#8B5CF6);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,box-shadow .2s;z-index:500;box-shadow:0 4px 18px rgba(59,130,246,.40)}
+.back-top{position:fixed;bottom:32px;right:32px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#3B82F6,#8B5CF6);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,box-shadow .2s;z-index:500;box-shadow:0 4px 18px rgba(6,182,212,.40)}
 .back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}
-.back-top:hover{box-shadow:0 6px 28px rgba(59,130,246,.60)}
+.back-top:hover{box-shadow:0 6px 28px rgba(6,182,212,.60)}
 .back-top svg{display:block}
 
 /* ── Footer ── */
@@ -136,7 +130,7 @@ code{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);bor
 .b-footer-brand p{color:rgba(255,255,255,.38);font-size:13px;line-height:1.7;margin-top:14px;max-width:230px}
 .b-footer-col h5{color:#F1F5F9;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:16px}
 .b-footer-col a{display:block;color:rgba(255,255,255,.38);font-size:13px;margin-bottom:9px;transition:color .2s}
-.b-footer-col a:hover{color:#60A5FA}
+.b-footer-col a:hover{color:#22D3EE}
 .b-footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding-top:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
 .b-footer-copy{color:rgba(255,255,255,.22);font-size:12px}
 
@@ -169,12 +163,12 @@ code{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);bor
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#FFFFFF"/><image href="/brand-mark.png" x="7" y="7" width="86" height="86"/></symbol></defs></svg>
 
 <!-- pq-nav -->
 <nav class="pq-nav" aria-label="Main">
   <div class="pq-nav-in">
-    <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
+    <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
     <div class="pq-links"><a href="/#features">Product</a><a href="/#pricing">Pricing</a><a href="/blog/">Blog</a><a href="/about/">About</a></div>
     <div class="pq-right">
       <a href="https://app.projiq.app/login" target="_blank" rel="noopener" class="pq-b1" style="font-size:14px;padding:8px 14px">Get started</a>
@@ -183,7 +177,7 @@ code{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);bor
   </div>
 </nav>
 <div class="pq-mob" id="pq-mob" role="dialog" aria-label="Menu">
-  <div class="pq-mob-top"><a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a><button class="pq-ham" id="pq-mob-close" aria-label="Close menu" style="display:inline-flex">&#x2715;</button></div>
+  <div class="pq-mob-top"><a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a><button class="pq-ham" id="pq-mob-close" aria-label="Close menu" style="display:inline-flex">&#x2715;</button></div>
   <a class="pq-ml" href="/#features">Product</a><a class="pq-ml" href="/#pricing">Pricing</a><a class="pq-ml" href="/blog/">Blog</a><a class="pq-ml" href="/about/">About</a><a class="pq-ml" href="/contact.html">Contact</a>
   <div class="pq-mob-cta"><a href="https://app.projiq.app/login" target="_blank" rel="noopener" class="pq-b1">Get started</a></div>
 </div>
@@ -193,8 +187,8 @@ code{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);bor
 
   <!-- Hero -->
   <section class="cl-hero">
-    <div class="cl-eyebrow">📋 Changelog</div>
-    <h1>What's <span>New</span> in Projiq</h1>
+    <div class="cl-eyebrow">Release notes</div>
+    <h1>Changelog: what <span>changed</span> in Projiq</h1>
     <p>New features, improvements and fixes in Projiq, newest first.</p>
     <div class="cl-stats">
       <div class="cl-stat"><div class="cl-stat-num">6</div><div class="cl-stat-label">Releases</div></div>
@@ -210,7 +204,7 @@ code{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);bor
     <a href="#v13" class="jump-pill">v1.3</a>
     <a href="#v12" class="jump-pill">v1.2</a>
     <a href="#v11" class="jump-pill">v1.1</a>
-    <a href="#v10" class="jump-pill">v1.0 — Launch</a>
+    <a href="#v10" class="jump-pill">v1.0</a>
   </div>
 
   <!-- Timeline -->
@@ -234,7 +228,7 @@ code{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);bor
             </div>
             <span class="rel-date">October 6, 2026</span>
           </div>
-          <h2>Issues Search, Integrations, Reports Library &amp; Templates</h2>
+          <h2>Issues search, integrations, reports library and templates</h2>
           <p class="rel-summary">Search and save filters across every project and import from other tools. On Professional and above, you can also connect your code and chat tools and use a new library of reports.</p>
           <ul class="rel-items">
             <li class="li-new">Issues page — search every project with filters, save filters (private or shared), share links and export to CSV</li>
@@ -275,7 +269,7 @@ code{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);bor
             </div>
             <span class="rel-date">July 9, 2026</span>
           </div>
-          <h2>Google Sign-In, Custom Field Permissions &amp; Report Fixes</h2>
+          <h2>Google sign-in, custom field permissions and report fixes</h2>
           <p class="rel-summary">This release adds Google sign-in to registration and login, tightens permission checks on custom fields, and fixes some report counts.</p>
           <ul class="rel-items">
             <li class="li-new">Google Sign-In added to the registration and login screens — one tap to join or return</li>
@@ -306,7 +300,7 @@ code{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);bor
             </div>
             <span class="rel-date">June 18, 2026</span>
           </div>
-          <h2>Kanban Swimlanes, Cumulative Flow Diagram &amp; Roadmap View</h2>
+          <h2>Kanban swimlanes, cumulative flow diagram and roadmap view</h2>
           <p class="rel-summary">On Professional and above, the board now supports swimlane grouping by assignee or epic, the Reports tab gains a cumulative flow diagram for tracking WIP trends, and the Timeline view moves into the main project navigation.</p>
           <ul class="rel-items">
             <li class="li-new">Kanban swimlanes — group cards by assignee, epic, or priority (Professional and above)</li>
@@ -335,8 +329,8 @@ code{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);bor
               <span class="badge badge-fix">Fix</span>
             </div>
           </div>
-          <h2>Time Tracking, Burndown Charts &amp; Per-Organization Plans</h2>
-          <p class="rel-summary">Time logging arrives on issues with a dedicated Time Tracking tab. The Reports module launches with burndown and velocity charts. Billing moves to per-organization subscriptions with three plans.</p>
+          <h2>Time tracking, burndown charts and per-organization plans</h2>
+          <p class="rel-summary">Time logging arrives on issues with a dedicated Time Tracking tab. The Reports module arrives with burndown and velocity charts. Billing moves to per-organization subscriptions with three plans.</p>
           <ul class="rel-items">
             <li class="li-new">Time Tracking — log time directly on any issue, view a per-user breakdown in Reports (time-tracking report on Professional and above)</li>
             <li class="li-new">Burndown chart in the Sprint Reports tab — ideal vs actual remaining story points</li>
@@ -365,7 +359,7 @@ code{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);bor
               <span class="badge badge-improved">Improved</span>
             </div>
           </div>
-          <h2>Custom Fields, Issue Dependencies &amp; Role-Based Access</h2>
+          <h2>Custom fields, issue dependencies and role-based access</h2>
           <p class="rel-summary">Project managers can now define custom fields on any issue type (Professional and above). Issue dependencies (blocks / blocked by) let teams model sequencing. Role-based access: Org Admin, Project Manager, Team Lead, Developer, Reporter and Viewer.</p>
           <ul class="rel-items">
             <li class="li-new">Custom Fields — text, number, dropdown, date, and checkbox types; configurable per project (Professional and above)</li>
@@ -380,7 +374,7 @@ code{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);bor
     </article>
 
     <!-- v1.0 -->
-    <article class="release is-launch" id="v10">
+    <article class="release" id="v10">
       <div class="rel-tl">
         <div class="rel-dot"></div>
         <div class="rel-line"></div>
@@ -389,21 +383,20 @@ code{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);bor
         <div class="rel-card">
           <div class="rel-hdr">
             <span class="rel-ver">v1.0</span>
-            <span class="rel-launch-tag">🚀 Launch</span>
             <div class="rel-badges">
               <span class="badge badge-new">New</span>
             </div>
           </div>
-          <h2>Projiq Launches — Sprint Boards, Kanban &amp; Live Updates</h2>
+          <h2>v1.0: Sprint boards, Kanban and live updates</h2>
           <p class="rel-summary">Projiq is live. Engineering teams can manage sprints, run Kanban workflows and see each other's changes live, with a flat price per organization — no per-seat fees.</p>
           <ul class="rel-items">
-            <li class="li-launch">Sprint board with backlog, active sprint, and completion workflow</li>
-            <li class="li-launch">Kanban board (custom workflows and WIP limits on Professional and above)</li>
-            <li class="li-launch">Live updates — see teammates' changes without refreshing</li>
-            <li class="li-launch">Multi-project workspace with organization-level user management</li>
-            <li class="li-launch">Issue types: Story, Bug, Task, Epic (epics on Professional and above) — with priority, assignee, labels, and due dates</li>
-            <li class="li-launch">Works in the browser on desktop, tablet and phone</li>
-            <li class="li-launch">Flat price per organization — no per-seat fees</li>
+            <li class="li-new">Sprint board with backlog, active sprint, and completion workflow</li>
+            <li class="li-new">Kanban board (custom workflows and WIP limits on Professional and above)</li>
+            <li class="li-new">Live updates — see teammates' changes without refreshing</li>
+            <li class="li-new">Multi-project workspace with organization-level user management</li>
+            <li class="li-new">Issue types: Story, Bug, Task, Epic (epics on Professional and above) — with priority, assignee, labels, and due dates</li>
+            <li class="li-new">Works in the browser on desktop, tablet and phone</li>
+            <li class="li-new">Flat price per organization — no per-seat fees</li>
           </ul>
         </div>
       </div>
@@ -411,8 +404,8 @@ code{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);bor
 
     <!-- Subscribe -->
     <div class="cl-subscribe">
-      <h2>Stay in the loop</h2>
-      <p style="margin-bottom:0">New releases are listed here and written up on the <a href="/blog/" style="color:#60A5FA">blog</a>. Questions or requests? Email <a href="mailto:hello@projiq.app" style="color:#60A5FA">hello@projiq.app</a>.</p>
+      <h2>Follow releases</h2>
+      <p style="margin-bottom:0">New releases are listed here, written up on the <a href="/blog/" style="color:var(--pq-ac)">blog</a> and shown on <a href="https://www.youtube.com/@Projiqapp" target="_blank" rel="noopener" style="color:var(--pq-ac)">YouTube</a> and <a href="https://www.linkedin.com/company/projiqapp/" target="_blank" rel="noopener" style="color:var(--pq-ac)">LinkedIn</a>. Questions or requests? Email <a href="mailto:hello@projiq.app" style="color:var(--pq-ac)">hello@projiq.app</a>.</p>
     </div>
 
   </div>
@@ -427,7 +420,7 @@ code{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.10);bor
 <footer class="pq-footer">
   <div class="pq-foot-in">
     <div class="pq-foot-brand">
-      <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
+      <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
       <p>Project management for Software &amp; IT teams. One price for the whole organization.</p>
       <div class="pq-foot-social">
         <a href="mailto:hello@projiq.app">hello@projiq.app</a>

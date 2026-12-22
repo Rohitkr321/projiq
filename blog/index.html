@@ -147,6 +147,16 @@ a{color:inherit;text-decoration:none}
   .featured-post{border-radius:14px}
   .feat-body h2{font-size:20px}
 }
+
+/* ── Brand look for every card (overrides inline colours and emoji icons, including cards added by the publish script) ── */
+.card-top,.feat-banner{background:linear-gradient(135deg,rgba(79,70,229,.16),rgba(6,182,212,.10))!important;filter:none!important}
+.card-icon,.feat-icon{font-size:0!important;color:transparent!important;background:rgba(79,70,229,.14)!important;border:1px solid rgba(6,182,212,.30)!important}
+.card-icon::before,.feat-icon::before{content:'';width:22px;height:22px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322D3EE' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h9l4 4v14H6z'/%3E%3Cpath d='M15 3v4h4M9 12h7M9 16h5'/%3E%3C/svg%3E")}
+.feat-icon::before{width:40px;height:40px}
+.feat-tag{background:rgba(6,182,212,.08)!important;border:1px solid rgba(6,182,212,.25)!important;color:#22D3EE!important}
+.read-btn{color:#fff!important}
+.cat-viewall{margin:-16px 0 28px;font-size:14px}
+.cat-viewall a{color:#22D3EE;text-decoration:underline;text-underline-offset:3px}
 </style>
 <link rel="preconnect" href="https://fonts.bunny.net">
 <link href="https://fonts.bunny.net/css?family=inter:400,500,600|inter-tight:500,600,700|jetbrains-mono:400,500&display=swap" rel="stylesheet">
@@ -154,12 +164,12 @@ a{color:inherit;text-decoration:none}
 </head>
 <body>
 
-<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#FFFFFF"/><image href="/brand-mark.png" x="7" y="7" width="86" height="86"/></symbol></defs></svg>
 
 <!-- pq-nav -->
 <nav class="pq-nav" aria-label="Main">
   <div class="pq-nav-in">
-    <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
+    <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
     <div class="pq-links"><a href="/#features">Product</a><a href="/#pricing">Pricing</a><a href="/blog/" class="active" aria-current="page">Blog</a><a href="/about/">About</a></div>
     <div class="pq-right">
       <a href="https://app.projiq.app/login" target="_blank" rel="noopener" class="pq-b1" style="font-size:14px;padding:8px 14px">Get started</a>
@@ -168,7 +178,7 @@ a{color:inherit;text-decoration:none}
   </div>
 </nav>
 <div class="pq-mob" id="pq-mob" role="dialog" aria-label="Menu">
-  <div class="pq-mob-top"><a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a><button class="pq-ham" id="pq-mob-close" aria-label="Close menu" style="display:inline-flex">&#x2715;</button></div>
+  <div class="pq-mob-top"><a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a><button class="pq-ham" id="pq-mob-close" aria-label="Close menu" style="display:inline-flex">&#x2715;</button></div>
   <a class="pq-ml" href="/#features">Product</a><a class="pq-ml" href="/#pricing">Pricing</a><a class="pq-ml" href="/blog/">Blog</a><a class="pq-ml" href="/about/">About</a><a class="pq-ml" href="/contact.html">Contact</a>
   <div class="pq-mob-cta"><a href="https://app.projiq.app/login" target="_blank" rel="noopener" class="pq-b1">Get started</a></div>
 </div>
@@ -176,7 +186,7 @@ a{color:inherit;text-decoration:none}
 
 <main>
   <section class="blog-hero">
-    <div class="blog-eyebrow" style="text-transform:none">✦ Projiq Blog</div>
+    <div class="blog-eyebrow" style="text-transform:none">Projiq Blog</div>
     <h1>Project Management,<br><span>Done Right.</span></h1>
     <p>In-depth guides on Agile, Scrum, Kanban, and engineering productivity — written by Projiq's founder, Rohit Kumar.</p>
   </section>
@@ -203,43 +213,25 @@ a{color:inherit;text-decoration:none}
 
     <div class="section-label">Featured Article</div>
 
-    <!-- Featured: Aug 4 2026 -->
-    <a href="/blog/platform-engineering-guide/" class="featured-post" data-cat="Engineering" id="featured">
-      <div class="feat-banner" style="background:linear-gradient(135deg,rgba(249,115,22,.22),rgba(251,146,60,.14),rgba(245,158,11,.10))">
-        <div class="feat-icon" style="background:rgba(249,115,22,.14);border:1px solid rgba(249,115,22,.28)">🏗️</div>
+    <!-- Featured: the newest post. The script below keeps it in step with the newest card in the grid. -->
+    <a href="/blog/migrate-from-jira-or-trello/" class="featured-post" data-cat="Project Management" id="featured">
+      <div class="feat-banner">
+        <div class="feat-icon" aria-hidden="true"></div>
       </div>
       <div class="feat-body">
-        <span class="feat-tag" style="background:rgba(16,185,129,.11);border:1px solid rgba(16,185,129,.26);color:#34D399">Featured</span>
-        <h2>Platform Engineering in 2026: The Complete Guide to Internal Developer Platforms</h2>
-        <p>What IDPs are, how to build one, the best tools (Backstage, Port, Cortex, Compass), how to structure a platform team, and how to measure success — a guide for engineering leaders ready to invest in developer experience.</p>
+        <span class="feat-tag">Featured</span>
+        <h2>How to Migrate from Jira or Trello Without Losing Work (Step-by-Step)</h2>
+        <p>A tool-neutral plan to move off Jira, Trello or Asana: clean up, export CSV, map statuses, pilot one project, overlap one sprint, then switch.</p>
         <div class="feat-meta">
-          <span>✍ Rohit Kumar</span>
-          <span>📅 Aug 4, 2026</span>
-          <span>⏱ 11 min read</span>
+          <span>Rohit Kumar</span>
+          <span class="feat-date">Dec 20, 2026</span>
+          <span class="feat-min">12 min read</span>
         </div>
-        <span class="read-btn">Read Article <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="#60A5FA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="read-btn">Read article <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
     </a>
 
-    <div class="section-label" style="margin-top:32px">Previous Featured</div>
-
-    <!-- Previous featured: Aug 3 2026 -->
-    <a href="/blog/ai-agents-engineering/" class="featured-post" data-cat="Engineering" id="featured-prev">
-      <div class="feat-banner" style="background:linear-gradient(135deg,rgba(20,184,166,.22),rgba(6,182,212,.14),rgba(59,130,246,.10))">
-        <div class="feat-icon" style="background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.28)">🤖</div>
-      </div>
-      <div class="feat-body">
-        <span class="feat-tag" style="background:rgba(239,68,68,.11);border:1px solid rgba(239,68,68,.26);color:#F87171">Featured</span>
-        <h2>AI Agents in Software Engineering: The Complete Guide for Engineering Teams (2026)</h2>
-        <p>Coding agents, testing agents, CI/CD agents, MCP — a breakdown of how autonomous AI is changing how engineering teams build, test, and ship software in 2026, with a 6-step integration playbook for your sprint workflow.</p>
-        <div class="feat-meta">
-          <span>✍ Rohit Kumar</span>
-          <span>📅 Aug 3, 2026</span>
-          <span>⏱ 12 min read</span>
-        </div>
-        <span class="read-btn">Read Article <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7 2l5 5-5 5" stroke="#60A5FA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </div>
-    </a>
+    <div id="cat-viewall" class="cat-viewall" hidden><a href="#">View all</a></div>
 
     <div class="section-label grid-label">All Articles</div>
 
@@ -267,7 +259,6 @@ a{color:inherit;text-decoration:none}
       <a href="/blog/platform-engineering-guide/" class="post-card" data-cat="Engineering">
         <div class="card-top" style="background:linear-gradient(135deg,rgba(249,115,22,.18),rgba(251,146,60,.12))">
           <div class="card-icon" style="background:rgba(249,115,22,.16);border:1px solid rgba(249,115,22,.28)">🏗️</div>
-          <span class="card-badge new">New</span>
         </div>
         <div class="card-body">
           <span class="card-cat" style="background:rgba(249,115,22,.11);border:1px solid rgba(249,115,22,.24);color:#FB923C">Engineering</span>
@@ -284,7 +275,6 @@ a{color:inherit;text-decoration:none}
       <a href="/blog/ai-agents-engineering/" class="post-card" data-cat="Engineering">
         <div class="card-top" style="background:linear-gradient(135deg,rgba(20,184,166,.18),rgba(6,182,212,.12))">
           <div class="card-icon" style="background:rgba(20,184,166,.16);border:1px solid rgba(20,184,166,.28)">🤖</div>
-          <span class="card-badge new">New</span>
         </div>
         <div class="card-body">
           <span class="card-cat" style="background:rgba(20,184,166,.11);border:1px solid rgba(20,184,166,.24);color:#2DD4BF">Engineering</span>
@@ -301,7 +291,6 @@ a{color:inherit;text-decoration:none}
       <a href="/blog/reduce-context-switching/" class="post-card" data-cat="Engineering">
         <div class="card-top" style="background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(139,92,246,.12))">
           <div class="card-icon" style="background:rgba(59,130,246,.16);border:1px solid rgba(59,130,246,.28)">🧠</div>
-          <span class="card-badge new">New</span>
         </div>
         <div class="card-body">
           <span class="card-cat" style="background:rgba(59,130,246,.11);border:1px solid rgba(59,130,246,.24);color:#60A5FA">Engineering</span>
@@ -318,7 +307,6 @@ a{color:inherit;text-decoration:none}
       <a href="/blog/engineering-team-productivity/" class="post-card" data-cat="Engineering">
         <div class="card-top" style="background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(6,182,212,.12))">
           <div class="card-icon" style="background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.28)">⚡</div>
-          <span class="card-badge new">New</span>
         </div>
         <div class="card-body">
           <span class="card-cat" style="background:rgba(16,185,129,.11);border:1px solid rgba(16,185,129,.24);color:#34D399">Engineering</span>
@@ -331,10 +319,39 @@ a{color:inherit;text-decoration:none}
         </div>
       </a>
 
+      <a href="/blog/incident-postmortem-template/" class="post-card" data-cat="Engineering">
+        <div class="card-top">
+          <div class="card-icon" aria-hidden="true"></div>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Engineering</span>
+          <h3>Incident Postmortem Template &amp; Guide for Engineering Teams</h3>
+          <p>A complete incident postmortem template and guide for engineering teams. Learn how to run blameless postmortems, what to include, and how to turn outages into lasting improvements.</p>
+          <div class="card-foot">
+            <div class="card-meta"><span>Jul 16, 2026</span><span>11 min</span></div>
+            <span class="card-read">Read →</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="/blog/best-ai-coding-tools/" class="post-card" data-cat="Productivity">
+        <div class="card-top">
+          <div class="card-icon" aria-hidden="true"></div>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">Productivity</span>
+          <h3>Best AI Coding Tools for Engineering Teams in 2026: Copilot, Cursor, Claude &amp; More</h3>
+          <p>The complete guide to AI coding tools for engineering teams in 2026. We compare GitHub Copilot, Cursor, Claude Code, Tabnine, and Windsurf across speed, accuracy, pricing, and team fit.</p>
+          <div class="card-foot">
+            <div class="card-meta"><span>Jul 9, 2026</span><span>11 min</span></div>
+            <span class="card-read">Read →</span>
+          </div>
+        </div>
+      </a>
+
       <a href="/blog/kanban-vs-scrum/" class="post-card" data-cat="Agile">
         <div class="card-top" style="background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(217,119,6,.12))">
           <div class="card-icon" style="background:rgba(245,158,11,.11);border:1px solid rgba(245,158,11,.24)">🔀</div>
-          <span class="card-badge new">New</span>
         </div>
         <div class="card-body">
           <span class="card-cat" style="background:rgba(245,158,11,.11);border:1px solid rgba(245,158,11,.24);color:#FBBF24">Agile</span>
@@ -365,7 +382,6 @@ a{color:inherit;text-decoration:none}
       <a href="/blog/jira-vs-linear/" class="post-card" data-cat="Project Management">
         <div class="card-top" style="background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(139,92,246,.12))">
           <div class="card-icon" style="background:rgba(59,130,246,.16);border:1px solid rgba(59,130,246,.28)">⚔️</div>
-          <span class="card-badge new">New</span>
         </div>
         <div class="card-body">
           <span class="card-cat" style="background:rgba(59,130,246,.11);border:1px solid rgba(59,130,246,.24);color:#60A5FA">Project Management</span>
@@ -381,7 +397,6 @@ a{color:inherit;text-decoration:none}
       <a href="/blog/sprint-retrospective-templates/" class="post-card" data-cat="Scrum">
         <div class="card-top" style="background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(5,150,105,.12))">
           <div class="card-icon" style="background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.28)">🏃</div>
-          <span class="card-badge new">New</span>
         </div>
         <div class="card-body">
           <span class="card-cat" style="background:rgba(16,185,129,.11);border:1px solid rgba(16,185,129,.24);color:#34D399">Scrum</span>
@@ -397,7 +412,6 @@ a{color:inherit;text-decoration:none}
       <a href="/blog/how-to-write-user-stories/" class="post-card" data-cat="Scrum">
         <div class="card-top" style="background:linear-gradient(135deg,rgba(139,92,246,.18),rgba(99,102,241,.12))">
           <div class="card-icon" style="background:rgba(139,92,246,.16);border:1px solid rgba(139,92,246,.28)">📖</div>
-          <span class="card-badge new">New</span>
         </div>
         <div class="card-body">
           <span class="card-cat" style="background:rgba(139,92,246,.11);border:1px solid rgba(139,92,246,.24);color:#A78BFA">Scrum</span>
@@ -443,7 +457,6 @@ a{color:inherit;text-decoration:none}
       <a href="/blog/dora-metrics/" class="post-card" data-cat="Productivity">
         <div class="card-top" style="background:linear-gradient(135deg,rgba(99,102,241,.18),rgba(6,182,212,.10))">
           <div class="card-icon" style="background:rgba(99,102,241,.14);border:1px solid rgba(99,102,241,.26)">📈</div>
-          <span class="card-badge new">New</span>
         </div>
         <div class="card-body">
           <span class="card-cat" style="background:rgba(99,102,241,.11);border:1px solid rgba(99,102,241,.24);color:#818CF8">Productivity</span>
@@ -459,7 +472,6 @@ a{color:inherit;text-decoration:none}
       <a href="/blog/sprint-planning-guide/" class="post-card" data-cat="Scrum">
         <div class="card-top" style="background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(59,130,246,.12))">
           <div class="card-icon" style="background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.28)">📋</div>
-          <span class="card-badge new">New</span>
         </div>
         <div class="card-body">
           <span class="card-cat" style="background:rgba(16,185,129,.11);border:1px solid rgba(16,185,129,.24);color:#34D399">Scrum</span>
@@ -475,7 +487,6 @@ a{color:inherit;text-decoration:none}
       <a href="/blog/product-roadmap-guide/" class="post-card" data-cat="Product Management">
         <div class="card-top" style="background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(99,102,241,.12))">
           <div class="card-icon" style="background:rgba(59,130,246,.16);border:1px solid rgba(59,130,246,.28)">🗺️</div>
-          <span class="card-badge new">New</span>
         </div>
         <div class="card-body">
           <span class="card-cat" style="background:rgba(59,130,246,.11);border:1px solid rgba(59,130,246,.24);color:#60A5FA">Product Management</span>
@@ -521,7 +532,6 @@ a{color:inherit;text-decoration:none}
       <a href="/blog/sprint-velocity/" class="post-card" data-cat="Scrum">
         <div class="card-top" style="background:linear-gradient(135deg,rgba(14,165,233,.18),rgba(6,182,212,.12))">
           <div class="card-icon" style="background:rgba(14,165,233,.14);border:1px solid rgba(14,165,233,.28)">📊</div>
-          <span class="card-badge new">New</span>
         </div>
         <div class="card-body">
           <span class="card-cat" style="background:rgba(14,165,233,.11);border:1px solid rgba(14,165,233,.26);color:#38BDF8">Scrum</span>
@@ -597,7 +607,6 @@ a{color:inherit;text-decoration:none}
       <a href="/blog/software-development-lifecycle/" class="post-card" data-cat="Engineering">
         <div class="card-top" style="background:linear-gradient(135deg,rgba(8,145,178,.18),rgba(34,211,238,.10))">
           <div class="card-icon" style="background:rgba(8,145,178,.14);border:1px solid rgba(8,145,178,.28)">🔄</div>
-          <span class="card-badge new">New</span>
         </div>
         <div class="card-body">
           <span class="card-cat" style="background:rgba(8,145,178,.11);border:1px solid rgba(8,145,178,.26);color:#22D3EE">Engineering</span>
@@ -662,7 +671,7 @@ a{color:inherit;text-decoration:none}
 <footer class="pq-footer">
   <div class="pq-foot-in">
     <div class="pq-foot-brand">
-      <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
+      <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
       <p>Project management for Software &amp; IT teams. One price for the whole organization.</p>
       <div class="pq-foot-social">
         <a href="mailto:hello@projiq.app">hello@projiq.app</a>
@@ -685,10 +694,20 @@ a{color:inherit;text-decoration:none}
 <script>
 var currentCat = 'all';
 
+/* Category pills: every pill filters in place. Pills that link to a category page keep their link,
+   shown as "View all" under the pills. Counts come from the cards on this page. */
+function pillCat(p) { return p.getAttribute('data-cat-name') || (p.firstChild ? p.firstChild.textContent.trim() : ''); }
 function filterCat(cat, btn) {
-  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.cat-pill').forEach(function (p) { p.classList.remove('active'); p.removeAttribute('aria-pressed'); });
   btn.classList.add('active');
+  btn.setAttribute('aria-pressed', 'true');
   currentCat = cat;
+  var va = document.getElementById('cat-viewall');
+  var page = btn.getAttribute('href');
+  if (va) {
+    if (cat !== 'all' && page) { va.firstChild.setAttribute('href', page); va.firstChild.textContent = 'View all ' + cat + ' articles \u2192'; va.hidden = false; }
+    else va.hidden = true;
+  }
   applyFilters();
 }
 
@@ -719,6 +738,39 @@ function applyFilters() {
 
   noResults.style.display = anyVisible ? 'none' : 'block';
 }
+
+(function () {
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#post-grid .post-card'));
+  /* counts */
+  var pills = document.querySelectorAll('.cat-filter .cat-pill');
+  pills.forEach(function (p) {
+    var name = pillCat(p);
+    p.setAttribute('data-cat-name', name);
+    var n = name === 'All Articles' ? cards.length : cards.filter(function (c) { return c.dataset.cat === name; }).length;
+    var cnt = p.querySelector('.pill-count'); if (cnt) cnt.textContent = n;
+    if (p.tagName === 'A') {
+      p.setAttribute('role', 'button');
+      p.addEventListener('click', function (e) { e.preventDefault(); filterCat(name, p); });
+    }
+  });
+  /* featured = the newest card by date */
+  var newest = null, best = 0;
+  cards.forEach(function (c) {
+    var d = c.querySelector('.card-meta span');
+    var t = d ? Date.parse(d.textContent) : NaN;
+    if (!isNaN(t) && t > best) { best = t; newest = c; }
+  });
+  var f = document.getElementById('featured');
+  if (newest && f && f.getAttribute('href') !== newest.getAttribute('href')) {
+    var spans = newest.querySelectorAll('.card-meta span');
+    f.setAttribute('href', newest.getAttribute('href'));
+    f.dataset.cat = newest.dataset.cat;
+    f.querySelector('h2').textContent = newest.querySelector('h3').textContent;
+    f.querySelector('p').textContent = newest.querySelector('p').textContent;
+    f.querySelector('.feat-date').textContent = spans[0] ? spans[0].textContent : '';
+    f.querySelector('.feat-min').textContent = spans[1] ? spans[1].textContent.replace(/\s*min.*$/, '') + ' min read' : '';
+  }
+})();
 </script>
 <style>.back-top{position:fixed;bottom:32px;right:32px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#3B82F6,#8B5CF6);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .25s,transform .25s,box-shadow .2s;z-index:500;box-shadow:0 4px 18px rgba(59,130,246,.40)}.back-top.visible{opacity:1;pointer-events:auto;transform:translateY(0)}.back-top:hover{box-shadow:0 6px 28px rgba(59,130,246,.60)}.back-top svg{display:block}@media(max-width:600px){.back-top{bottom:20px;right:20px;width:42px;height:42px}}</style>
 <button class="back-top" id="back-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14V4M4 9l5-5 5 5"/></svg></button>

@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://projiq.app/blog/engineering-kpis/">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-10-20">
-<meta property="article:author" content="Projiq Team">
+<meta property="article:author" content="Rohit Kumar">
 <meta property="article:section" content="Engineering">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Engineering KPIs in the AI Era: 12 Metrics That Still Matter When AI Writes the Code">
@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Engineering KPIs in the AI Era: 12 Metrics That Still Matter When AI Writes the Code", "description": "Which engineering KPIs still tell the truth when AI tools write more of the code: 12 delivery, quality, outcome and team-health metrics, the ones to stop using, and a 30-day rollout.", "author": {"@type": "Organization", "name": "Projiq Team"}, "publisher": {"@type": "Organization", "name": "Projiq", "logo": {"@type": "ImageObject", "url": "https://projiq.app/og.png"}}, "datePublished": "2026-10-20", "dateModified": "2026-10-20", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://projiq.app/blog/engineering-kpis/"}, "image": "https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Engineering KPIs in the AI Era: 12 Metrics That Still Matter When AI Writes the Code", "description": "Which engineering KPIs still tell the truth when AI tools write more of the code: 12 delivery, quality, outcome and team-health metrics, the ones to stop using, and a 30-day rollout.", "author":{"@type":"Person","name":"Rohit Kumar","url":"https://projiq.app/about/"}, "publisher": {"@type": "Organization", "name": "Projiq", "logo": {"@type": "ImageObject", "url": "https://projiq.app/og.png"}}, "datePublished": "2026-10-20", "dateModified": "2026-10-20", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://projiq.app/blog/engineering-kpis/"}, "image": "https://projiq.app/og.png"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://projiq.app/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://projiq.app/blog/"}, {"@type": "ListItem", "position": 3, "name": "Engineering KPIs in the AI Era", "item": "https://projiq.app/blog/engineering-kpis/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the most important engineering KPIs?", "acceptedAnswer": {"@type": "Answer", "text": "Start with a small balanced set: change lead time and deployment frequency for flow, change fail rate and failed deployment recovery time for stability, one outcome measure such as sprint goal completion, and one team-health signal such as a short developer survey. Add more only when a specific question needs answering."}}, {"@type": "Question", "name": "Should we measure how much code AI tools write?", "acceptedAnswer": {"@type": "Answer", "text": "Track adoption if you are evaluating a tool, but do not treat generated lines, accepted suggestions or opened pull requests as productivity. Those numbers describe how much work entered the system, not whether reliable changes reached users. Watch review wait time, rework and change fail rate to see what the extra output costs."}}, {"@type": "Question", "name": "Can engineering KPIs be used in performance reviews?", "acceptedAnswer": {"@type": "Answer", "text": "Team-level delivery metrics are a poor basis for judging individuals. They depend on the system, the codebase and the kind of work, and people quickly learn to optimise a number they are rated on. Use them to find bottlenecks and discuss improvements, and assess individuals through goals, impact and feedback instead."}}, {"@type": "Question", "name": "How many KPIs should an engineering team track?", "acceptedAnswer": {"@type": "Answer", "text": "Fewer than you think. Five to eight metrics that someone reviews every week are more useful than a dashboard of thirty that nobody opens. Every KPI should answer a question the team actually asks, and have an owner who looks at it."}}, {"@type": "Question", "name": "Are DORA metrics enough on their own?", "acceptedAnswer": {"@type": "Answer", "text": "DORA metrics describe software delivery throughput and instability well, but they say little about whether you built the right thing or whether the team can sustain its pace. Pair them with an outcome measure and a team-health signal, as the SPACE framework recommends looking at several dimensions together."}}, {"@type": "Question", "name": "How often should we review engineering KPIs?", "acceptedAnswer": {"@type": "Answer", "text": "Look at flow and stability trends weekly or every sprint, and at outcome and team-health measures monthly or quarterly. Compare a team with its own history rather than with other teams, and write down what changed so a quiet week is not mistaken for lasting improvement."}}]}</script>
 <style>
@@ -179,12 +179,12 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
 
 <div class="prog" id="prog"></div>
 
-<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#FFFFFF"/><image href="/brand-mark.png" x="7" y="7" width="86" height="86"/></symbol></defs></svg>
 
 <!-- pq-nav -->
 <nav class="pq-nav" aria-label="Main">
   <div class="pq-nav-in">
-    <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
+    <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
     <div class="pq-links"><a href="/#features">Product</a><a href="/#pricing">Pricing</a><a href="/blog/" class="active" aria-current="page">Blog</a><a href="/about/">About</a></div>
     <div class="pq-right">
       <a href="https://app.projiq.app/login" target="_blank" rel="noopener" class="pq-b1" style="font-size:14px;padding:8px 14px">Get started</a>
@@ -193,7 +193,7 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
   </div>
 </nav>
 <div class="pq-mob" id="pq-mob" role="dialog" aria-label="Menu">
-  <div class="pq-mob-top"><a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a><button class="pq-ham" id="pq-mob-close" aria-label="Close menu" style="display:inline-flex">&#x2715;</button></div>
+  <div class="pq-mob-top"><a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a><button class="pq-ham" id="pq-mob-close" aria-label="Close menu" style="display:inline-flex">&#x2715;</button></div>
   <a class="pq-ml" href="/#features">Product</a><a class="pq-ml" href="/#pricing">Pricing</a><a class="pq-ml" href="/blog/">Blog</a><a class="pq-ml" href="/about/">About</a><a class="pq-ml" href="/contact.html">Contact</a>
   <div class="pq-mob-cta"><a href="https://app.projiq.app/login" target="_blank" rel="noopener" class="pq-b1">Get started</a></div>
 </div>
@@ -205,7 +205,7 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
   <span>Engineering KPIs in the AI Era</span>
 </div>
 
-<main class="art-wrap"><header class="art-header"><span class="art-cat">Engineering</span><h1>Engineering KPIs in the AI Era: 12 Metrics That Still Matter When AI Writes the Code</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2026-10-20">October 20, 2026</time></span><span>11 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Engineering</span><h1>Engineering KPIs in the AI Era: 12 Metrics That Still Matter When AI Writes the Code</h1><div class="art-meta"><span>Rohit Kumar</span><span><time datetime="2026-10-20">October 20, 2026</time></span><span>11 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
 <p>Your dashboard says the team opened more pull requests this quarter than ever before. Commits are up, and so is the share of code suggested by AI tools. Yet the release that customers were promised slipped again, two incidents came from rushed changes, and the senior engineers say they spend most of their week reviewing. Something is growing. It is not obviously delivery.</p>
 <p>That gap is why <strong>engineering KPIs</strong> deserve a fresh look in 2026. When producing code gets cheaper, metrics that count output stop telling you much. The useful questions move downstream: how quickly does a change become a reliable improvement for users, what does it cost the team to get it there, and is the pace sustainable?</p>
 <p>This guide gives engineering managers, tech leads and founders a balanced set of 12 metrics, explains which popular numbers to retire, and offers a 30-day plan to put them to work. The examples and thresholds are illustrative starting points for your own experiments, not industry benchmarks.</p>
@@ -300,7 +300,7 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
 <footer class="pq-footer">
   <div class="pq-foot-in">
     <div class="pq-foot-brand">
-      <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
+      <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
       <p>Project management for Software &amp; IT teams. One price for the whole organization.</p>
       <div class="pq-foot-social">
         <a href="mailto:hello@projiq.app">hello@projiq.app</a>

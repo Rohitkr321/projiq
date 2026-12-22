@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://projiq.app/blog/migrate-from-jira-or-trello/">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2026-12-20">
-<meta property="article:author" content="Projiq Team">
+<meta property="article:author" content="Rohit Kumar">
 <meta property="article:section" content="Project Management">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to Migrate from Jira or Trello Without Losing Work (Step-by-Step)">
@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Migrate from Jira or Trello Without Losing Work (Step-by-Step)","description":"A step-by-step plan to move your team from Jira, Trello or Asana to a new project tool: audit, export CSV, map statuses, pilot one project, overlap one sprint, then switch.","author":{"@type":"Organization","name":"Projiq Team"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2026-12-20","dateModified":"2026-12-20","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/migrate-from-jira-or-trello/"},"image":"https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Migrate from Jira or Trello Without Losing Work (Step-by-Step)","description":"A step-by-step plan to move your team from Jira, Trello or Asana to a new project tool: audit, export CSV, map statuses, pilot one project, overlap one sprint, then switch.","author":{"@type":"Person","name":"Rohit Kumar","url":"https://projiq.app/about/"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2026-12-20","dateModified":"2026-12-20","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/migrate-from-jira-or-trello/"},"image":"https://projiq.app/og.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projiq.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://projiq.app/blog/"},{"@type":"ListItem","position":3,"name":"Migrate from Jira or Trello","item":"https://projiq.app/blog/migrate-from-jira-or-trello/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long does it take to migrate from Jira to another tool?","acceptedAnswer":{"@type":"Answer","text":"For a small or mid-sized software team, the hands-on work is usually a few days: one day to audit and clean up, a day to export, map and import a pilot project, and then one sprint of running both tools side by side. Most of the elapsed time is the overlap sprint, which is there to catch problems before you switch for good."}},{"@type":"Question","name":"Can I export comments and attachments from Jira or Trello with a CSV?","acceptedAnswer":{"@type":"Answer","text":"Usually not in a form that another tool can import cleanly. CSV exports are good for the core fields of each ticket, such as title, description, status, assignee and dates. Comments, attachments, links between issues and change history normally stay behind. Keep the old tool read-only so people can still look them up."}},{"@type":"Question","name":"Does Trello support CSV export?","acceptedAnswer":{"@type":"Answer","text":"Trello can export a board as JSON on every plan. CSV export is a feature of paid Trello plans. Check your plan in Trello before you start; if you only have JSON, convert it to CSV with a script or spreadsheet, or ask your new tool whether it accepts JSON."}},{"@type":"Question","name":"Should we migrate closed and old tickets too?","acceptedAnswer":{"@type":"Answer","text":"Usually only recent ones. Open work, the current and next sprint, and roughly the last three to six months of closed tickets are what teams actually look at. Older history is better left in the old tool, set to read-only, than copied into a fresh workspace where it adds noise."}},{"@type":"Question","name":"Should we move all projects at once?","acceptedAnswer":{"@type":"Answer","text":"No. Move one pilot project first, run it in the new tool for a full sprint, and fix the mapping and setup problems it reveals. Then move the remaining projects using the same checklist. Moving everything at once turns small mapping mistakes into a team-wide problem."}},{"@type":"Question","name":"How do I import a CSV into Projiq?","acceptedAnswer":{"@type":"Answer","text":"Open the project, choose import, and upload the CSV. Projiq recognises common Jira, Trello, Asana and Linear column names and shows a preview with a warning for every row it had to adjust before anything is written. Invite your team and create your epics first, so assignees and epics can be matched. Files can have up to 1,000 rows; split bigger exports."}}]}</script>
 <style>
@@ -181,12 +181,12 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
 
 <div class="prog" id="prog"></div>
 
-<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#FFFFFF"/><image href="/brand-mark.png" x="7" y="7" width="86" height="86"/></symbol></defs></svg>
 
 <!-- pq-nav -->
 <nav class="pq-nav" aria-label="Main">
   <div class="pq-nav-in">
-    <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
+    <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
     <div class="pq-links"><a href="/#features">Product</a><a href="/#pricing">Pricing</a><a href="/blog/" class="active" aria-current="page">Blog</a><a href="/about/">About</a></div>
     <div class="pq-right">
       <a href="https://app.projiq.app/login" target="_blank" rel="noopener" class="pq-b1" style="font-size:14px;padding:8px 14px">Get started</a>
@@ -195,7 +195,7 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
   </div>
 </nav>
 <div class="pq-mob" id="pq-mob" role="dialog" aria-label="Menu">
-  <div class="pq-mob-top"><a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a><button class="pq-ham" id="pq-mob-close" aria-label="Close menu" style="display:inline-flex">&#x2715;</button></div>
+  <div class="pq-mob-top"><a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a><button class="pq-ham" id="pq-mob-close" aria-label="Close menu" style="display:inline-flex">&#x2715;</button></div>
   <a class="pq-ml" href="/#features">Product</a><a class="pq-ml" href="/#pricing">Pricing</a><a class="pq-ml" href="/blog/">Blog</a><a class="pq-ml" href="/about/">About</a><a class="pq-ml" href="/contact.html">Contact</a>
   <div class="pq-mob-cta"><a href="https://app.projiq.app/login" target="_blank" rel="noopener" class="pq-b1">Get started</a></div>
 </div>
@@ -207,7 +207,7 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
   <span>Migrate from Jira or Trello</span>
 </div>
 
-<main class="art-wrap"><header class="art-header"><span class="art-cat">Project Management</span><h1>How to Migrate from Jira or Trello Without Losing Work (Step-by-Step)</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2026-12-20">December 20, 2026</time></span><span>12 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Project Management</span><h1>How to Migrate from Jira or Trello Without Losing Work (Step-by-Step)</h1><div class="art-meta"><span>Rohit Kumar</span><span><time datetime="2026-12-20">December 20, 2026</time></span><span>12 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
 <p>Switching project tools sounds like a weekend job: export everything, import it somewhere new, tell the team on Monday. In practice it is where a lot of teams lose a sprint. Statuses do not line up, half the tickets end up unassigned, epics disappear, and someone discovers on day three that the comments on the most important bug did not come across.</p>
 <p>None of that is a reason to stay on a tool that no longer fits. It is a reason to migrate on purpose. This guide gives software and IT teams a tool-neutral, step-by-step plan for moving off Jira, Trello or Asana without losing work: what to clean up first, what to bring, how to export, how to map fields, and how to switch with a safety net. The same process works whichever tool you are moving to.</p>
 
@@ -358,7 +358,7 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
 <footer class="pq-footer">
   <div class="pq-foot-in">
     <div class="pq-foot-brand">
-      <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
+      <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
       <p>Project management for Software &amp; IT teams. One price for the whole organization.</p>
       <div class="pq-foot-social">
         <a href="mailto:hello@projiq.app">hello@projiq.app</a>

@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://projiq.app/blog/scrumban/">
 <meta property="og:type" content="article">
 <meta property="article:published_time" content="2027-02-19">
-<meta property="article:author" content="Projiq Team">
+<meta property="article:author" content="Rohit Kumar">
 <meta property="article:section" content="Agile">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Scrumban: How to Combine Scrum and Kanban (And When You Should)">
@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Scrumban: How to Combine Scrum and Kanban (And When You Should)","description":"What Scrumban is, what it takes from Scrum and Kanban, when it fits, how to design the board and WIP limits, flow metrics for forecasting, and an eight-week plan to switch.","author":{"@type":"Organization","name":"Projiq Team"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2027-02-19","dateModified":"2027-02-19","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/scrumban/"},"image":"https://projiq.app/og.png"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Scrumban: How to Combine Scrum and Kanban (And When You Should)","description":"What Scrumban is, what it takes from Scrum and Kanban, when it fits, how to design the board and WIP limits, flow metrics for forecasting, and an eight-week plan to switch.","author":{"@type":"Person","name":"Rohit Kumar","url":"https://projiq.app/about/"},"publisher":{"@type":"Organization","name":"Projiq","logo":{"@type":"ImageObject","url":"https://projiq.app/og.png"}},"datePublished":"2027-02-19","dateModified":"2027-02-19","mainEntityOfPage":{"@type":"WebPage","@id":"https://projiq.app/blog/scrumban/"},"image":"https://projiq.app/og.png"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projiq.app/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://projiq.app/blog/"},{"@type":"ListItem","position":3,"name":"Scrumban","item":"https://projiq.app/blog/scrumban/"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Scrumban?","acceptedAnswer":{"@type":"Answer","text":"Scrumban is a hybrid of Scrum and Kanban. It usually keeps an ordered backlog and a regular review and retrospective cadence from Scrum, and adds Kanban's visual board, work-in-progress limits, pull-based flow and flow metrics. The term was introduced by Corey Ladas in 2009."}},{"@type":"Question","name":"Does Scrumban use sprints?","acceptedAnswer":{"@type":"Answer","text":"It can, but it does not have to. Some teams keep fixed iterations as a rhythm for review and retrospectives without a sprint commitment. Others work in continuous flow and plan on demand when the Ready column runs low."}},{"@type":"Question","name":"Does Scrumban have roles?","acceptedAnswer":{"@type":"Answer","text":"Scrumban does not require specific roles. Most teams keep someone accountable for ordering the backlog, similar to a Product Owner, and some keep a Scrum Master or flow coach to facilitate improvement."}},{"@type":"Question","name":"How do you estimate in Scrumban?","acceptedAnswer":{"@type":"Answer","text":"Many Scrumban teams stop estimating in story points and instead split work into items of roughly similar size. They forecast using throughput, the number of items finished per week, and track cycle time rather than velocity."}},{"@type":"Question","name":"When should a team switch from Scrum to Scrumban?","acceptedAnswer":{"@type":"Answer","text":"Consider it when priorities change faster than your sprint length, when you handle a steady stream of reactive work, or when work regularly piles up in one stage. Keep Scrum if the team is new to agile or stakeholders depend on fixed sprint commitments."}},{"@type":"Question","name":"What is the difference between Scrumban and Kanban?","acceptedAnswer":{"@type":"Answer","text":"Kanban is a method for managing flow that does not prescribe events or roles. Scrumban adds Scrum-style structure to Kanban, such as a regular review and retrospective cadence, an ordered backlog with an owner, and sometimes iterations."}}]}</script>
 <style>
@@ -179,12 +179,12 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
 
 <div class="prog" id="prog"></div>
 
-<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 285 265"><path d="M80 0 H180 C235 0 280 45 280 100 C280 155 235 200 180 200 H130 L110 260 H50 L75 180 H180 C205 180 225 160 225 135 C225 110 205 90 180 90 H80 Z" fill="url(#brand-grad)"/><rect x="0" y="65" width="60" height="12" rx="6" fill="#4F46E5"/><rect x="0" y="100" width="60" height="12" rx="6" fill="#06B6D4"/><rect x="0" y="135" width="60" height="12" rx="6" fill="#10B981"/><path d="M140 105 L160 125 L205 80" fill="none" stroke="white" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute;overflow:hidden;" aria-hidden="true"><defs><linearGradient id="brand-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="100%" stop-color="#06B6D4"/></linearGradient><symbol id="projiq-p" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#FFFFFF"/><image href="/brand-mark.png" x="7" y="7" width="86" height="86"/></symbol></defs></svg>
 
 <!-- pq-nav -->
 <nav class="pq-nav" aria-label="Main">
   <div class="pq-nav-in">
-    <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
+    <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
     <div class="pq-links"><a href="/#features">Product</a><a href="/#pricing">Pricing</a><a href="/blog/" class="active" aria-current="page">Blog</a><a href="/about/">About</a></div>
     <div class="pq-right">
       <a href="https://app.projiq.app/login" target="_blank" rel="noopener" class="pq-b1" style="font-size:14px;padding:8px 14px">Get started</a>
@@ -193,7 +193,7 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
   </div>
 </nav>
 <div class="pq-mob" id="pq-mob" role="dialog" aria-label="Menu">
-  <div class="pq-mob-top"><a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a><button class="pq-ham" id="pq-mob-close" aria-label="Close menu" style="display:inline-flex">&#x2715;</button></div>
+  <div class="pq-mob-top"><a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a><button class="pq-ham" id="pq-mob-close" aria-label="Close menu" style="display:inline-flex">&#x2715;</button></div>
   <a class="pq-ml" href="/#features">Product</a><a class="pq-ml" href="/#pricing">Pricing</a><a class="pq-ml" href="/blog/">Blog</a><a class="pq-ml" href="/about/">About</a><a class="pq-ml" href="/contact.html">Contact</a>
   <div class="pq-mob-cta"><a href="https://app.projiq.app/login" target="_blank" rel="noopener" class="pq-b1">Get started</a></div>
 </div>
@@ -205,7 +205,7 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
   <span>Scrumban</span>
 </div>
 
-<main class="art-wrap"><header class="art-header"><span class="art-cat">Agile</span><h1>Scrumban: How to Combine Scrum and Kanban (And When You Should)</h1><div class="art-meta"><span>Projiq Team</span><span><time datetime="2027-02-19">February 19, 2027</time></span><span>9 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
+<main class="art-wrap"><header class="art-header"><span class="art-cat">Agile</span><h1>Scrumban: How to Combine Scrum and Kanban (And When You Should)</h1><div class="art-meta"><span>Rohit Kumar</span><span><time datetime="2027-02-19">February 19, 2027</time></span><span>9 min read</span></div></header><div class="art-layout"><article class="art-body" id="article">
 <p>Many teams that "do Scrum" are already halfway to something else. Sprint planning feels like a ritual because priorities change mid-sprint anyway. Support tickets and production bugs arrive every day. The board has a "Review" column that is always overflowing. And yet the team values its retrospectives and the rhythm of a regular review.</p>
 <p>That team is a good candidate for <strong>Scrumban</strong>: a hybrid that keeps the parts of Scrum that help, and adds Kanban's focus on flow and work-in-progress limits. This guide explains what Scrumban really is, when it fits and when it does not, how to design the board and cadence, which metrics to use, and a step-by-step way to switch without disrupting the team. If you are still deciding between the two parent methods, start with our <a href="/blog/kanban-vs-scrum/">Kanban vs Scrum comparison</a>.</p>
 
@@ -326,7 +326,7 @@ blockquote{border-left:3px solid #14B8A6;padding:16px 22px;background:rgba(20,18
 <footer class="pq-footer">
   <div class="pq-foot-in">
     <div class="pq-foot-brand">
-      <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="28" height="26" viewBox="0 0 285 265" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
+      <a href="/" class="pq-logo" aria-label="Projiq home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><use href="#projiq-p"/></svg><span>projiq</span></a>
       <p>Project management for Software &amp; IT teams. One price for the whole organization.</p>
       <div class="pq-foot-social">
         <a href="mailto:hello@projiq.app">hello@projiq.app</a>

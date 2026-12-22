@@ -34,14 +34,14 @@ html{scroll-padding-top:84px}
 .pq-right{display:flex;align-items:center;gap:10px}
 .pq-login{font-size:14px;color:var(--pq-mu);padding:8px 10px;text-decoration:none}
 .pq-login:hover{color:var(--pq-tx)}
-.pq-ham{display:none;align-items:center;justify-content:center;width:38px;height:38px;border-radius:9px;background:var(--pq-s2);border:1px solid var(--pq-ln2);color:var(--pq-tx);cursor:pointer}
+.pq-ham{display:none;align-items:center;justify-content:center;width:44px;height:44px;border-radius:9px;background:var(--pq-s2);border:1px solid var(--pq-ln2);color:var(--pq-tx);cursor:pointer}
 .pq-mob{position:fixed;inset:0;z-index:2147483600;background:#08090A;display:none;flex-direction:column;padding:22px var(--pq-pad);overflow-y:auto}
 .pq-mob.open{display:flex}
 .pq-mob-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
 .pq-mob a.pq-ml{font-size:18px;color:var(--pq-tx);padding:14px 0;border-bottom:1px solid var(--pq-ln);text-decoration:none}
 .pq-mob-cta{display:flex;flex-direction:column;gap:10px;margin-top:22px}
 @media(max-width:960px){.pq-links,.pq-login{display:none!important}.pq-ham{display:inline-flex}.pq-right{margin-left:auto}}
-@media(max-width:640px){.pq-right .pq-b1{font-size:13px!important;padding:7px 11px!important;white-space:nowrap}}
+@media(max-width:640px){.pq-right .pq-b1{font-size:13px!important;min-height:40px;padding:10px 14px!important;white-space:nowrap}}
 
 /* ---------- buttons (logo colours) ---------- */
 .pq-b1,.b-nav-cta,.btn-primary,.art-cta a,.btn-p,.cta-p,.read-btn,.sub-btn,.ab-cta .btn-primary{
@@ -174,3 +174,7 @@ blockquote{border-left-color:var(--pq-cy)!important;background:rgba(6,182,212,.0
 .pq-mob a.pq-ml{text-align:center}
 .pq-mob-cta{width:100%;max-width:420px;align-self:center}
 .pq-mob a.pq-ml{width:100%;max-width:420px;align-self:center}
+
+/* ---------- contrast: small grey text at least #80858E ---------- */
+.art-meta,.sb-card h4,.rel-cat,.crumbs,.crumbs a{color:var(--pq-mu2)!important}
+.crumbs a:hover{color:var(--pq-ac)!important}

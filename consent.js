@@ -26,16 +26,22 @@
     var css = document.createElement('style');
     css.textContent =
       '#pq-consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:560px;margin:0 auto;' +
-      'background:#0B1425;color:#E2EAF8;border:1px solid #1E3355;border-radius:14px;padding:16px 18px;' +
-      'box-shadow:0 12px 40px rgba(0,0,0,.35);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;' +
+      'background:#0E0F11;color:#F4F5F6;border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:16px 18px;' +
+      'box-shadow:0 12px 40px rgba(0,0,0,.5);font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;' +
       'display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}' +
-      '#pq-consent p{margin:0;flex:1 1 280px}' +
-      '#pq-consent a{color:#7DD3FC;text-decoration:underline;text-underline-offset:2px}' +
+      '#pq-consent p{margin:0;flex:1 1 280px;color:#C9CCD1}' +
+      '#pq-consent a{color:#22D3EE;text-decoration:underline;text-underline-offset:2px}' +
       '#pq-consent .pq-btns{display:flex;gap:8px;margin-left:auto}' +
-      '#pq-consent button{font:600 13.5px/1 inherit;font-family:inherit;border-radius:9px;padding:10px 16px;cursor:pointer;border:1px solid #2A4268}' +
-      '#pq-consent .pq-no{background:transparent;color:#E2EAF8}' +
-      '#pq-consent .pq-yes{background:#2563EB;border-color:#2563EB;color:#fff}' +
-      '#pq-consent button:focus-visible{outline:2px solid #7DD3FC;outline-offset:2px}';
+      '#pq-consent button{font-family:inherit;font-size:14px;font-weight:500;line-height:1;min-height:44px;border-radius:10px;padding:0 18px;cursor:pointer;border:1px solid rgba(255,255,255,.13)}' +
+      '#pq-consent .pq-no{background:transparent;color:#F4F5F6}' +
+      '#pq-consent .pq-no:hover{background:#141518}' +
+      '#pq-consent .pq-yes{background:linear-gradient(135deg,#4F46E5,#06B6D4);border-color:rgba(255,255,255,.12);color:#fff}' +
+      '#pq-consent .pq-yes:hover{background:linear-gradient(135deg,#4338CA,#0891B2)}' +
+      '#pq-consent button:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}' +
+      /* lift the WhatsApp and back-to-top buttons above the banner while it shows */
+      'html.pq-consent-open #wa-float{bottom:calc(var(--pq-consent-h,140px) + 28px)!important}' +
+      'html.pq-consent-open #back-top{bottom:calc(var(--pq-consent-h,140px) + 28px)!important}' +
+      'html.pq-consent-open.bt-on #wa-float{bottom:calc(var(--pq-consent-h,140px) + 88px)!important}';
     document.head.appendChild(css);
 
     var el = document.createElement('div');
@@ -48,8 +54,14 @@
       '<div class="pq-btns"><button type="button" class="pq-no">Decline</button>' +
       '<button type="button" class="pq-yes">Accept</button></div>';
     document.body.appendChild(el);
-    el.querySelector('.pq-no').onclick = function () { save('no'); el.remove(); };
-    el.querySelector('.pq-yes').onclick = function () { save('yes'); el.remove(); loadGA(); };
+    var root = document.documentElement;
+    function lift() { root.style.setProperty('--pq-consent-h', el.offsetHeight + 'px'); }
+    lift();
+    root.classList.add('pq-consent-open');
+    window.addEventListener('resize', lift);
+    function done() { el.remove(); root.classList.remove('pq-consent-open'); window.removeEventListener('resize', lift); }
+    el.querySelector('.pq-no').onclick = function () { save('no'); done(); };
+    el.querySelector('.pq-yes').onclick = function () { save('yes'); done(); loadGA(); };
   }
 
   window.projiqConsent = { reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} banner(); } };

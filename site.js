@@ -2,8 +2,16 @@
 (function () {
   var btn = document.getElementById('pq-ham'), menu = document.getElementById('pq-mob'), close = document.getElementById('pq-mob-close');
   if (!btn || !menu) return;
-  function open() { menu.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; }
-  function shut() { menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; }
+  function open() { menu.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden'; if (close) close.focus(); }
+  function shut() { var was = menu.classList.contains('open'); menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = ''; if (was) btn.focus(); }
+  menu.setAttribute('aria-modal', 'true');
+  menu.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var f = Array.prototype.filter.call(menu.querySelectorAll('a[href],button'), function (el) { return el.offsetParent !== null; });
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
   btn.addEventListener('click', function () { menu.classList.contains('open') ? shut() : open(); });
   if (close) close.addEventListener('click', shut);
   menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', shut); });
@@ -40,4 +48,12 @@
   }
   function upd() { var on = window.scrollY > 320; bt.classList.toggle('visible', on); document.documentElement.classList.toggle('bt-on', on); }
   window.addEventListener('scroll', upd, { passive: true }); upd();
+})();
+
+/* Footer year: the page says 2026; show the current year. */
+(function () {
+  var y = String(new Date().getFullYear());
+  document.querySelectorAll('.pq-foot-bot span:first-child').forEach(function (el) {
+    el.innerHTML = el.innerHTML.replace(/(&copy;|\u00a9)\s*\d{4}/, '$1 ' + y);
+  });
 })();
