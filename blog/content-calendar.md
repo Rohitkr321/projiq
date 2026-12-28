@@ -55,7 +55,7 @@ Keep the scheduled list filled about three months ahead (two posts a week, Tuesd
 | 32 | done | 2026-12-18 | Remote Work | Async-First Communication: How Engineering Teams Ship Without Constant Meetings | /blog/async-communication/ |
 | 33 | done | 2026-12-22 | Remote Work | Best Remote Work Tools for Engineering Teams in 2027 | /blog/remote-work-tools/ |
 | 33b | done | 2026-12-20 | Project Management | How to Migrate from Jira or Trello Without Losing Work (Step-by-Step) | /blog/migrate-from-jira-or-trello/ |
-| 34 | scheduled | 2026-12-25 | Engineering | Engineering Annual Planning: How to Set 2027 Goals Your Team Will Actually Hit | /blog/engineering-annual-planning/ |
+| 34 | done | 2026-12-25 | Engineering | Engineering Annual Planning: How to Set 2027 Goals Your Team Will Actually Hit | /blog/engineering-annual-planning/ |
 | 35 | scheduled | 2026-12-29 | Project Management | Quarterly Planning for Engineering Teams: A Step-by-Step Process | /blog/quarterly-planning/ |
 | 36 | scheduled | 2027-01-01 | Agile | WIP Limits: How to Set Them and Why They Make Teams Faster | /blog/wip-limits/ |
 | 37 | scheduled | 2027-01-05 | Engineering | Cycle Time vs Lead Time: What's the Difference and How to Reduce Both | /blog/cycle-time-vs-lead-time/ |
