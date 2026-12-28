@@ -85,9 +85,11 @@ for (const p of queue.filter((x) => x.date <= today)) {
     const rel = `blog/${page}/index.html`;
     let cat = read(rel);
     if (!cat.includes(`href="/blog/${p.slug}/"`)) {
-      cat = insertAfter(cat, '<div class="post-grid">', card(p), rel);
+      // Category pages use <div class="post-grid" id="cat-grid"> (older pages: no id)
+      const gridTag = (cat.match(/<div class="post-grid"(?: id="cat-grid")?>/) || ['<div class="post-grid" id="cat-grid">'])[0];
+      cat = insertAfter(cat, gridTag, card(p), rel);
       const n = (cat.match(/class="post-card"/g) || []).length;
-      cat = cat.replace(/<div class="cat-count">\d+ articles?<\/div>/, `<div class="cat-count">${n} articles</div>`);
+      cat = cat.replace(/(<div class="cat-count"(?: id="cat-count")?>)\d+ articles?(<\/div>)/, `$1${n} ${n === 1 ? 'article' : 'articles'}$2`);
       write(rel, cat);
     }
   }
